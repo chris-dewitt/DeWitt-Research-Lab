@@ -1,35 +1,43 @@
 ---
 document_id: DRL-WEB-108
 title: "Website User Flows"
-version: 1.0.0
+version: 1.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2026-08-04
 ---
-
 
 # Website User Flows
 
-## New visitor
+## Research peer
 
-Home -> systems map -> project case study -> Atticus guided tour -> GitHub or research artifact.
+Writing -> `TR-2026-001` -> method -> linked replay -> code/environment ->
+citation or serious inquiry.
 
-## Contributor
+## Developer or tinkerer
 
-Open Source -> good first issue -> architecture/spec -> local setup -> contribution guide -> issue claim.
+Home -> replay -> Source -> local setup -> fixture run -> tests/artifact docs.
 
 ## Student or teacher
 
-Teaching -> guided notebook -> Atticus explanation -> reproducible exercise -> citation and further reading.
+Writing/Methods -> integrated workflow lab -> replay transcript -> exercise ->
+report and further reading.
 
-## Researcher
+## Future contributor — secondary
 
-Research -> working paper -> dataset/model card -> code and benchmark -> reproducibility instructions.
+Open Source -> local run -> contribution guide -> architecture/spec -> good-first
+issue -> pull request.
 
-## Anonymous Atticus
+## Planned Atticus
 
-Consent and privacy summary -> bounded session -> quota indicator -> result and trace -> optional account or trace donation.
+Project page -> planned-state explanation -> replay/documentation fallback. A live
+session route does not appear until deployment, identity, quota, consent, policy,
+abuse, and cost gates pass.
 
-## Trace donation
+## Failure and unavailable states
 
-Select trace -> preview -> redact -> rights confirmation -> submit -> quarantine receipt.
+- replay widget fails -> static transcript, manifest, and source links;
+- report renderer fails -> canonical repository document;
+- external app is cold/unavailable -> recorded replay or documentation;
+- artifact cannot verify -> explicit verification failure with no result upgrade;
+- contact route is not approved -> no dead or placeholder submission form.

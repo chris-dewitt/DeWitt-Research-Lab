@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-007
 title: "Foundation Decision Register"
-version: 4.1.0
+version: 4.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-08-04
@@ -14,7 +14,7 @@ last_updated: 2026-08-04
 
 | ID | Decision | Status | Consequence |
 |---|---|---|---|
-| D-001 | Formal public name is DeWitt Research Workshop | Approved | personal-but-academic workshop identity; `DRL` remains an internal identifier only |
+| D-001 | DeWitt Research Workshop remains the repository/program name; the public website is titled Christopher Noxon DeWitt | Approved | internal project identity is separated from the personal academic portfolio |
 | D-002 | The workshop is an independent research initiative led by Christopher Noxon DeWitt | Approved | founder-visible, one-person presentation without institutional inflation |
 | D-003 | Atticus is the laboratory's central intelligence and orchestration layer | Approved | specialist systems expose formal tools/contracts |
 | D-004 | Monorepo | Approved | one dependency graph and coordinated release |
@@ -40,7 +40,6 @@ last_updated: 2026-08-04
 | D-026 | Google Cloud is the reference production architecture and Azure is an optional portable deployment profile | Approved | local/open contracts must not depend exclusively on either cloud |
 | D-027 | `DIRECTORS_MEMO.md` is the mandatory living escalation and decision ledger | Approved | agents update it rather than silently assuming material decisions |
 | D-028 | GitHub issues, milestones, CI, agent sequencing, and a 90-day plan ship with the foundation | Approved | repository can move directly from upload to execution |
-| D-029 | The public website leads with a recorded run and `TR-2026-001`; failures and inconclusive evaluations remain visible | Approved | evidence-first academic journey, quiet contributor posture, and no live-service claim for Atticus before deployment |
 
 ## Open decision gates
 

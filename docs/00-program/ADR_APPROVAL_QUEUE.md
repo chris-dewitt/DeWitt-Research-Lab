@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-094
 title: "ADR and Director Approval Queue"
-version: 1.1.0
+version: 1.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-27
+last_updated: 2026-08-17
 ---
 
 # ADR and Director Approval Queue
@@ -40,6 +40,8 @@ ADR-0009 and RES-018 through RES-021 were approved on 2026-08-05. DIR-001,
 DIR-003, and DIR-008 were resolved by RES-018, RES-019, and RES-020
 respectively. Preserve their full history in `DIRECTORS_MEMO.md`; they are no
 longer approval-queue items.
+
+It does not block source-tree curation or review.
 
 ## Agent rules for this queue
 

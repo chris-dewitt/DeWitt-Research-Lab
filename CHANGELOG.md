@@ -1,13 +1,27 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.11.0
+version: 4.12.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2026-08-19
 ---
 
 # Foundation Changelog
+
+## 2026-08-19 — TR-2026-002 verification pass
+
+- Verified TR-2026-002 against a live harness run and corrected three
+  inaccuracies: a stale test count (37 → 55), an under-reported `edge` result
+  that named two of six blockers, and an abstract implying six blockers in total
+  rather than six per role.
+- Recorded a third harness defect in TR-2026-002 §8 (v1.2.0): the `edge` role has
+  only 7 eligible tasks against a `min_tasks` floor of 8, so it cannot satisfy its
+  own coverage condition under any measurement mode. The suite is short, not the
+  gate; the fix is to extend the `edge` tasks rather than lower the threshold.
+- Added TR-2026-002 to the working-paper register in `PUBLICATION_PIPELINE.md`,
+  which previously listed only TR-2026-001, and required every report under
+  `docs/10-research/reports/` to appear there whatever its status.
 
 ## 2026-08-17 — Public repository source curation
 

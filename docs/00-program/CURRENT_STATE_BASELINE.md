@@ -67,3 +67,5 @@ make security
 make public-check
 ```
 
+`make public-release-check` additionally inspects reachable Git-author
+metadata.

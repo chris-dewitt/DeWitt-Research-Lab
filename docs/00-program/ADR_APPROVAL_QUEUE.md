@@ -41,8 +41,6 @@ DIR-003, and DIR-008 were resolved by RES-018, RES-019, and RES-020
 respectively. Preserve their full history in `DIRECTORS_MEMO.md`; they are no
 longer approval-queue items.
 
-It does not block source-tree curation or review.
-
 ## Agent rules for this queue
 
 1. File or update an ADR row before implementing a material unresolved choice.

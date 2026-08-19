@@ -32,12 +32,14 @@ dashboard weekly and before any public claim.
 | Active issue | DRL-034 public-repository readiness |
 | Working branch | `lovesong/chore/drl-034-public-repository-readiness` |
 | Last green remote foundation CI | Draft PR #46, run `32092338028` |
+| Open P1 Director decisions | DIR-002 cloud scope |
 | Evidence-ready prototypes | Atticus integrated path, specialist fixtures, replay viewer/export, reports, teaching lab |
 | Specified-only surfaces | lab-web, atticus-console, Atticus Core/Edge weights, live cloud deployment |
 | Website | `www.dewitt-labs.com` is live; portfolio content remains Director-edited in Wix |
 | Repository visibility | Private through 2026-09-30 under RES-018 |
 | Cloud/model spend | `$0` recorded; no live project or model training authorized |
 | Public-claim boundary | Do not call the system V1, production, or an open-weight model release |
+| Top release blocker | RES-018 date gate; visibility not before 2026-09-30 |
 | Next unblocking issue | Complete review and merge of DRL-034 |
 
 ## Release-readiness scorecard

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.39.0
+version: 4.40.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-20
+last_updated: 2026-12-28
 ---
 
 
@@ -1107,3 +1107,24 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   public-repository validators pass; `run_atticusbench.py --check` reproduces.
 - **Still no model number.** The path now works end to end and stops at a
   billing wall, which is a Director spend decision, not an engineering one.
+
+## 2026-12-28 — DRL-043: stop failing a model for omitting a tier the harness ignores
+
+- DRL-043 is the work item for this change. Branch
+  `eval/drl-043-bench-optional-risk-tier`, from `main` at `b22f394`.
+- RES-027 (the Director's approval): `risk_tier` is optional in AtticusBench's
+  copy of the plan schema. The production schema, policy, and scorer are
+  unchanged; an omitted tier on `git.push` still pauses for approval, by test.
+- Qwen3-1.7B on the same three cases, one attempt each, before and after:
+  `atb-deleg-000001` went from `missing-risk_tier` to pass; `atb-arg-000001`
+  went from `missing-risk_tier` to a scored plan that fails the step budget
+  (2 steps, limit 1); `atb-arg-000002` still fails on
+  `unexpected-property-root.missing-task_id`. 0/3 became 1/3. Three hand-picked
+  cases diagnose the contract; they are not a model score.
+- Found, not fixed: `write_run` in `scripts/run_atticusbench_models.py` calls
+  `working_tree_is_dirty()` after it writes the records, so a run saved in the
+  repository marks itself dirty even from a clean tree. The committed-run test
+  rejects dirty runs, so no such run can be committed until this is fixed.
+- Checks at `c997943`: 792 passed, 1 skipped; ruff, mypy, and bandit clean; six
+  validators pass; `run_atticusbench.py --check` reproduces; stub path runs.
+- Handoff: `agents/handoffs/2026-12-28-drl-043-bench-optional-risk-tier.md`.

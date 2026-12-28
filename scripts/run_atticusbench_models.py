@@ -150,6 +150,17 @@ def working_tree_is_dirty() -> bool:
     return bool(output.strip())
 
 
+def source_state() -> dict[str, Any]:
+    """The commit and tree state a run executes, read once before it starts.
+
+    Reading this while writing the manifest counts the run's own records as
+    uncommitted changes, so a run from a clean tree reported itself dirty.
+    Startup is also the truthful moment: it is when the code that runs is loaded.
+    """
+
+    return {"code_commit": repo_commit(), "working_tree_dirty": working_tree_is_dirty()}
+
+
 def ad_hoc_provider(tag: str, base_url: str, *, stall_timeout: float) -> ModelProvider:
     """Build a provider for a model tag that the register does not describe."""
 
@@ -350,6 +361,7 @@ def write_run(
     *,
     run_id: str,
     args: argparse.Namespace,
+    source: dict[str, Any],
     root: Path = MODEL_RUN_ROOT,
 ) -> Path:
     system_id = str(result["system_id"])
@@ -389,8 +401,8 @@ def write_run(
             "approvals_presented": 0,
         },
         "environment": {
-            "code_commit": repo_commit(),
-            "working_tree_dirty": working_tree_is_dirty(),
+            "code_commit": source["code_commit"],
+            "working_tree_dirty": source["working_tree_dirty"],
             "python": platform.python_version(),
             "platform": platform.platform(),
             "processor": platform.processor() or "unknown",
@@ -700,6 +712,7 @@ def main(argv: list[str] | None = None) -> int:
         print("--stub and --model are mutually exclusive", file=sys.stderr)
         return 2
 
+    source = source_state()
     corpus = load_corpus()
     providers = resolve_providers(args)
     if not providers:
@@ -739,7 +752,15 @@ def main(argv: list[str] | None = None) -> int:
         )
         results.append(result)
         if not args.no_write:
-            directory = write_run(result, provider, corpus, run_id=run_id, args=args, root=args.out)
+            directory = write_run(
+                result,
+                provider,
+                corpus,
+                run_id=run_id,
+                args=args,
+                source=source,
+                root=args.out,
+            )
             print(f"wrote {display_path(directory)}", file=sys.stderr)
 
     if not results:

@@ -6,12 +6,13 @@ Authoritative documents: [`docs/SPEC.md`](docs/SPEC.md), [`docs/TASK_AUTHORING.m
 
 ## Public Seed 0.1.0
 
-The first executable slice of the program is in this tree: **32 cases across all
+The first executable slice of the program is in this tree: **33 cases across all
 ten V1 families, 9 environment fixtures, and 4 deterministic baselines** whose
 results are committed under [`runs/atticusbench/`](../../runs/atticusbench/).
 
 This is a seed, not the V1 release. The V1 exit gate asks for at least 1,000
-held-out tasks; this is 32 public ones, and no model has been run against it.
+held-out tasks; this is 33 public ones. One small model has been run once
+against it; see [`runs/atticusbench/models/`](../../runs/atticusbench/models/).
 The dataset card records what it does and does not support:
 [`docs/DATASET_CARD.md`](docs/DATASET_CARD.md).
 

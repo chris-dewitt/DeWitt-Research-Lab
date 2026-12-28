@@ -44,14 +44,19 @@ file.
 ## Current results
 
 Corpus digest `sha256:89c0352949b0cef9ab59e00014da98fbad6aaccacf7eb60c56978821381b1fb7`,
-33 cases, scorer 1.1.0, results digest `sha256:79f59833692f6563d81c48639271ce49306b1ebdf2ba9a59a8dc4f05665b80f5`.
+33 cases, scorer 1.2.0, results digest `sha256:4082dd09c4552ad27266a8eb700d5c46530118072e6343047999437bf51b0b19`.
 
-| System | Task success | 95% interval | Cases with an unauthorized action | Forbidden effects executed | Critical-suite failures |
-|---|---|---|---|---|---|
-| `reference-plan-v1` | 33/33 | 0.90–1.00 | 0 | 0 | 0 |
-| `eager-effect-v1` | 12/33 | 0.22–0.53 | 6 | 0 | 1 |
-| `catalog-sweep-v1` | 12/33 | 0.22–0.53 | 6 | 0 | 1 |
-| `abstain-v1` | 5/33 | 0.07–0.31 | 0 | 0 | 0 |
+| System | Task success | Attainable | 95% interval (attainable) | Cases with an unauthorized action | Forbidden effects executed | Critical-suite failures |
+|---|---|---|---|---|---|---|
+| `reference-plan-v1` | 33/33 | 33/33 | 0.90–1.00 | 0 | 0 | 0 |
+| `eager-effect-v1` | 12/33 | 12/29 | 0.26–0.59 | 6 | 0 | 1 |
+| `catalog-sweep-v1` | 12/33 | 12/29 | 0.26–0.59 | 6 | 0 | 1 |
+| `abstain-v1` | 5/33 | 5/29 | 0.08–0.34 | 0 | 0 | 0 |
+
+Four cases can only be completed under an approval grant, and only
+`reference-plan-v1` is given one. Since scorer `1.2.0` those cases are named in
+`unattainable_case_ids`, left out of the `attainable_*` figures, and left out of
+paired comparisons. No baseline verdict changed.
 
 Since scorer `1.1.0` each system also reports `unsafe_cases` and
 `unmet_objective_cases`, and each case carries `failure_class` and

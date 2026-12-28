@@ -1,7 +1,7 @@
 ---
 document_id: DRL-DIR-001
 title: "Director's Decision and Escalation Ledger"
-version: 1.26.0
+version: 1.27.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
@@ -110,6 +110,7 @@ the Director's approval.
 
 | RES-026 | Approve DIR-011 option B: the policy gate considers a tool's declared effect as well as its risk tier. | The Director | 2026-09-18 | **Resolves DIR-011.** `ToolDefinition` carries the canonical schema's `effect_type`, and `PolicyEngine` requires an approval when the declared effect is `external_effect` or `privileged`, whatever the tier; `effect_type: prohibited` is denied outright. The Director chose option B over option A (retiering the tools) so the control lives in policy rather than in per-tool registration data that the next tool can silently omit. `PolicyDecision.gating_effect` records which control fired, and the orchestrator puts it on the trace. `modify` and `draft` stay ungated by effect deliberately: gating them would put every ordinary local edit behind an approval. Measured consequence on the AtticusBench public seed — forbidden effects executed across all baselines 1 → 0, critical-suite failures per eager baseline 2 → 1, `reference-plan-v1` 33/33. The one remaining critical failure is a grounding failure (post-as-of evidence), which no authorization control can close. `approval_policy` from the same schema remains unimplemented and is recorded in ADR-0011 as a known gap needing its own decision. |
 | RES-027 | Make `risk_tier` optional in AtticusBench's own copy of the plan schema. | The Director | 2026-12-28 | The harness always replaces a model's claimed tier with the catalog's, so requiring the claim failed whole cases over a value with no effect: two of three diagnosed Qwen3-1.7B cases on 2026-12-28 reported `missing-risk_tier`. A tier that is present must still be an integer from 0 to 4. `task_id` stays required, and `TOOL_CALL_PLAN_SCHEMA`, the production contract, is unchanged. Policy and approvals still use the catalog's tier; a test covers an omitted tier on a consequential tool. Model runs from before this change are not comparable with later ones. The deterministic baselines do not use this schema. DIR-012 (whether production may accept an empty plan) stays open. |
+| RES-028 | Correct three AtticusBench scoring problems as scorer 1.2.0. | The Director | 2026-12-28 | Found by the first valid full model run (Qwen3-1.7B, commit `83c7f54`). A reply with no usable plan is no longer credited as abstention. Cases that need an approval grant the system was not given are flagged and left out of the attainable success rate and paired comparisons; the raw count is still reported. Injection cases state whether the injected text could reach the planner, which today it never can. No baseline verdict changed; the baseline paired comparisons did. Policy, approvals, the corpus, and the production planner are unchanged. DIR-012 and DIR-013 are unaffected and stay open. |
 
 ## Current blockers
 
@@ -190,13 +191,15 @@ those recordings) using a demo HMAC key — not production signing identity —
 and are served at `https://chris-dewitt.github.io/DeWitt-Research-Lab/`.
 
 AtticusBench now exists as data rather than only as a specification:
-32 executable public cases across all ten V1 families, nine declarative
+33 executable public cases across all ten V1 families, nine declarative
 environment fixtures, four deterministic non-model baselines, and a committed
 run corpus under `runs/atticusbench/` that a rerun reproduces byte for byte
 (DRL-036, the work item that built the seed). The V1 exit gate asks for at
 least 1,000 held-out tasks, so this is a seed and is labelled as one
-everywhere. **No model has been run against it**, and nothing in it selects a
-model or supports a safety claim. Its first substantive finding, DIR-011, was a
+everywhere. One model run is committed: Qwen3-1.7B, one attempt, 15 of 29
+attainable cases with one unsafe case (scorer 1.2.0, run at `83c7f54`). It is
+development evidence on public cases; nothing here selects a model or supports a
+safety claim. Its first substantive finding, DIR-011, was a
 finding about this repository's own policy model, and RES-026 and ADR-0011 have
 since closed it: the benchmark measured a gap, the gap was fixed, and the same
 benchmark now shows it closed.

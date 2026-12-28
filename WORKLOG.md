@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.40.0
+version: 4.41.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
@@ -1128,3 +1128,19 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Checks at `c997943`: 792 passed, 1 skipped; ruff, mypy, and bandit clean; six
   validators pass; `run_atticusbench.py --check` reproduces; stub path runs.
 - Handoff: `agents/handoffs/2026-12-28-drl-043-bench-optional-risk-tier.md`.
+
+## 2026-12-28 — DRL-044: a model run no longer marks its own tree dirty
+
+- DRL-044 is the work item for this fix. Branch
+  `fix/drl-044-model-run-dirty-flag`, stacked on DRL-043 (the optional risk
+  tier, PR #90).
+- `run_atticusbench_models.py` now reads the commit and tree state once, before
+  the first model runs. It used to read them after writing the records.
+- A test with two systems fails on the old runner and passes on the new one; it
+  also checks that real uncommitted changes are still reported. Confirmed with
+  real git in a clean worktree: the first stub run recorded a clean tree, and a
+  second recorded a dirty one because the first was untracked.
+- Checks at `23e1a0e`: 794 passed, 1 skipped; ruff, mypy, and bandit clean; six
+  validators pass; `run_atticusbench.py --check` reproduces.
+- Next: run Qwen3-1.7B on all 33 cases from a clean tree. Handoff:
+  `agents/handoffs/2026-12-28-drl-044-model-run-dirty-flag.md`.

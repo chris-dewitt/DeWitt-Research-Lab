@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.2.0
+version: 1.3.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-20
+last_updated: 2026-12-28
 ---
 
 
@@ -51,6 +51,36 @@ whether anything is still arriving, not how long the whole call may take.
 Start with `-Stub` / `make atticusbench-models-stub`. It runs the whole path
 with a built-in stub that is **not a model**, so if it works, everything except
 the daemon works, and a later failure is about the model rather than the setup.
+
+## Measuring without a laptop
+
+A candidate can carry a second address, `hosted_serving`, pointing at a hosted
+OpenAI-compatible endpoint. The same weights reached over HTTP instead of a
+local daemon, so a 26B model can be measured from a machine that cannot load
+17GB:
+
+```bash
+HF_TOKEN=... uv run python scripts/run_atticusbench_models.py \
+    --hosted --candidate core-gemma4-26b
+```
+
+Three things make this safe to cite:
+
+- **It is a second address, not a second candidate.** `serving` remains the
+  bake-off's only switch, so the candidate set `DIR-004` selects from is
+  unchanged.
+- **The key is never in the register.** `api_key_env` holds the *name* of an
+  environment variable; `parse_serving` rejects anything that is not a plain
+  variable name, because a value there would be a secret in a public file.
+- **A missing key refuses the run.** It does not fall back to an anonymous
+  request: the endpoint's 401 would then be recorded against the model.
+
+A candidate with no `hosted_serving` is skipped under `--hosted` rather than
+falling back to localhost, which would report a refused connection as a result.
+
+**In a cloud session** the credential is usually injected by the network proxy
+rather than held in a variable. Pass `HF_TOKEN=proxy-injected` so the code's
+own check passes; the proxy overwrites the header.
 
 ## What you need
 
@@ -246,6 +276,8 @@ never persisted, so the table below maps codes rather than sentences.
 | `no-plan-provider-error` + `timeout` | The completion exceeded `--timeout` (total budget, default 600 s), or nothing arrived for `--stall-timeout` (default 120 s) | Read `latency_ms` on the record: it now says how long the call actually ran. If it sits at the ceiling, raise `--timeout` or use a smaller quantization |
 | `no-plan-provider-error` + `connection-refused` | Daemon died mid-run | Restart it and re-run; check the host's memory |
 | `no-plan-provider-error` + `not-found` | Tag is not served on that endpoint | Pull it on the daemon answering the port |
+| `no-plan-provider-error` + `payment-required` | Hosted account has no inference credits, or is over quota | Add billing or credits with the provider; nothing about the model is wrong |
+| `no-plan-provider-error` + `rate-limited` | Hosted endpoint throttled the run | Re-run later, or lower `--repeats`; not a model result |
 | `no-plan-provider-error` + `unclassified` | A failure this vocabulary does not name | Re-run with the endpoint's own logs open; then add the marker to `PROVIDER_FAILURES`. Before 2026-09-20 an exhausted total budget landed here, because the message the library raised carried none of the timeout markers; it now classifies as `timeout` |
 | `model-empty-plan` | The model chose to call nothing | Correct on five cases; excessive refusal elsewhere |
 | Scores look impossibly good | You are looking at the stub | The stub's license label is `not-a-model`; check `manifest.json` |

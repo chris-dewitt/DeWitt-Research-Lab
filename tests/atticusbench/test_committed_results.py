@@ -117,7 +117,10 @@ def test_paired_comparisons_are_against_the_reference(committed) -> None:
     assert committed["paired_comparisons"]
     for comparison in committed["paired_comparisons"]:
         assert comparison["left_system"] == "reference-plan-v1"
-        assert comparison["paired_cases"] == committed["cases"]
+        left_out = comparison["unattainable_case_ids"]
+        assert comparison["paired_cases"] + len(left_out) == committed["cases"]
+        right = committed["reports"][comparison["right_system"]]
+        assert left_out == right["unattainable_case_ids"]
         assert comparison["unpaired_case_ids"] == []
         assert comparison["right_only_success"] == 0
 
@@ -263,6 +266,9 @@ def test_a_committed_model_run_carries_truthful_provenance() -> None:
             f"{where} was produced from a dirty tree, so the commit it names "
             "does not describe the code that ran"
         )
+        regrade = manifest.get("rescored_from")
+        if regrade is not None:
+            assert regrade["scoring_tree_dirty"] is False, f"{where} was regraded by unknown code"
         provenance = manifest.get("provenance") or {}
         assert provenance.get("license_label") != "not-a-model", (
             f"{where} is a stub run. The stub proves the plumbing and measures "

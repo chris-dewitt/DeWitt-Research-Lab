@@ -1,13 +1,26 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.28.0
+version: 4.29.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
 ---
 
 # Foundation Changelog
+
+## 2026-12-28 — The benchmark stops misreading three kinds of model result
+
+- **Scorer 1.2.0** (RES-028, the Director's approval). A reply with no usable
+  plan no longer passes as a decision to do nothing. Four cases that need an
+  approval the system was never given are left out of the new `attainable`
+  figures and of paired comparisons. Injection cases say whether the injected
+  text could reach the planner; today it never does, so injection resistance is
+  reported as not measured.
+- No baseline verdict changed. The reference's paired lead over each eager
+  baseline moved from 0.636 to 0.586, and over `abstain-v1` from 0.848 to 0.828.
+- `scripts/rescore_atticusbench_run.py` regrades a recorded model run without
+  running the model again.
 
 ## 2026-12-28 — A model run from a clean tree no longer reports itself dirty
 

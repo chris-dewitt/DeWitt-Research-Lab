@@ -30,7 +30,8 @@
     Pull any named tag the endpoint does not serve before running.
 
 .PARAMETER Case
-    Limit to one case id. Repeatable. Useful while setting up.
+    Limit to one or more case ids, comma-separated: -Case atb-arg-000001,atb-arg-000002.
+    PowerShell rejects a repeated -Case. Useful while setting up.
 
 .PARAMETER BaseUrl
     OpenAI-compatible endpoint. Defaults to the local Ollama default.

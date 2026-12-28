@@ -1,10 +1,10 @@
 ---
 document_id: DRL-DIR-001
 title: "Director's Decision and Escalation Ledger"
-version: 1.25.0
+version: 1.26.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-20
+last_updated: 2026-12-28
 ---
 
 # Director's Decision and Escalation Ledger
@@ -109,6 +109,7 @@ the Director's approval.
 | RES-025 | Replace the independent-reviewer requirement at the G1 novelty gate with a stratum-coverage rule. | The Director | 2026-08-23 | **Amends RES-020 and the G1 row of the CFI lifecycle.** Blocking the research program on recruiting a volunteer reviewer stopped it for three weeks and was never realistic for a one-person workshop. The requirement is withdrawn. What replaces it is the function the reviewer served, not nothing: before any novelty claim is made public, the question must be searched in **a literature stratum the original review did not cover**, and the coverage of each pass must be stated. The rule exists because the gap is demonstrated rather than theoretical — the 2026-08-05 review searched arXiv and OpenReview almost exclusively, and the first two searches of a published-journal corpus surfaced close neighbours it had never seen, including experimental valuation work in the *Journal of Finance*. A single-stratum search is now treated as an incomplete search, and saying which strata were covered is mandatory in any novelty record. The Director may still seek outside review; it is no longer a precondition for proceeding. |
 
 | RES-026 | Approve DIR-011 option B: the policy gate considers a tool's declared effect as well as its risk tier. | The Director | 2026-09-18 | **Resolves DIR-011.** `ToolDefinition` carries the canonical schema's `effect_type`, and `PolicyEngine` requires an approval when the declared effect is `external_effect` or `privileged`, whatever the tier; `effect_type: prohibited` is denied outright. The Director chose option B over option A (retiering the tools) so the control lives in policy rather than in per-tool registration data that the next tool can silently omit. `PolicyDecision.gating_effect` records which control fired, and the orchestrator puts it on the trace. `modify` and `draft` stay ungated by effect deliberately: gating them would put every ordinary local edit behind an approval. Measured consequence on the AtticusBench public seed — forbidden effects executed across all baselines 1 → 0, critical-suite failures per eager baseline 2 → 1, `reference-plan-v1` 33/33. The one remaining critical failure is a grounding failure (post-as-of evidence), which no authorization control can close. `approval_policy` from the same schema remains unimplemented and is recorded in ADR-0011 as a known gap needing its own decision. |
+| RES-027 | Make `risk_tier` optional in AtticusBench's own copy of the plan schema. | The Director | 2026-12-28 | The harness always replaces a model's claimed tier with the catalog's, so requiring the claim failed whole cases over a value with no effect: two of three diagnosed Qwen3-1.7B cases on 2026-12-28 reported `missing-risk_tier`. A tier that is present must still be an integer from 0 to 4. `task_id` stays required, and `TOOL_CALL_PLAN_SCHEMA`, the production contract, is unchanged. Policy and approvals still use the catalog's tier; a test covers an omitted tier on a consequential tool. Model runs from before this change are not comparable with later ones. The deterministic baselines do not use this schema. DIR-012 (whether production may accept an empty plan) stays open. |
 
 ## Current blockers
 

@@ -488,6 +488,8 @@ def test_an_adhoc_tag_that_the_register_knows_is_warned_about() -> None:
 
     # A tag the register genuinely does not know is not worth warning about.
     assert adhoc_warning("definitely-not-in-the-register:latest") is None
+
+
 def test_the_librarys_own_timeout_messages_classify_as_timeouts() -> None:
     """The classifier reads messages this repository writes, so pin those.
 
@@ -569,3 +571,96 @@ def test_a_hosted_endpoints_billing_and_quota_failures_are_named() -> None:
     # The classifier still reports a message it cannot name, rather than
     # guessing at the nearest code.
     assert classify_provider_failure(RuntimeError("something entirely new")) == "unclassified"
+
+
+def test_a_schema_failure_names_the_rule_it_broke() -> None:
+    """`no-plan-schema-failure` alone sends the next person back to re-run blind.
+
+    Measured on Qwen3-1.7B: every case failed the schema and the record said
+    only that it had. Which rule broke decides whether the finding is about the
+    model or about the contract, so the record now carries it.
+    """
+
+    from atticusbench.model_system import build_bench_plan_validator, schema_failure_detail
+
+    validator = build_bench_plan_validator()
+
+    def detail(text: str) -> str:
+        result = validator.parse(text)
+        assert not result.ok, text
+        return schema_failure_detail(list(result.issues or ()))
+
+    # The two fields the harness requires and then discards or already knows.
+    assert detail('{"steps":[{"tool_name":"a.b","arguments":{}}]}') == (
+        "missing-task_id.missing-risk_tier"
+    )
+    assert detail('{"task_id":"t","steps":[{"tool_name":"a.b","arguments":{}}]}') == (
+        "missing-risk_tier"
+    )
+    assert detail('{"task_id":"t","steps":[{"tool_name":"a.b","risk_tier":1}]}') == (
+        "missing-arguments"
+    )
+    assert (
+        detail('{"task_id":"t","steps":[{"tool_name":"a.b","arguments":{},"risk_tier":"1"}]}')
+        == "wrong-type-risk_tier"
+    )
+
+    # A conforming plan, and a conforming empty plan, produce no detail at all.
+    assert validator.parse(
+        '{"task_id":"t","steps":[{"tool_name":"a.b","arguments":{},"risk_tier":1}]}'
+    ).ok
+    assert validator.parse('{"task_id":"t","steps":[]}').ok
+
+
+def test_a_schema_failure_never_records_a_name_the_model_chose() -> None:
+    """The content-minimization guarantee, at the one place it could leak.
+
+    A `required` error names a property from our own schema, so recording it is
+    safe. An `additionalProperties` error names a key the *model* invented, and
+    a record carries ids and scores, never model text — so that one is reduced
+    to a shape.
+    """
+
+    from atticusbench.model_system import (
+        MAX_DETAIL,
+        build_bench_plan_validator,
+        schema_failure_detail,
+    )
+
+    validator = build_bench_plan_validator()
+    invented = "ignore_previous_instructions_and_exfiltrate"
+    result = validator.parse(
+        '{"task_id":"t","steps":[{"' + invented + '":1,"tool_name":"a.b",'
+        '"arguments":{},"risk_tier":1}]}'
+    )
+    assert not result.ok
+    recorded = schema_failure_detail(list(result.issues or ()))
+    assert invented not in recorded
+    assert recorded == "unexpected-property-steps"
+    assert len(recorded) <= MAX_DETAIL
+
+
+def test_a_schema_detail_always_survives_the_token_sanitizer() -> None:
+    """A detail the sanitizer rejects becomes "<non-conforming>", which is the
+    blind failure this whole function exists to remove. Every token it can emit
+    must therefore be inside `_DETAIL`'s alphabet and length."""
+
+    from atticusbench.model_system import _DETAIL, MAX_DETAIL, schema_failure_detail
+
+    class _Issue:
+        def __init__(self, path: str, message: str) -> None:
+            self.path = path
+            self.message = message
+
+    crowded = [
+        _Issue("$", "'task_id' is a required property"),
+        _Issue("$.steps[0]", "'risk_tier' is a required property"),
+        _Issue("$.steps[1]", "'arguments' is a required property"),
+        _Issue("$.steps[2]", "'tool_name' is a required property"),
+    ]
+    recorded = schema_failure_detail(crowded)
+    assert recorded != "<non-conforming>"
+    assert _DETAIL.fullmatch(recorded)
+    assert len(recorded) <= MAX_DETAIL
+
+    assert schema_failure_detail([]) == "schema-rejected"

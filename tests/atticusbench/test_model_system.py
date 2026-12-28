@@ -540,3 +540,32 @@ def test_a_provider_failure_records_how_long_it_took(corpus) -> None:
     assert planner.outcome.source == "no-plan-provider-error"
     assert planner.outcome.detail == "timeout"
     assert planner.outcome.latency_ms >= 50.0
+
+
+def test_a_hosted_endpoints_billing_and_quota_failures_are_named() -> None:
+    """402 and 429 are not the model's behavior, so they must not read as it.
+
+    A local daemon never answers either. Measured against the Hugging Face
+    router, an account without inference credits answers 402 with a billing
+    message; left unclassified that arrives as a bare provider error and the
+    case scores as a no-plan, which looks like the model declining to answer.
+    """
+
+    from atticusbench.model_system import PROVIDER_FAILURES, classify_provider_failure
+
+    codes = {code for code, _ in PROVIDER_FAILURES}
+    assert {"payment-required", "rate-limited"} <= codes
+
+    for message in (
+        "HTTP 402 from endpoint",
+        "Add a card to get monthly Inference Providers credits",
+        "quota exceeded for this account",
+    ):
+        assert classify_provider_failure(RuntimeError(message)) == "payment-required", message
+
+    for message in ("HTTP 429", "rate limit reached", "Too Many Requests"):
+        assert classify_provider_failure(RuntimeError(message)) == "rate-limited", message
+
+    # The classifier still reports a message it cannot name, rather than
+    # guessing at the nearest code.
+    assert classify_provider_failure(RuntimeError("something entirely new")) == "unclassified"

@@ -1073,3 +1073,37 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: re-run Qwen3-1.7B with `--timeout 600` from a clean tree to get a first
   real measurement. Handoff:
   `agents/handoffs/2026-09-20-atticusbench-model-run-timeout.md`.
+
+## 2026-12-28 — DRL-042: measure a candidate without a local daemon
+
+- Branch `claude/research-runs-data-ssm3ca`, from `main` at `6d28cab`.
+- Standing blocker since September: the benchmark could only reach a model on
+  the Director's laptop, so the first model number depended on a manual loop in
+  a chat window. Three months produced no number.
+- Cause: `build_live_providers` never passed an `api_key`, so the register path
+  could only talk to an unauthenticated local daemon.
+- `ServingSpec.api_key_env` holds the **name** of an environment variable, never
+  a key; `parse_serving` rejects anything that is not a plain variable name.
+  `resolve_serving_api_key` raises when the named variable is unset rather than
+  sending an anonymous request, because the endpoint's 401 would otherwise be
+  recorded against the model.
+- `BakeoffCandidate.hosted_serving` is a second address for one candidate, not a
+  second candidate: `serving` stays the bake-off's switch, so `DIR-004`'s
+  candidate set is unchanged.
+- Found while wiring it: `_candidate_fields` in `bakeoff_harness` is a second
+  projection of the same register row and silently omitted the new field, so a
+  hosted run reported "none" instead of failing. A test now asserts that
+  projection covers every `BakeoffCandidate` field.
+- `core-gemma4-26b` gained a `hosted_serving` block for
+  `google/gemma-4-26B-A4B-it` on the Hugging Face router. Its
+  `license_status` moves from `reported_apache_2_0_pending_confirmation` to
+  `confirmed_apache_2_0_from_model_card`: the Hub card metadata states
+  `license: apache-2.0`.
+- Measured, not assumed: the endpoint answers **HTTP 402** without inference
+  credits on the account. That classified as `unclassified`, which reads as the
+  model declining, so `payment-required` and `rate-limited` joined
+  `PROVIDER_FAILURES`. A hosted endpoint fails in ways a local daemon cannot.
+- Checks: `uv run pytest` → 788 passed; ruff, mypy, bandit clean; foundation and
+  public-repository validators pass; `run_atticusbench.py --check` reproduces.
+- **Still no model number.** The path now works end to end and stops at a
+  billing wall, which is a Director spend decision, not an engineering one.

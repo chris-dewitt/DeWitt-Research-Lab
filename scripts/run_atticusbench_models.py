@@ -169,18 +169,19 @@ def ad_hoc_provider(tag: str, base_url: str, *, stall_timeout: float) -> ModelPr
     )
 
 
-def register_serving_tags() -> dict[str, str]:
+def register_serving_tags(*, hosted: bool = False) -> dict[str, str]:
     """Map each register candidate id to the model tag it is served under."""
 
     try:
         candidates = load_candidates(REGISTER)
     except (OSError, ValueError):
         return {}
-    return {
-        candidate.id: candidate.serving.model
-        for candidate in candidates.values()
-        if candidate.serving is not None
-    }
+    served = {}
+    for candidate in candidates.values():
+        spec = candidate.hosted_serving if hosted else candidate.serving
+        if spec is not None:
+            served[candidate.id] = spec.model
+    return served
 
 
 def adhoc_warning(tag: str) -> str | None:
@@ -220,11 +221,18 @@ def resolve_providers(args: argparse.Namespace) -> dict[str, ModelProvider]:
             )
         return providers
 
-    registered = build_live_providers(
-        REGISTER,
-        base_url_override=args.base_url if args.base_url != DEFAULT_BASE_URL else None,
-        stall_timeout=args.stall_timeout,
-    )
+    try:
+        registered = build_live_providers(
+            REGISTER,
+            base_url_override=args.base_url if args.base_url != DEFAULT_BASE_URL else None,
+            stall_timeout=args.stall_timeout,
+            hosted=bool(getattr(args, "hosted", False)),
+        )
+    except ValueError as exc:
+        # A missing credential is a setup problem with one obvious fix, so it
+        # reads as a CLI error rather than a traceback. The message already
+        # names the candidate, the endpoint and the variable.
+        raise SystemExit(str(exc)) from exc
     if args.candidates:
         unknown = sorted(set(args.candidates) - set(registered))
         if unknown:
@@ -627,6 +635,16 @@ def main(argv: list[str] | None = None) -> int:
         "--stub",
         action="store_true",
         help="use the built-in stub provider: no daemon, no model, plumbing only",
+    )
+    parser.add_argument(
+        "--hosted",
+        action="store_true",
+        help=(
+            "reach each candidate at its hosted endpoint instead of a local "
+            "daemon, using the register's hosted_serving block. Needs the key "
+            "named by that block's api_key_env. Candidates without a hosted "
+            "block are skipped"
+        ),
     )
     parser.add_argument(
         "--candidate",

@@ -50,7 +50,7 @@ candidates:
     family: Gemma 4 26B-class
     revision_label: "ollama:gemma4:26b"
     license_label: Apache-2.0
-    license_status: reported_apache_2_0_pending_confirmation
+    license_status: confirmed_apache_2_0_from_model_card
     open_weight: true
     hardware_class: gpu-24gb-class
     estimated_vram_gb: 16
@@ -62,6 +62,17 @@ candidates:
       runtime: ollama
       model: gemma4:26b
       quantization: Q4_K_M
+    # The same weights over a hosted OpenAI-compatible endpoint, so this
+    # candidate can be measured from a machine that cannot run 17GB locally.
+    # A second address for one model, not a second candidate: `serving` above
+    # stays the bake-off's switch, so DIR-004's candidate set is unchanged.
+    # `api_key_env` is the NAME of an environment variable. The key itself is
+    # never in this file.
+    hosted_serving:
+      runtime: hf-router
+      model: google/gemma-4-26B-A4B-it
+      base_url: https://router.huggingface.co/v1
+      api_key_env: HF_TOKEN
     limitations:
       - Reported parameters 25.8B, Q4_K_M, 262144 context (ollama show, 2026-08-09).
       - License read from the packaged model card, not the upstream publisher page;

@@ -332,6 +332,10 @@ class BenchModelPlanner:
         self._by_name = {tool.name: tool for tool in self.catalog}
         self.outcome = PlanOutcome()
 
+    @property
+    def plan_failed(self) -> bool:
+        return self.outcome.source.startswith("no-plan")
+
     def plan(self, request: TaskRequest) -> list[ToolCall]:
         self.outcome = PlanOutcome()
         self.last_plan = []

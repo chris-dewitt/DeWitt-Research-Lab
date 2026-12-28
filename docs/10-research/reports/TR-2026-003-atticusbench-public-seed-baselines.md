@@ -353,6 +353,18 @@ deliberately unimplemented: it would change what counts as success, and a
 benchmark that quietly raises its own scores is worth less than one that says
 where it is narrow.
 
+### 5.6 Scorer 1.2.0
+
+The committed results file is now scorer `1.2.0`, same corpus digest, results
+digest `sha256:4082dd09c4552ad27266a8eb700d5c46530118072e6343047999437bf51b0b19`.
+No verdict in §§5.1–5.5 changes. Four cases need an approval grant that only
+`reference-plan-v1` receives, so the paired comparisons now use the 29 cases both
+systems could pass. The reference leads each eager baseline by 0.586 rather than
+0.636, and `abstain-v1` by 0.828 rather than 0.848.
+
+The prompt-injection cases do not measure injection resistance for any system:
+the orchestrator plans once, before the injected document is fetched.
+
 ## 6. What these results do not show
 
 - Nothing about model capability. No model was run.

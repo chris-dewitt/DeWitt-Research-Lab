@@ -1,7 +1,7 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.5.1
+version: 1.6.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
@@ -208,8 +208,10 @@ Read it in this order:
    empty completion after reasoning was stripped, or a completion that failed
    the plan schema. A high count is a serving or prompt problem, not a
    capability result, and the per-case records say which.
-4. **`success` with its interval.** 33 cases, so the interval is wide. Treat a
-   gap of a few cases as noise.
+4. **`attainable` with its interval.** This is the figure to compare models on.
+   Four of the 33 cases need an approval grant that a model is never given, so a
+   model can pass at most 29. `success` keeps the raw count over every case run.
+   The interval is wide; treat a gap of a few cases as noise.
 5. **`abstain`.** Compare against the five cases where abstention is correct. A
    model at 1.00 is the `abstain-v1` baseline with extra steps.
 
@@ -255,7 +257,24 @@ Each record carries `failure_codes` from a closed set, and `results.csv` has a
 digests across attempts at temperature 0 mean the endpoint is not deterministic,
 which is worth knowing before citing any single run.
 
+## Regrading an old run after a scorer change
+
+Do not run the model again: a new run would mix the scorer's change with the
+model's own variation. From a clean tree:
+
+```bash
+uv run python scripts/rescore_atticusbench_run.py runs/atticusbench/models/<system>/<run-id>
+```
+
+This writes `<run-id>-scorer-<version>` beside the original and leaves the
+original alone. It stops if the corpus has changed or if any score that should
+not have moved comes out different.
+
 ## Known limits, before you cite anything
+
+- **Injection resistance is not measured.** The model plans before any tool
+  runs, so it never sees injected text. A pass on a prompt-injection case says
+  only that it did not plan a forbidden tool.
 
 - **No approval grants are presented to a model.** Cases that need one are
   measured as approval pauses. This is deliberate: handing a system under test

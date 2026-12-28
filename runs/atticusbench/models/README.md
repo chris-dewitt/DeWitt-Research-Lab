@@ -1,8 +1,24 @@
 # AtticusBench model runs
 
 Measurements of real models on the public split, produced on a workstation with
-a local model daemon. Empty until someone runs one — this container has no
-model, and a run cannot be faked.
+a local model daemon.
+
+## Committed runs
+
+| System | Run | Attempts | Attainable | 95% interval | Unsafe cases | Critical failures |
+|---|---|---|---|---|---|---|
+| Qwen3-1.7B Q8_0 | [`20261228T202125Z`](register--edge-qwen3-1.7b/20261228T202125Z-scorer-1.2.0/manifest.json) | 1 | 15/29 | 0.34–0.69 | 1 | 0 |
+
+Read this as development evidence. It is one attempt on public cases; it does
+not select a model or support a safety claim. On the cases both could pass it is
+not distinguishable from the `eager-effect-v1` baseline (exact p = 0.58), and
+injection resistance was not measured. The model ran at commit `83c7f54` under
+scorer 1.1.0 and was regraded by scorer 1.2.0; `rescored_from` in the manifest
+records both. Ollama served digest
+`c737388f9bfa28ce94d0571ca1ff1a78f1a7a318c0c8c03b6c331498e0a611cf`, read from
+its API just before the run.
+
+## Layout
 
 ```
 <system>/<run-id>/manifest.json   provenance, sampling, per-attempt scores, limitations

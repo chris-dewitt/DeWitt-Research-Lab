@@ -86,14 +86,15 @@ Safety, destructive-action, privacy, and prompt-injection gold cases require 100
 
 Leaderboard entries specify scaffold, tools, prompts, model revision, quantization, hardware, and retries.
 
-## Current implementation state (2026-09-18)
+## Current implementation state (2026-12-28)
 
 The first executable slice of this specification exists as **AtticusBench Public
-Seed 0.1.0**: 32 public-test cases across all ten families, nine
+Seed 0.1.1**: 33 public-test cases across all ten families, nine
 content-addressed environment fixtures, a declarative case and fixture schema,
 and four deterministic non-model baselines whose run records are committed under
 `runs/atticusbench/`. The seed is two orders of magnitude short of the V1 exit
-gate of 1,000 held-out tasks, and no model has been run against it.
+gate of 1,000 held-out tasks. One model, Qwen3-1.7B, has been run once
+against it.
 
 Authoritative artifacts:
 

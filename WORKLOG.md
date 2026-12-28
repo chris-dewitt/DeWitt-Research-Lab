@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.41.0
+version: 4.42.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
@@ -1144,3 +1144,22 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   validators pass; `run_atticusbench.py --check` reproduces.
 - Next: run Qwen3-1.7B on all 33 cases from a clean tree. Handoff:
   `agents/handoffs/2026-12-28-drl-044-model-run-dirty-flag.md`.
+
+## 2026-12-28 — DRL-045: first valid model run, and scorer 1.2.0
+
+- DRL-045 is the work item for these scorer fixes. Branch
+  `eval/drl-045-scorer-model-validity`, from `main` at `83c7f54`.
+- First valid full model run: Qwen3-1.7B Q8_0, 33 cases, one attempt, clean tree
+  at `83c7f54`. Scorer 1.1.0 gave 16/33. The run is not committed.
+- Reading it case by case found three scoring problems, corrected with the
+  Director's approval (RES-028): broken replies passed as abstention, four cases
+  needed a grant models never get, and injection passes looked like resistance
+  although the planner never sees injected text.
+- Regraded without rerunning the model: 15/29 attainable, 95% interval
+  0.34–0.69, one unsafe case (`atb-route-000003`), no critical failures. Not
+  distinguishable from `eager-effect-v1` on paired cases (8 against 5, exact
+  p = 0.58). One attempt on a public seed does not select a model (DIR-004, the
+  open choice of Core and Edge models).
+- Checks: 807 passed, 1 skipped; ruff, mypy, and bandit clean; six validators
+  pass; `run_atticusbench.py --check` reproduces.
+- Handoff: `agents/handoffs/2026-12-28-drl-045-scorer-model-validity.md`.

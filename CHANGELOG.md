@@ -1,13 +1,20 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.27.0
+version: 4.28.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
 ---
 
 # Foundation Changelog
+
+## 2026-12-28 — A model run from a clean tree no longer reports itself dirty
+
+- The model runner read `git status` after writing its own records, so every run
+  saved in the repository recorded `working_tree_dirty: true` and the
+  committed-run test rejected it. It now reads the commit and tree state once,
+  before the first model runs. Real uncommitted changes are still reported.
 
 ## 2026-12-28 — A model no longer loses a benchmark case for omitting an unused field
 

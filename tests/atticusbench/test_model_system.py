@@ -711,3 +711,40 @@ def test_a_schema_detail_always_survives_the_token_sanitizer() -> None:
     assert len(recorded) <= MAX_DETAIL
 
     assert schema_failure_detail([]) == "schema-rejected"
+
+
+@pytest.mark.parametrize("dirty_before", [False, True])
+def test_a_run_reports_the_tree_it_started_from(monkeypatch, tmp_path, dirty_before) -> None:
+    """A run's own records must not make it look dirty, and real edits must.
+
+    Two systems, because the first one's output is on disk before the second
+    one starts.
+    """
+
+    import scripts.run_atticusbench_models as runner
+
+    out = tmp_path / "models"
+
+    def fake_git(*arguments: str) -> str:
+        if arguments[0] == "rev-parse":
+            return "abc123\n"
+        lines = [" M scripts/edited.py"] if dirty_before else []
+        # What git reports once a run directory exists inside the repository.
+        if out.exists():
+            lines.append("?? runs/atticusbench/models/")
+        return "\n".join(lines)
+
+    monkeypatch.setattr(runner, "_git", fake_git)
+    monkeypatch.setattr(
+        runner,
+        "resolve_providers",
+        lambda args: {"stub-a": StubPlanProvider(), "stub-b": StubPlanProvider()},
+    )
+    assert runner.main(["--case", "atb-route-000001", "--out", str(out)]) == 0
+
+    manifests = sorted(out.glob("*/*/manifest.json"))
+    assert len(manifests) == 2
+    for path in manifests:
+        environment = json.loads(path.read_text(encoding="utf-8"))["environment"]
+        assert environment["code_commit"] == "abc123"
+        assert environment["working_tree_dirty"] is dirty_before

@@ -64,7 +64,7 @@
       "id": "atticusbench-public-seed-dataset-card",
       "kind": "document",
       "uri": "repo://datasets/atticusbench/docs/DATASET_CARD.md",
-      "digest": "sha256:91aa8be747297cadbfd989ff9329ce57cb404f3fe2f35c9df7bc1d411fb8b230",
+      "digest": "sha256:4657715721429e5307f0db681954dc55c6c6f5719c87673ad4320c1a9c65e547",
       "classification": "public",
       "media_type": "text/markdown",
       "title": "Dataset card",
@@ -100,7 +100,7 @@
       "id": "atticusbench-public-seed-baseline-results",
       "kind": "report",
       "uri": "repo://runs/atticusbench/results.json",
-      "digest": "sha256:e1e32699ede493b3a128a15b459a2f0ea358902079f1ba128c8cba6b36183fb3",
+      "digest": "sha256:e5f4e144cb9f7f9c36a26f8177b38a7d2b55fdfa1e62d6c4f270021af7acbc80",
       "classification": "public",
       "media_type": "application/json",
       "title": "Deterministic baseline results",
@@ -108,5 +108,5 @@
       "source_system": "dewitt-research-lab"
     }
   ],
-  "manifest_digest": "sha256:c7b1450680acb2e4d3d9725f1747871e315ef4d95d8996562146cdb1ccabbf2f"
+  "manifest_digest": "sha256:0bc2a0c1662ca4c26271e82f9dfb1856534a256a95bcdac5b323df55d07edc5c"
 }

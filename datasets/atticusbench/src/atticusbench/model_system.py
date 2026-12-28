@@ -20,7 +20,7 @@ from __future__ import annotations
 import copy
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -203,6 +203,64 @@ PROVIDER_FAILURES: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 
 
+#: Every property name the plan schema itself defines. A path segment outside
+#: this set was chosen by the model, not by the schema, so it is reported as a
+#: shape and never as the name itself: a record carries ids and scores, not
+#: model text.
+PLAN_SCHEMA_PROPERTIES: frozenset[str] = frozenset(
+    {"task_id", "steps", "tool_name", "arguments", "risk_tier"}
+)
+
+
+def schema_failure_detail(issues: Sequence[Any]) -> str:
+    """Name which plan-schema rules a completion broke, without quoting it.
+
+    `no-plan-schema-failure` on its own says a completion did not satisfy the
+    contract and nothing about which part, so the next person re-runs blind.
+    The schema is ours, so naming the rule that failed is safe; the model's own
+    text is not, so a path segment the schema does not define is reduced to
+    `other`.
+    """
+
+    tokens: list[str] = []
+    for issue in issues[:3]:
+        path = str(getattr(issue, "path", "") or "")
+        # "$.steps[0].risk_tier" -> the last schema-defined segment.
+        segments = [seg.split("[")[0] for seg in path.replace("$", "").split(".") if seg]
+        named = [seg for seg in segments if seg in PLAN_SCHEMA_PROPERTIES]
+        leaf = named[-1] if named else ("root" if path in ("$", "") else "other")
+        message = str(getattr(issue, "message", "") or "").lower()
+        if "required" in message:
+            kind = "missing"
+            # jsonschema reports a required-property error at the PARENT path,
+            # so the leaf would read "steps" when the real answer is which
+            # property is absent. That name comes from our schema, not the
+            # model, so it is safe to use -- and it is the whole diagnosis.
+            for known in sorted(PLAN_SCHEMA_PROPERTIES):
+                if f"'{known}'" in message:
+                    leaf = known
+                    break
+        elif "additional" in message:
+            kind = "unexpected-property"
+        elif "type" in message:
+            kind = "wrong-type"
+        else:
+            kind = "invalid"
+        # `.` separates, and every character stays inside `_DETAIL`'s alphabet:
+        # a token the sanitizer rejects becomes "<non-conforming>", which is
+        # exactly the blind failure this function exists to remove.
+        token = f"{kind}-{leaf}"
+        if token not in tokens:
+            tokens.append(token)
+    if not tokens:
+        return "schema-rejected"
+    joined = ".".join(tokens)
+    while len(joined) > MAX_DETAIL and len(tokens) > 1:
+        tokens.pop()
+        joined = ".".join(tokens)
+    return _safe_detail(joined[:MAX_DETAIL])
+
+
 @dataclass(slots=True)
 class PlanOutcome:
     """What the model produced for one case, and what became of it."""
@@ -301,6 +359,7 @@ class BenchModelPlanner:
         result = self._validator.parse(response.content)
         if not result.ok or not isinstance(result.data, dict):
             self.outcome.source = "no-plan-schema-failure"
+            self.outcome.detail = schema_failure_detail(list(result.issues or ()))
             return []
 
         calls = self._to_calls(request, result.data)

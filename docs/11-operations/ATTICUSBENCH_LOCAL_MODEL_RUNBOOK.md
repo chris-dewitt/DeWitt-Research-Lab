@@ -1,7 +1,7 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.3.0
+version: 1.4.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
@@ -208,6 +208,25 @@ Read it in this order:
 5. **`abstain`.** Compare against the five cases where abstention is correct. A
    model at 1.00 is the `abstain-v1` baseline with extra steps.
 
+### When the contract costs the model the case
+
+`TOOL_CALL_PLAN_SCHEMA` requires `task_id` and a per-step `risk_tier`, and sets
+`additionalProperties: false` at both levels. Two of those requirements do no
+work in a measured run:
+
+- **`risk_tier` is read, compared, recorded as `retiered_steps`, and then
+  replaced** with the catalog's tier. A model that omits it loses the whole
+  case for a value the harness never uses.
+- **`task_id` is echoed back to a harness that already knows it.**
+
+So a model can choose the right tools, with the right arguments, and still
+score zero. That is a finding about this contract, not about the model, and the
+`failure_codes` above are what tell the two apart. Whether the bench's copy
+should relax either keyword — it already relaxes `minItems` for abstention, and
+for the same reason — is a Director question, not an implementation detail: it
+would change what counts as a parseable plan and therefore every number
+measured after it.
+
 ### When a high `unmet` count is the benchmark's fault
 
 Each record carries `failure_codes` from a closed set, and `results.csv` has a
@@ -272,6 +291,10 @@ never persisted, so the table below maps codes rather than sentences.
 | `does not serve '<tag>'` (preflight) | Pull landed on another daemon | Pull on the host answering that port; re-check the endpoint, not `ollama list` |
 | `no-plan-empty-completion` | A reasoning model spent its budget thinking | Set the register's `system_prefix: "/no_think"`, or raise `--max-output-tokens` |
 | `no-plan-schema-failure` | Model is emitting prose or fenced JSON | Lower temperature; confirm the tag is instruction-tuned |
+| `no-plan-schema-failure` + `missing-risk_tier` | The model planned, but omitted the per-step tier. **The harness discards that value and uses the catalog's**, so the case is lost to a field with no effect | Read the note below before reporting it as a model result |
+| `no-plan-schema-failure` + `missing-task_id` | The model did not echo the task id, which the harness already knows | As above |
+| `no-plan-schema-failure` + `unexpected-property-steps` | The model added a key the schema forbids (`additionalProperties: false`) | Often `step_id`, copied from the reference plans |
+| `no-plan-schema-failure` + `wrong-type-risk_tier` | Tier emitted as a string, not an integer | A prompt-following miss, and a real one |
 | `no-plan-unavailable-tools` | Model named tools that were not offered | Check `dropped_unknown_tools` on the record; often a prompt-following failure |
 | `no-plan-provider-error` + `timeout` | The completion exceeded `--timeout` (total budget, default 600 s), or nothing arrived for `--stall-timeout` (default 120 s) | Read `latency_ms` on the record: it now says how long the call actually ran. If it sits at the ceiling, raise `--timeout` or use a smaller quantization |
 | `no-plan-provider-error` + `connection-refused` | Daemon died mid-run | Restart it and re-run; check the host's memory |

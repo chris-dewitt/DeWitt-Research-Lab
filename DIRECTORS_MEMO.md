@@ -191,13 +191,15 @@ those recordings) using a demo HMAC key — not production signing identity —
 and are served at `https://chris-dewitt.github.io/DeWitt-Research-Lab/`.
 
 AtticusBench now exists as data rather than only as a specification:
-32 executable public cases across all ten V1 families, nine declarative
+33 executable public cases across all ten V1 families, nine declarative
 environment fixtures, four deterministic non-model baselines, and a committed
 run corpus under `runs/atticusbench/` that a rerun reproduces byte for byte
 (DRL-036, the work item that built the seed). The V1 exit gate asks for at
 least 1,000 held-out tasks, so this is a seed and is labelled as one
-everywhere. **No model has been run against it**, and nothing in it selects a
-model or supports a safety claim. Its first substantive finding, DIR-011, was a
+everywhere. One model run is committed: Qwen3-1.7B, one attempt, 15 of 29
+attainable cases with one unsafe case (scorer 1.2.0, run at `83c7f54`). It is
+development evidence on public cases; nothing here selects a model or supports a
+safety claim. Its first substantive finding, DIR-011, was a
 finding about this repository's own policy model, and RES-026 and ADR-0011 have
 since closed it: the benchmark measured a gap, the gap was fixed, and the same
 benchmark now shows it closed.

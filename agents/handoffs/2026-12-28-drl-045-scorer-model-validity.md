@@ -67,13 +67,14 @@ Results from scorer 1.1.0 are not comparable. Regrade them; do not rerun.
 
 Untracked in the Director's checkout, under
 `runs/atticusbench/models/register--edge-qwen3-1.7b/`: the run above, its regrade
-`20261228T202125Z-scorer-1.2.0`, and three earlier dirty diagnostic runs. Only
-the regrade meets the committed-run test. Also `docs/08-web-brand/assets/`.
+`20261228T202125Z-scorer-1.2.0` (now committed), and three earlier dirty
+diagnostic runs. Only the regrade meets the committed-run test. Also `docs/08-web-brand/assets/`.
 
 ## 9. Next task
 
-Director: decide whether to commit the regraded run. Then measure SmolLM3-3B and
-Qwen3-1.7B with three repeats each.
+The Director approved committing the regraded run. Next, measure SmolLM3-3B and
+Qwen3-1.7B with three repeats each. Merge this branch with a merge commit: the
+manifest names `9c1ec21` as the grading commit, and a squash would orphan it.
 
 ## 10. Reading order
 

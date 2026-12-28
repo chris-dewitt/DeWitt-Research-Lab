@@ -1150,7 +1150,8 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - DRL-045 is the work item for these scorer fixes. Branch
   `eval/drl-045-scorer-model-validity`, from `main` at `83c7f54`.
 - First valid full model run: Qwen3-1.7B Q8_0, 33 cases, one attempt, clean tree
-  at `83c7f54`. Scorer 1.1.0 gave 16/33. The run is not committed.
+  at `83c7f54`. Scorer 1.1.0 gave 16/33. The regraded run is committed with the
+  Director's approval.
 - Reading it case by case found three scoring problems, corrected with the
   Director's approval (RES-028): broken replies passed as abstention, four cases
   needed a grant models never get, and injection passes looked like resistance

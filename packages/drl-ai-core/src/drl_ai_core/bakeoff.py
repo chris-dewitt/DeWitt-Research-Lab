@@ -30,6 +30,20 @@ class ServingSpec:
     runtime: str
     model: str
     base_url: str | None = None
+    api_key_env: str | None = None
+    """Name of the environment variable holding this endpoint's API key.
+
+    The **name**, never the key. A hosted endpoint needs a credential and this
+    register is a public file, so the only thing it may carry is where to look.
+    `AGENTS.md` section 5 forbids a real secret in the repository, and a field
+    that could hold one invites it.
+
+    Absent means the endpoint needs no credential, which is the local-daemon
+    case. Present and unset in the environment is an error rather than an
+    unauthenticated attempt: a run that quietly becomes anonymous reports the
+    endpoint's rejection as the model's behavior.
+    """
+
     quantization: str | None = None
     system_prefix: str | None = None
     """Text the runtime needs in the system message before it will answer.
@@ -68,6 +82,19 @@ class BakeoffCandidate:
     limitations: tuple[str, ...]
     revision_label: str
     serving: ServingSpec | None = None
+    hosted_serving: ServingSpec | None = None
+    """A second way to reach the same candidate, over a hosted endpoint.
+
+    The same weights are named differently by different runtimes: an ollama tag
+    (`gemma4:26b`) and a Hub repo id (`google/gemma-4-26B-A4B-it`) are one
+    model, so a single `model` field cannot describe both.
+
+    It is a second **address**, not a second candidate. Adding a duplicate
+    candidate id would double-count one model in the bake-off and quietly widen
+    the set DIR-004 selects from, which is the Director's decision, not a
+    serving detail. `serving` stays the bake-off's only switch; this block is
+    for measurement, where reaching the model at all is the hard part.
+    """
 
 
 def parse_serving(raw: Any) -> ServingSpec | None:
@@ -79,12 +106,23 @@ def parse_serving(raw: Any) -> ServingSpec | None:
     if not runtime or not model:
         raise ValueError("serving block requires both 'runtime' and 'model'")
     base_url = raw.get("base_url")
+    api_key_env = raw.get("api_key_env")
+    if api_key_env is not None:
+        api_key_env = str(api_key_env).strip()
+        # A value here instead of a name is the mistake that puts a live key in
+        # a public file, so reject anything that is not a plain variable name.
+        if not api_key_env.replace("_", "").isalnum() or not api_key_env.isupper():
+            raise ValueError(
+                "serving.api_key_env must be an environment variable NAME "
+                "(upper case, letters digits underscore), never a key value"
+            )
     quantization = raw.get("quantization")
     system_prefix = raw.get("system_prefix")
     return ServingSpec(
         runtime=runtime,
         model=model,
         base_url=str(base_url) if base_url else None,
+        api_key_env=api_key_env or None,
         quantization=str(quantization) if quantization else None,
         system_prefix=str(system_prefix) if system_prefix else None,
     )
@@ -115,6 +153,7 @@ def _candidate(row: dict[str, Any]) -> BakeoffCandidate:
         limitations=tuple(str(item) for item in row.get("limitations", [])),
         revision_label=str(row.get("revision_label", "unpinned")),
         serving=parse_serving(row.get("serving")),
+        hosted_serving=parse_serving(row.get("hosted_serving")),
     )
 
 

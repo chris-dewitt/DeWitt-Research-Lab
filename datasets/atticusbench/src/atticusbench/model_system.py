@@ -189,6 +189,13 @@ PROVIDER_FAILURES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("not-found", ("404", "not found")),
     ("unauthorized", ("401", "unauthorized")),
     ("forbidden", ("403", "forbidden")),
+    # Hosted endpoints fail in ways a local daemon cannot. Both of these read
+    # as the model refusing or stalling if they are left unclassified, and
+    # neither is about the model at all: one is an unpaid account, the other a
+    # quota. Measured on the Hugging Face router on 2026-12-28, which answers
+    # 402 with a billing message when the account has no inference credits.
+    ("payment-required", ("402", "payment required", "credits", "quota exceeded")),
+    ("rate-limited", ("429", "rate limit", "too many requests")),
     ("tls", ("certificate", "ssl", "tls")),
     ("unreachable", ("name or service not known", "no route", "unreachable", "dns")),
     ("closed-weight-rejected", ("closed-weight", "closed weight", "open_weight")),

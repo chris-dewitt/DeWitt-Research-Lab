@@ -1,13 +1,23 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.26.0
+version: 4.27.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-19
+last_updated: 2026-12-28
 ---
 
 # Foundation Changelog
+
+## 2026-12-28 — A model no longer loses a benchmark case for omitting an unused field
+
+- AtticusBench's copy of the plan schema makes the per-step `risk_tier` optional
+  (RES-027, the Director's approval of this change). The harness already
+  replaced that value with the catalog's tier. A tier that is present is still
+  validated, and the production plan schema is unchanged.
+- **Model runs from before this change are not comparable with later ones.** The
+  deterministic baselines do not use this schema and are unaffected.
+- The Windows runner's help now shows the comma-separated `-Case` form.
 
 ## 2026-09-19 — The scorer now says whether a failure was dangerous or merely off-route
 

@@ -78,14 +78,21 @@ def build_bench_plan_validator(*, max_repair_attempts: int = 2) -> StructuredOut
     forbids an empty plan a model deciding correctly is indistinguishable from a
     model emitting prose — both fail to parse.
 
-    So the bench relaxes exactly one keyword and nothing else. Whether the
+    A step may also omit ``risk_tier`` (RES-027). The harness replaces whatever
+    the model claims with the catalog's tier, so requiring the claim failed whole
+    cases over a value with no effect. A tier that is present must still be an
+    integer from 0 to 4, and a wrong one is still recorded in ``retiered_steps``.
+
+    The bench relaxes those two keywords and nothing else. Whether the
     production contract should also permit an empty plan — today Atticus cannot
     abstain through the model path at all — is a Director question, recorded as
     DIR-012 rather than settled here.
     """
 
     schema = copy.deepcopy(TOOL_CALL_PLAN_SCHEMA)
-    schema["properties"]["steps"]["minItems"] = 0
+    steps = schema["properties"]["steps"]
+    steps["minItems"] = 0
+    steps["items"]["required"].remove("risk_tier")
     return StructuredOutputValidator(
         schema,
         max_repair_attempts=max_repair_attempts,

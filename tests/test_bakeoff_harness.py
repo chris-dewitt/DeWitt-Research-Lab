@@ -853,3 +853,122 @@ def test_resolution_serialises_into_the_decision_dict() -> None:
         "is_resolved",
         "note",
     }
+
+
+def test_a_local_candidate_needs_no_credential() -> None:
+    """No `api_key_env` means a daemon that wants no key. Unchanged behavior."""
+
+    from drl_ai_core.bakeoff import ServingSpec
+    from drl_ai_core.bakeoff_harness import resolve_serving_api_key
+
+    local = ServingSpec(runtime="ollama", model="qwen3:1.7b")
+    assert resolve_serving_api_key("edge-local", local) is None
+
+
+def test_a_hosted_candidate_reads_its_key_from_the_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from drl_ai_core.bakeoff import ServingSpec
+    from drl_ai_core.bakeoff_harness import resolve_serving_api_key
+
+    hosted = ServingSpec(
+        runtime="hf-router",
+        model="Qwen/Qwen3-1.7B",
+        base_url="https://router.huggingface.co/v1",
+        api_key_env="DRL_TEST_TOKEN",
+    )
+    monkeypatch.setenv("DRL_TEST_TOKEN", "a-value-only-the-environment-holds")
+    assert resolve_serving_api_key("edge-hosted", hosted) == "a-value-only-the-environment-holds"
+
+
+def test_a_missing_credential_refuses_the_run_instead_of_going_anonymous(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The deny path, and the reason the resolver exists.
+
+    Sending the request without the key is the tempting fallback: the endpoint
+    answers 401, that arrives through the provider-failure path, and the record
+    reports it against the model. A run that cannot authenticate has measured
+    nothing, so it fails here instead.
+    """
+
+    from drl_ai_core.bakeoff import ServingSpec
+    from drl_ai_core.bakeoff_harness import resolve_serving_api_key
+
+    hosted = ServingSpec(
+        runtime="hf-router",
+        model="Qwen/Qwen3-1.7B",
+        base_url="https://router.huggingface.co/v1",
+        api_key_env="DRL_TEST_ABSENT_TOKEN",
+    )
+    monkeypatch.delenv("DRL_TEST_ABSENT_TOKEN", raising=False)
+    with pytest.raises(ValueError) as raised:
+        resolve_serving_api_key("edge-hosted", hosted)
+    message = str(raised.value)
+    assert "DRL_TEST_ABSENT_TOKEN" in message
+    assert "edge-hosted" in message
+
+    # Blank is the same as absent: an empty Bearer is still anonymous.
+    monkeypatch.setenv("DRL_TEST_ABSENT_TOKEN", "   ")
+    with pytest.raises(ValueError):
+        resolve_serving_api_key("edge-hosted", hosted)
+
+
+def test_the_register_may_name_a_variable_but_never_hold_a_key() -> None:
+    """`api_key_env` is a name. A value there would be a secret in a public file."""
+
+    from drl_ai_core.bakeoff import parse_serving
+
+    ok = parse_serving(
+        {"runtime": "hf-router", "model": "Qwen/Qwen3-1.7B", "api_key_env": "HF_TOKEN"}
+    )
+    assert ok is not None
+    assert ok.api_key_env == "HF_TOKEN"
+
+    # Anything shaped like a credential rather than a variable name is refused.
+    for looks_like_a_key in ("hf_AbCdEfGhIjKlMnOp", "sk-proj-0123456789", "my-token", "Bearer x"):
+        with pytest.raises(ValueError, match="NAME"):
+            parse_serving(
+                {
+                    "runtime": "hf-router",
+                    "model": "Qwen/Qwen3-1.7B",
+                    "api_key_env": looks_like_a_key,
+                }
+            )
+
+
+def test_both_register_parsers_populate_every_candidate_field() -> None:
+    """Two code paths read the register; a new field can land in only one.
+
+    `bakeoff.parse_candidate` and `bakeoff_harness._candidate_fields` each
+    project a register row onto `BakeoffCandidate`. `hosted_serving` was added
+    to the first and missed by the second, so a hosted run found no candidates
+    and reported "none" rather than failing. This asserts the duplication stays
+    honest instead of trusting it.
+    """
+
+    from dataclasses import fields as dataclass_fields
+
+    from drl_ai_core.bakeoff import BakeoffCandidate
+    from drl_ai_core.bakeoff_harness import _candidate_fields
+
+    row = {
+        "id": "probe",
+        "role": "core",
+        "serving": {"runtime": "ollama", "model": "local:tag"},
+        "hosted_serving": {
+            "runtime": "hf-router",
+            "model": "org/model",
+            "base_url": "https://example.invalid/v1",
+            "api_key_env": "PROBE_TOKEN",
+        },
+    }
+    projected = _candidate_fields(row)
+    declared = {f.name for f in dataclass_fields(BakeoffCandidate)}
+    missing = declared - set(projected)
+    assert not missing, f"_candidate_fields omits candidate field(s): {sorted(missing)}"
+
+    # And the omission that actually happened, named directly.
+    assert projected["hosted_serving"] is not None
+    assert projected["hosted_serving"].model == "org/model"
+    assert projected["hosted_serving"].api_key_env == "PROBE_TOKEN"

@@ -21,6 +21,7 @@ needs in order to.
 from __future__ import annotations
 
 import json
+import os
 import statistics
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field, fields
@@ -29,7 +30,7 @@ from typing import Any
 
 import yaml
 
-from .bakeoff import BakeoffCandidate, load_bakeoff_register, parse_serving
+from .bakeoff import BakeoffCandidate, ServingSpec, load_bakeoff_register, parse_serving
 from .http_provider import DEFAULT_STALL_TIMEOUT_SECONDS, HttpOpenAICompatibleProvider
 from .providers import (
     ChatMessage,
@@ -1086,7 +1087,35 @@ def _candidate_fields(row: Mapping[str, Any]) -> dict[str, Any]:
         "source_url": str(row.get("source_url", "")),
         "limitations": tuple(row.get("limitations", ())),
         "serving": parse_serving(row.get("serving")),
+        "hosted_serving": parse_serving(row.get("hosted_serving")),
     }
+
+
+def resolve_serving_api_key(candidate_id: str, serving: ServingSpec) -> str | None:
+    """Read a hosted endpoint's key from the environment, or refuse to run.
+
+    Three behaviors, and the third is the point:
+
+    - No ``api_key_env``: the endpoint needs no credential. A local daemon.
+    - ``api_key_env`` set and present: the key is read from the environment and
+      never from the register, which is a public file.
+    - ``api_key_env`` set and missing or blank: **raise**. The tempting
+      alternative is to send the request anonymously and let the endpoint
+      answer, but a 401 then arrives through the provider-failure path and is
+      recorded against the model. A measurement that cannot authenticate has
+      not measured anything, and saying so here is cheaper than explaining an
+      unauthorized row later.
+    """
+
+    if serving.api_key_env is None:
+        return None
+    key = os.environ.get(serving.api_key_env, "").strip()
+    if not key:
+        raise ValueError(
+            f"candidate {candidate_id!r} is served from {serving.base_url or 'its endpoint'} "
+            f"and needs {serving.api_key_env}, which is unset. Export it and re-run."
+        )
+    return key
 
 
 def build_live_providers(
@@ -1095,6 +1124,7 @@ def build_live_providers(
     base_url_override: str | None = None,
     stall_timeout: float = DEFAULT_STALL_TIMEOUT_SECONDS,
     stream: bool = True,
+    hosted: bool = False,
 ) -> dict[str, ModelProvider]:
     """Build a provider for every candidate the register says has been served.
 
@@ -1112,12 +1142,17 @@ def build_live_providers(
     """
     providers: dict[str, ModelProvider] = {}
     for candidate in load_candidates(register_path).values():
-        serving = candidate.serving
+        # `hosted` asks for the candidate's hosted address. A candidate without
+        # one is skipped rather than silently falling back to its local block:
+        # the fallback would point a hosted run at localhost and report the
+        # refused connection as the model's.
+        serving = candidate.hosted_serving if hosted else candidate.serving
         if serving is None:
             continue
         providers[candidate.id] = HttpOpenAICompatibleProvider(
             model=serving.model,
             base_url=base_url_override or serving.base_url or DEFAULT_LOCAL_BASE_URL,
+            api_key=resolve_serving_api_key(candidate.id, serving),
             provider_id=f"live::{candidate.id}",
             model_family=candidate.family,
             revision=candidate.revision_label,

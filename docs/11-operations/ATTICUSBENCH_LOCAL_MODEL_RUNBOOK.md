@@ -1,7 +1,7 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.5.0
+version: 1.5.1
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
@@ -160,6 +160,11 @@ runs/atticusbench/models/<system>/<run-id>/
 `manifest.json` carries what `AGENTS.md` §6 requires of a model experiment: code
 commit, whether the working tree was dirty, corpus digest, model identity,
 sampling parameters, host platform, wall clock, and the plan-source counts.
+
+The commit and the dirty flag are read once, before the first model runs, so a
+run's own records do not count against it. Untracked files do count, including
+earlier runs you have not committed. For a run you intend to cite, start from a
+tree where `git status --short` prints nothing; a separate `git worktree` works.
 
 Records carry ids, digests, and scores. No request text, no tool arguments, no
 evidence content, no trace messages — the same content-minimization rule that

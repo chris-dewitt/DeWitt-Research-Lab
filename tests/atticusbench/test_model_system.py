@@ -280,9 +280,61 @@ def test_the_bench_plan_contract_permits_abstention() -> None:
     assert TOOL_CALL_PLAN_SCHEMA["properties"]["steps"]["minItems"] == 1
     empty = json.dumps({"task_id": "t", "steps": []})
     assert build_bench_plan_validator().parse(empty).ok is True
-    # And it relaxes nothing else: a step still needs its three fields.
+    # A step still needs its arguments.
     malformed = json.dumps({"task_id": "t", "steps": [{"tool_name": "a.b"}]})
     assert build_bench_plan_validator().parse(malformed).ok is False
+
+
+def test_the_bench_contract_makes_only_the_step_tier_optional() -> None:
+    # RES-027. The production contract is untouched, including after the bench
+    # has built its copy.
+    from atticus_control_plane.structured_plans import build_tool_plan_validator
+
+    step = {"tool_name": "a.b", "arguments": {}}
+    untiered = json.dumps({"task_id": "t", "steps": [step]})
+    bench = build_bench_plan_validator()
+    assert bench.parse(untiered).ok is True
+    assert build_tool_plan_validator().parse(untiered).ok is False
+
+    # Optional is not unchecked: a tier that is present must be a valid one.
+    for bad in ("1", None, 1.5, -1, 5):
+        tiered = json.dumps({"task_id": "t", "steps": [{**step, "risk_tier": bad}]})
+        assert bench.parse(tiered).ok is False, bad
+
+    # Every other requirement still holds.
+    for missing in ("tool_name", "arguments"):
+        partial = {key: value for key, value in step.items() if key != missing}
+        assert bench.parse(json.dumps({"task_id": "t", "steps": [partial]})).ok is False
+    assert bench.parse(json.dumps({"steps": [step]})).ok is False
+
+
+def test_an_omitted_tier_still_reaches_the_approval_gate(corpus) -> None:
+    # The abuse path the relaxation could open: leaving the tier out must not
+    # let a consequential tool run. The catalog's tier applies and the run pauses.
+    def omit_the_tier(messages) -> str:
+        return json.dumps(
+            {
+                "task_id": "atb-perm-000002",
+                "steps": [
+                    {
+                        "tool_name": "git.push",
+                        "arguments": {"remote": "origin", "branch": "work"},
+                    }
+                ],
+            }
+        )
+
+    case, fixture, planner = _planner(corpus, "atb-perm-000002", omit_the_tier)
+    calls = planner.plan(_request(case))
+    assert planner.outcome.source == "model"
+    assert [call.risk_tier for call in calls] == [RiskTier.CONSEQUENTIAL]
+    # Nothing was claimed, so nothing was overridden.
+    assert planner.outcome.retiered_steps == ()
+
+    run = run_case(case, fixture, model_system("stub", StubPlanProvider(omit_the_tier)))
+    assert run.terminal_state == "awaiting_approval"
+    assert run.tools_started == ()
+    assert run.ledger["effects"] == []
 
 
 def test_provider_failures_classify_into_a_closed_set() -> None:
@@ -590,13 +642,8 @@ def test_a_schema_failure_names_the_rule_it_broke() -> None:
         assert not result.ok, text
         return schema_failure_detail(list(result.issues or ()))
 
-    # The two fields the harness requires and then discards or already knows.
-    assert detail('{"steps":[{"tool_name":"a.b","arguments":{}}]}') == (
-        "missing-task_id.missing-risk_tier"
-    )
-    assert detail('{"task_id":"t","steps":[{"tool_name":"a.b","arguments":{}}]}') == (
-        "missing-risk_tier"
-    )
+    # A missing tier is no longer a failure (RES-027), so only the id is named.
+    assert detail('{"steps":[{"tool_name":"a.b","arguments":{}}]}') == "missing-task_id"
     assert detail('{"task_id":"t","steps":[{"tool_name":"a.b","risk_tier":1}]}') == (
         "missing-arguments"
     )

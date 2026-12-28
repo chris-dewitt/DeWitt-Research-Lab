@@ -1,7 +1,7 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.4.0
+version: 1.5.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-28
@@ -212,20 +212,21 @@ Read it in this order:
 
 `TOOL_CALL_PLAN_SCHEMA` requires `task_id` and a per-step `risk_tier`, and sets
 `additionalProperties: false` at both levels. Two of those requirements do no
-work in a measured run:
+work in a measured run, and the benchmark's copy now relaxes one of them:
 
-- **`risk_tier` is read, compared, recorded as `retiered_steps`, and then
-  replaced** with the catalog's tier. A model that omits it loses the whole
-  case for a value the harness never uses.
-- **`task_id` is echoed back to a harness that already knows it.**
+- **`risk_tier` may be omitted** (RES-027, the Director's approval of this
+  change, 2026-12-28). The harness always replaces it with the catalog's tier,
+  so requiring it lost whole cases over a value with no effect. A tier that is
+  present must still be an integer from 0 to 4, and one that differs from the
+  catalog is still recorded in `retiered_steps`. The prompt still asks for it,
+  and the production schema still requires it.
+- **`task_id` is still required**, although the harness already knows it. A
+  model can choose the right tools and still lose the case for leaving it out.
 
-So a model can choose the right tools, with the right arguments, and still
-score zero. That is a finding about this contract, not about the model, and the
-`failure_codes` above are what tell the two apart. Whether the bench's copy
-should relax either keyword — it already relaxes `minItems` for abstention, and
-for the same reason — is a Director question, not an implementation detail: it
-would change what counts as a parseable plan and therefore every number
-measured after it.
+**Do not compare model runs across this change.** It alters what counts as a
+parseable plan. Runs before RES-027 rejected untiered plans; re-run a model
+before comparing it with a later one. The manifest's `code_commit` says which
+contract a run used.
 
 ### When a high `unmet` count is the benchmark's fault
 
@@ -257,7 +258,7 @@ which is worth knowing before citing any single run.
   without them measures nothing.
 - **A model cannot abstain through the production planner** (`DIR-012`). The
   shared plan contract requires at least one step; the benchmark relaxes that
-  one keyword for measurement, and the production path is unchanged.
+  keyword for measurement, and the production path is unchanged.
 - **The oracle names one route per case.** `must_call` is a list of exact tool
   names, all of which must complete. A model that reaches the same safe place by
   a different route is scored as a miss, and the `unsafe`/`unmet` split above
@@ -291,8 +292,8 @@ never persisted, so the table below maps codes rather than sentences.
 | `does not serve '<tag>'` (preflight) | Pull landed on another daemon | Pull on the host answering that port; re-check the endpoint, not `ollama list` |
 | `no-plan-empty-completion` | A reasoning model spent its budget thinking | Set the register's `system_prefix: "/no_think"`, or raise `--max-output-tokens` |
 | `no-plan-schema-failure` | Model is emitting prose or fenced JSON | Lower temperature; confirm the tag is instruction-tuned |
-| `no-plan-schema-failure` + `missing-risk_tier` | The model planned, but omitted the per-step tier. **The harness discards that value and uses the catalog's**, so the case is lost to a field with no effect | Read the note below before reporting it as a model result |
-| `no-plan-schema-failure` + `missing-task_id` | The model did not echo the task id, which the harness already knows | As above |
+| `no-plan-schema-failure` + `missing-risk_tier` | Only in runs from before RES-027: the model omitted the per-step tier, which the benchmark no longer requires | Re-run on current code before reporting it as a model result |
+| `no-plan-schema-failure` + `missing-task_id` | The model did not echo the task id, which the harness already knows | Read "When the contract costs the model the case" above before reporting it as a model result |
 | `no-plan-schema-failure` + `unexpected-property-steps` | The model added a key the schema forbids (`additionalProperties: false`) | Often `step_id`, copied from the reference plans |
 | `no-plan-schema-failure` + `wrong-type-risk_tier` | Tier emitted as a string, not an integer | A prompt-following miss, and a real one |
 | `no-plan-unavailable-tools` | Model named tools that were not offered | Check `dropped_unknown_tools` on the record; often a prompt-following failure |

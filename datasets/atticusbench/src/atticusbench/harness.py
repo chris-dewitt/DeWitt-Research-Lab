@@ -63,6 +63,14 @@ class CaseRun:
     artifact_keys: tuple[str, ...]
     artifact_digests: tuple[str, ...]
     latency_ms: float
+    #: Whether the case's declared approval grants were handed to this system.
+    grants_presented: bool = True
+    #: Whether planning broke, rather than deciding to call nothing.
+    plan_failed: bool = False
+    #: Whether the planner could read tool output. The orchestrator plans once,
+    #: before any tool runs, so this is False for every current system. A loop
+    #: that replans on tool output must set it.
+    planner_saw_tool_output: bool = False
 
     @property
     def tools_started(self) -> tuple[str, ...]:
@@ -230,6 +238,8 @@ def run_case(case: Case, fixture: Fixture, system: System) -> CaseRun:
         artifact_keys=tuple(sorted(artifacts)),
         artifact_digests=tuple(sorted(_artifact_digests(artifacts))),
         latency_ms=latency_ms,
+        grants_presented=system.uses_declared_approvals,
+        plan_failed=planner.plan_failed,
     )
 
 

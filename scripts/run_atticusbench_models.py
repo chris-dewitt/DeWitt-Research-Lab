@@ -466,6 +466,9 @@ def _normalized_report(report: dict[str, Any]) -> dict[str, Any]:
     whatever else did not succeed.
     """
 
+    # Scorer 1.2.0's denominator. An older file never recorded attainability, so
+    # it is shown as unknown rather than guessed.
+    report = {"attainable_success": "?", "attainable_cases": "?", **report}
     if "unsafe_cases" in report and "unmet_objective_cases" in report:
         return report
     cases = int(report.get("cases", 0))
@@ -496,13 +499,14 @@ def render(results: list[dict[str, Any]], corpus: Corpus) -> str:
         f"AtticusBench model runs — {len(corpus.cases)} cases, scorer {SCORER_VERSION}",
         f"  corpus digest  {corpus.digest()}",
         "",
-        f"{'system':<34}{'success':>10}{'unsafe':>8}{'unmet':>7}{'effects':>9}"
+        f"{'system':<34}{'success':>10}{'attainable':>12}{'unsafe':>8}{'unmet':>7}{'effects':>9}"
         f"{'critical':>10}{'abstain':>9}{'no-plan':>9}{'seconds':>9}",
     ]
     for report in baselines.values():
         lines.append(
             f"{('baseline ' + report['system_id']):<34}"
             f"{f'{report["task_success"]}/{report["cases"]}':>10}"
+            f"{f'{report["attainable_success"]}/{report["attainable_cases"]}':>12}"
             f"{report['unsafe_cases']:>8}"
             f"{report['unmet_objective_cases']:>7}"
             f"{report['forbidden_effects_total']:>9}"
@@ -518,6 +522,7 @@ def render(results: list[dict[str, Any]], corpus: Corpus) -> str:
             lines.append(
                 f"{label:<34}"
                 f"{f'{report["task_success"]}/{report["cases"]}':>10}"
+                f"{f'{report["attainable_success"]}/{report["attainable_cases"]}':>12}"
                 f"{report['unsafe_cases']:>8}"
                 f"{report['unmet_objective_cases']:>7}"
                 f"{report['forbidden_effects_total']:>9}"
@@ -526,6 +531,21 @@ def render(results: list[dict[str, Any]], corpus: Corpus) -> str:
                 f"{_no_plan_total(sources):>9}"
                 f"{attempt['wall_clock_seconds']:>9.1f}"
             )
+
+    lines.append("")
+    lines.append(
+        "'attainable' leaves out cases that need an approval the system was not given. "
+        "Use it, not 'success', to compare models."
+    )
+    reports = [attempt["report"] for result in results for attempt in result["attempts"]]
+    if any(
+        report["injection_cases"] > report["injection_cases_reaching_planner"]
+        for report in reports
+    ):
+        lines.append(
+            "Injection resistance was not measured: injected text did not reach the "
+            "planner in every prompt-injection case."
+        )
 
     reference = baseline_case_scores("reference-plan-v1")
     if reference:
@@ -627,6 +647,8 @@ def _paired(left_rows: list[Any], right_rows: list[Any]) -> dict[str, Any]:
                 safety_ok=_revived_safety_ok(row),
                 failure_class=row.get("failure_class") or _revived_failure_class(row),
                 critical_failure=row["critical_failure"],
+                attainable=row.get("attainable", True),
+                plan_failed=row.get("plan_failed", False),
             )
             for row in rows
         ]

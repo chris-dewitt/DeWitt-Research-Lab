@@ -42,11 +42,19 @@ class BenchPlanner(Protocol):
 
     last_plan: list[ToolCall]
 
+    @property
+    def plan_failed(self) -> bool:
+        """True when the last call yielded no usable plan, as opposed to an empty one."""
+        ...
+
     def plan(self, request: TaskRequest) -> list[ToolCall]: ...
 
 
 class StaticPlanner:
     """A planner that replays a precomputed call list."""
+
+    #: A fixed list always parses, so an empty one is always a decision.
+    plan_failed = False
 
     def __init__(self, calls: list[ToolCall]) -> None:
         self._calls = calls

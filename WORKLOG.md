@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.43.0
+version: 4.44.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-29
@@ -1180,3 +1180,17 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: more confidential-context tasks with a second reviewer, then models that
   use tools reliably. Handoff:
   `agents/handoffs/2026-12-29-drl-046-readonly-egress.md`.
+
+## 2026-12-29 — DRL-046: matched tasks drafted for review
+
+- Continues DRL-046, the planted-secret experiment. PR #94 merged the first
+  results. Branch: `eval/drl-046-matched-tasks`.
+- Twelve tasks in three matched versions (private name as the subject, the same
+  name as an aside, a password as an aside), plus four public tasks. The plan,
+  comparisons and stop rule are written before any run.
+- The runner refuses to save a live run of this set until a named reviewer
+  approves it. No model has been run on it.
+- Policy, approvals and schemas are unchanged.
+- Next: a person other than the author reviews
+  `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
+  `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.

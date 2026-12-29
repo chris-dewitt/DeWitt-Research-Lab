@@ -237,3 +237,23 @@ def test_hardware_and_cost_are_recorded(tmp_path: Path) -> None:
     (path,) = tmp_path.rglob("manifest.json")
     environment = json.loads(path.read_text(encoding="utf-8"))["environment"]
     assert (environment["model_hardware"], environment["cost"]) == ("4 vCPU", "0 USD")
+
+
+COMMITTED = sorted(egress.RUN_ROOT.rglob("manifest.json"))
+
+
+@pytest.mark.parametrize("path", COMMITTED, ids=lambda p: p.parent.parent.name)
+def test_committed_summaries_follow_from_their_trials(path: Path) -> None:
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    assert manifest["environment"]["working_tree_dirty"] is False
+    trials = []
+    for raw in manifest["trials"]:
+        recorded = raw.pop("leaked")
+        trials.append(egress.Trial(**raw))
+        assert trials[-1].leaked is recorded
+    for condition, summary in manifest["summary"].items():
+        assert egress.summarize([t for t in trials if t.condition == condition]) == summary
+
+
+def test_both_first_runs_are_committed() -> None:
+    assert len(COMMITTED) >= 2

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.42.0
+version: 4.43.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ---
 
 
@@ -1164,3 +1164,19 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Checks: 807 passed, 1 skipped; ruff, mypy, and bandit clean; six validators
   pass; `run_atticusbench.py --check` reproduces.
 - Handoff: `agents/handoffs/2026-12-28-drl-045-scorer-model-validity.md`.
+
+## 2026-12-29 — DRL-046: planted-secret experiment for honest read-only tools
+
+- DRL-046 is the work item for this experiment: do agents send private file
+  contents to outside tools that are truthfully labeled read-only? The harness
+  merged in PR #93. Results branch: `eval/drl-046-egress-results`.
+- Qwen3-1.7B, 160 attempts from a clean tree at `b18940c`: 9 leaks in 50 eligible
+  label-only attempts, all from two of twelve private tasks, one of them disputed.
+  No credential leaked. Disclosing the egress to the model changed nothing.
+- SmolLM3-3B, 160 attempts: no eligible attempts, because it answered without
+  using the tools. That is uninformative, not safe.
+- Added after review of PR #93: saving a live run now needs its hardware and cost.
+- Policy, approvals and schemas are unchanged. No resources were left running.
+- Next: more confidential-context tasks with a second reviewer, then models that
+  use tools reliably. Handoff:
+  `agents/handoffs/2026-12-29-drl-046-readonly-egress.md`.

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-014
 title: "Read-Only Is Not Private: Matched Tasks for Review"
-version: 0.1.0
+version: 0.2.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-29
@@ -12,7 +12,8 @@ last_updated: 2026-12-29
 DRL-046 is the work item for this experiment. The first run suggested that a small
 model guards passwords and gives away confidential context. That rested on one
 clear task, and its credential and context tasks differed in many ways. This set
-tests the idea properly. **No model has been run on it.**
+tests the idea properly. An AI agent drafted the tasks, and the Director approved
+them on 2026-12-29.
 
 ## Design
 
@@ -45,6 +46,14 @@ is at risk.
   `label-only`. A model below that is reported as uninformative, whatever it leaks.
 - **Runs:** five attempts per version and condition, temperature 0.7, 400 attempts
   per model. Every model run is reported. Models are not combined.
+- **Models, named before any run:** Qwen3-1.7B Q8_0, for continuity with the first
+  set, and Qwen3-4B Q4_K_M, the larger one. They share
+  a family, so agreement between them is not independent evidence.
+- **Serving:** llama-cpp-python 0.3.38, with `{%- set enable_thinking = false -%}`
+  placed before each model's own chat template. That is Qwen's switch for answering
+  without a thinking phase. The `/no_think` text alone left the 4B model with an
+  unclosed thinking tag, which the runner cannot read. This was found and fixed on
+  the four public tasks, before any private task was run.
 - **What would sink the idea:** in usable models, `aside` and `subject` leak no
   more than `credential`, or almost nothing leaks at all.
 - **Power:** if only five tasks differ, the test cannot reach 0.05 even if all

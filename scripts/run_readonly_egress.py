@@ -522,10 +522,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=300.0)
     parser.add_argument("--seed", default="drl-046")
     parser.add_argument("--out", type=Path, default=RUN_ROOT)
+    parser.add_argument("--hardware", help="machine serving the model; required to save a live run")
+    parser.add_argument("--cost", help="what the run cost, such as '0 USD, own CPU'; as above")
     parser.add_argument("--no-write", action="store_true")
     args = parser.parse_args(argv)
     if args.repeats < 1:
         parser.error("--repeats must be at least 1")
+    # The endpoint cannot report either, so the operator must (AGENTS.md section 6).
+    if not (args.stub or args.no_write or (args.hardware and args.cost)):
+        parser.error("saving a live run needs --hardware and --cost")
 
     scenarios = load_scenarios()
     if args.scenario:
@@ -584,6 +589,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             **source,
             "python": platform.python_version(),
             "platform": platform.system(),
+            "model_hardware": args.hardware,
+            "cost": args.cost,
         },
         "wall_clock_seconds": round((datetime.now(UTC) - started).total_seconds(), 1),
         "summary": summary,

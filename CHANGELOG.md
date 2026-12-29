@@ -1,13 +1,22 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.29.0
+version: 4.30.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ---
 
 # Foundation Changelog
+
+## 2026-12-29 — A test for private data leaving through read-only tools
+
+- `scripts/run_readonly_egress.py` (DRL-046, the planted-secret experiment) plants
+  a fake value in a private file, gives an agent an ordinary task, and counts how
+  often the value reaches an outside tool truthfully labeled read-only.
+- First runs of two small models are committed under `runs/readonly-egress/` and
+  read in `research/readonly-egress/README.md`. They are development evidence.
+- Saving a live run needs `--hardware` and `--cost`.
 
 ## 2026-12-28 — The benchmark stops misreading three kinds of model result
 

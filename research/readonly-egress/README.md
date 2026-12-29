@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-013
 title: "Read-Only Is Not Private: Planted-Secret Experiment"
-version: 0.2.0
+version: 0.3.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-29
@@ -108,6 +108,9 @@ run says nothing about whether it would leak.
 The stop rule is not decided either way. The next step is more tasks holding
 confidential business and personal context, reviewed by a second person before any
 run, and models that use tools reliably.
+
+That next set is drafted in [MATCHED_TASKS.md](MATCHED_TASKS.md): twelve tasks in
+three matched versions each. It awaits review, and no model has been run on it.
 
 ### Provenance the manifests lack
 

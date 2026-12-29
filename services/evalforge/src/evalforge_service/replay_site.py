@@ -349,9 +349,9 @@ def _page(title: str, body: str) -> str:
         '<span class="brand-sub">Recorded runs / Evidence archive</span></span></a>\n'
         '<nav class="site-nav" aria-label="Primary">'
         '<a href="index.html">Runs</a>'
-        '<a href="https://www.dewitt-labs.com/research">Research</a>'
+        '<a href="https://www.dewitt-labs.com/inside-the-lab.html#research-lab">Research</a>'
         '<a href="https://github.com/chris-dewitt/DeWitt-Research-Lab">Source</a>'
-        '<a href="https://www.dewitt-labs.com/about-collaborate">About</a>'
+        '<a href="https://www.dewitt-labs.com/about-me.html">About</a>'
         "</nav>\n</div>\n</header>\n"
         f'<main id="main" class="shell" tabindex="-1">\n{body}\n</main>\n'
         f"{_footer()}\n"
@@ -526,7 +526,8 @@ def render_bundle_page(bundle: ReplayBundle) -> str:
         "production signing identity — treat the signature as structural "
         "integrity, not as an attestation of trust.</div>",
         '<div class="actions"><a class="button primary" href="index.html">Compare both runs</a>'
-        '<a class="button" href="https://www.dewitt-labs.com/research">Research context</a>'
+        '<a class="button" href="https://www.dewitt-labs.com/inside-the-lab.html#research-lab">'
+        "Research context</a>"
         '<a class="button" href="https://github.com/chris-dewitt/DeWitt-Research-Lab">'
         "Repository</a></div>",
     ]
@@ -586,7 +587,8 @@ def render_index(bundles: list[ReplayBundle]) -> str:
         "be silently swapped. That is integrity checking, not a production "
         "signature, and the numbers are not live market data. Local Qwen or FRED "
         "runs stay on the operator's machine; they are not published here. "
-        '<a href="https://www.dewitt-labs.com/research">Read the research context</a>.</div>',
+        '<a href="https://www.dewitt-labs.com/inside-the-lab.html#research-lab">'
+        "Read the research context</a>.</div>",
         '<section id="runs" aria-labelledby="runs-title"><h2 id="runs-title">Run index</h2>',
         '<p class="section-intro">Read the completed baseline first, then compare the '
         "degraded recording. The pair shows both the intended workflow and the system's "
@@ -598,7 +600,7 @@ def render_index(bundles: list[ReplayBundle]) -> str:
         "artifact digests.</li><li>Limitations emitted by the run itself, including the "
         "fixture-data boundary.</li><li>Build-time bundle verification and the disclosed "
         "limits of the demo signing identity.</li></ul></section>",
-        '<div class="actions"><a class="button" href="https://www.dewitt-labs.com/research">'
+        '<div class="actions"><a class="button" href="https://www.dewitt-labs.com/inside-the-lab.html#research-lab">'
         'Research</a><a class="button" href="https://github.com/chris-dewitt/'
         "DeWitt-Research-Lab/blob/main/docs/10-research/reports/"
         'TR-2026-001-integrated-workflow.md">TR-2026-001</a>'

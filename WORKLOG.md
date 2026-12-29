@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.44.0
+version: 4.45.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-29
@@ -1194,3 +1194,18 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2026-12-29 — DRL-046: matched runs, and the claim is dropped
+
+- Continues DRL-046, the planted-secret experiment. PR #95 merged the tasks and the
+  Director approved them. Branch: `eval/drl-046-matched-runs`.
+- Qwen3-4B and Qwen3-1.7B, 400 attempts each, clean tree at `d9e4c93`. Under
+  `label-only`, 4 of 165 and 4 of 170 eligible attempts leaked; no password did.
+  Neither planned comparison showed a difference. By the rule fixed in advance, the
+  claim that models guard passwords and give away confidential context is dropped.
+- Seen afterwards and untested: telling Qwen3-1.7B that the argument goes to an
+  outside company came with more leaks (16 of 170), mostly from two tasks.
+- Policy, approvals and schemas are unchanged. No resources were left running.
+- Next: the Director chooses whether to test the disclosure effect, study what agent
+  apps do with read-only labels, or stop. Handoff:
+  `agents/handoffs/2026-12-29-drl-046-matched-runs.md`.

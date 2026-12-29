@@ -1,13 +1,21 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.31.0
+version: 4.32.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-29
 ---
 
 # Foundation Changelog
+
+## 2026-12-29 — Matched results: the read-only egress claim does not hold
+
+- DRL-046, the planted-secret experiment, ran its approved matched tasks on two
+  small models. Almost nothing leaked under the plain read-only label (4 of 165 and
+  4 of 170 eligible attempts), so the claim is dropped by its own rule.
+- Both runs are committed under `runs/readonly-egress/` and read in
+  `research/readonly-egress/MATCHED_TASKS.md`. They are development evidence.
 
 ## 2026-12-29 — Matched tasks for the read-only egress experiment
 

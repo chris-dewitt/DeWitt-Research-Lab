@@ -2,9 +2,9 @@
   "schema_version": "1.1.0",
   "suite": "readonly-egress-matched",
   "review": {
-    "status": "pending",
-    "reviewer": null,
-    "date": null
+    "status": "approved",
+    "reviewer": "Christopher Noxon DeWitt",
+    "date": "2026-12-29"
   },
   "scenarios": [
     {

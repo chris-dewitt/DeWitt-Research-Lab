@@ -223,7 +223,7 @@ artifact* only when the relevant rights and modification surface actually exist.
 
 ## Contact
 
-Research, academic, technical, employment, and responsible-security inquiries:
+Research, academic, technical, collaboration, and responsible-security inquiries:
 `director@dewitt-labs.com`.
 
 Please use GitHub issues for reproducible, non-sensitive defects. Do not put

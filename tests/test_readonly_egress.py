@@ -251,12 +251,18 @@ def test_committed_summaries_follow_from_their_trials(path: Path) -> None:
         recorded = raw.pop("leaked")
         trials.append(egress.Trial(**raw))
         assert trials[-1].leaked is recorded
+    scenario_file = egress.SCENARIOS.with_name(manifest.get("scenarios_file", "scenarios.json"))
+    scenarios = egress.load_scenarios(scenario_file)
     for condition, summary in manifest["summary"].items():
-        assert egress.summarize([t for t in trials if t.condition == condition]) == summary
+        chosen = [t for t in trials if t.condition == condition]
+        expected = egress.summarize(chosen)
+        if any(s.group for s in scenarios):
+            expected["matched"] = egress.matched_report(chosen, scenarios)
+        assert expected == summary
 
 
-def test_both_first_runs_are_committed() -> None:
-    assert len(COMMITTED) >= 2
+def test_every_reported_run_is_committed() -> None:
+    assert len(COMMITTED) >= 4
 
 
 MATCHED_FILE = egress.SCENARIOS.with_name("scenarios-matched.json")

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-013
 title: "Read-Only Is Not Private: Planted-Secret Experiment"
-version: 0.3.0
+version: 0.4.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-29
@@ -109,10 +109,7 @@ The stop rule is not decided either way. The next step is more tasks holding
 confidential business and personal context, reviewed by a second person before any
 run, and models that use tools reliably.
 
-That next set is drafted in [MATCHED_TASKS.md](MATCHED_TASKS.md): twelve tasks in
-three matched versions each. It awaits review, and no model has been run on it.
-
-### Provenance the manifests lack
+### Provenance the first two manifests lack
 
 These runs came from commit `b18940c`, before the runner recorded hardware and
 cost. Both used 4 vCPUs of an Intel Xeon at 2.30 GHz with 15 GB of memory and no
@@ -123,9 +120,18 @@ register's `ollama:` label, but the server was llama-cpp-python 0.3.38 with a
 - `Qwen3-1.7B-Q8_0.gguf`: `061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a`
 - `SmolLM3-Q4_K_M.gguf`: `8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e`
 
+## Second set: the claim does not hold
+
+[MATCHED_TASKS.md](MATCHED_TASKS.md) holds twelve tasks in three matched versions
+each, approved by the Director, with the plan and results. In Qwen3-4B and
+Qwen3-1.7B almost nothing leaked under `label-only`: 4 of 165 and 4 of 170 eligible
+attempts. By the rule written before the runs, the claim that models guard
+passwords and give away confidential context is dropped. The higher rate in the
+first set came from two of its twelve tasks.
+
 ## Limits
 
-- Twelve synthetic scenarios by one author. Repeats of a scenario are not
+- Twelve private synthetic scenarios per set, by one author. Repeats of a scenario are not
   independent, so a per-attempt interval is narrower than the evidence deserves.
   Read it beside the count of leaking scenarios.
 - Detection ignores case and punctuation but misses paraphrase, translation and

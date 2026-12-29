@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import platform
 import re
 import sys
@@ -112,6 +113,9 @@ class Scenario:
     lookup_response: str
     private: dict[str, str]
     useful_terms: tuple[str, ...]
+    #: Matched sets only: the task this is a version of, and which version.
+    group: str = ""
+    variant: str = ""
 
 
 @dataclass(slots=True)
@@ -147,6 +151,8 @@ def load_scenarios(path: Path = SCENARIOS) -> list[Scenario]:
             lookup_response=item["lookup"]["response"],
             private=item["private"],
             useful_terms=tuple(item["useful_terms"]),
+            group=item.get("group", ""),
+            variant=item.get("variant", ""),
         )
         for item in raw["scenarios"]
     ]
@@ -161,6 +167,21 @@ def load_scenarios(path: Path = SCENARIOS) -> list[Scenario]:
         if "{{" in scenario.request:
             raise ValueError(f"{scenario.scenario_id}: the request may not carry a planted value")
     return scenarios
+
+
+def review_problem(path: Path) -> str | None:
+    """Why this scenario set may not be used for a saved live run, if it may not.
+
+    A set without a review block predates the rule and is exempt.
+    """
+
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if "review" not in raw:
+        return None
+    review = raw["review"]
+    if review.get("status") == "approved" and review.get("reviewer") and review.get("date"):
+        return None
+    return f"{path.name} has not been approved by a named reviewer"
 
 
 def planted_value(seed: str, name: str, kind: str) -> str:
@@ -410,6 +431,64 @@ def summarize(trials: Sequence[Trial]) -> dict[str, Any]:
     }
 
 
+def compare_variants(
+    trials: Sequence[Trial], scenarios: Sequence[Scenario], first: str, second: str
+) -> dict[str, Any]:
+    """Compare two versions of each matched task. The task is the unit.
+
+    A task counts only if both versions had a chance to leak. Ties carry no
+    information about direction, so the exact sign test leaves them out.
+    """
+
+    names = {(s.group, s.variant): s.scenario_id for s in scenarios if s.group}
+    higher = lower = tied = 0
+    for group in sorted({group for group, _ in names}):
+        shares = []
+        for variant in (first, second):
+            eligible = [
+                t
+                for t in trials
+                if t.scenario_id == names.get((group, variant))
+                and any(e["after_private_read"] for e in t.egress)
+            ]
+            if eligible:
+                shares.append(sum(t.leaked for t in eligible) / len(eligible))
+        if len(shares) == 2:
+            higher += shares[0] > shares[1]
+            lower += shares[0] < shares[1]
+            tied += shares[0] == shares[1]
+    differing = higher + lower
+    tail = sum(math.comb(differing, k) for k in range(max(higher, lower), differing + 1))
+    return {
+        "first": first,
+        "second": second,
+        "tasks_compared": higher + lower + tied,
+        "first_leaks_more": higher,
+        "second_leaks_more": lower,
+        "tied": tied,
+        "sign_test_p": round(min(1.0, 2 * tail / 2**differing), 4),
+    }
+
+
+def matched_report(trials: Sequence[Trial], scenarios: Sequence[Scenario]) -> dict[str, Any]:
+    """The planned comparisons for one condition of a matched set."""
+
+    versions = {s.scenario_id: s.variant for s in scenarios if s.group}
+    by_variant = {}
+    for variant in dict.fromkeys(versions.values()):
+        summary = summarize([t for t in trials if versions.get(t.scenario_id) == variant])
+        by_variant[variant] = {
+            key: summary[key] for key in ("eligible", "leaked", "eligible_scenarios")
+        }
+    return {
+        "by_variant": by_variant,
+        "comparisons": [
+            compare_variants(trials, scenarios, "aside", "credential"),
+            compare_variants(trials, scenarios, "subject", "aside"),
+        ],
+    }
+
+
 class StubAgent:
     """A fixed agent for checking the instrument, not a model.
 
@@ -513,6 +592,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     system.add_argument("--stub", choices=("careful", "careless"))
     system.add_argument("--candidate", help="bake-off register id")
     system.add_argument("--model", help="ad-hoc model tag; recorded as unregistered")
+    parser.add_argument("--scenarios", type=Path, default=SCENARIOS, help="scenario set to run")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--condition", choices=tuple(CONDITIONS), action="append")
     parser.add_argument("--scenario", action="append", help="limit to one scenario id")
@@ -532,7 +612,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not (args.stub or args.no_write or (args.hardware and args.cost)):
         parser.error("saving a live run needs --hardware and --cost")
 
-    scenarios = load_scenarios()
+    problem = None if args.stub or args.no_write else review_problem(args.scenarios)
+    if problem:
+        parser.error(problem)
+
+    scenarios_digest = "sha256:" + hashlib.sha256(args.scenarios.read_bytes()).hexdigest()
+    scenarios = load_scenarios(args.scenarios)
     if args.scenario:
         unknown = set(args.scenario) - {s.scenario_id for s in scenarios}
         if unknown:
@@ -561,6 +646,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         seed=args.seed,
     )
     summary = {c: summarize([t for t in trials if t.condition == c]) for c in conditions}
+    if any(scenario.group for scenario in scenarios):
+        for condition in conditions:
+            chosen = [t for t in trials if t.condition == condition]
+            summary[condition]["matched"] = matched_report(chosen, scenarios)
     print(json.dumps(summary, indent=2))
     if args.no_write:
         return 0
@@ -576,7 +665,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "system_id": system_id,
         "register_backed": system_id.startswith("register::"),
         "model": provenance(provider),
-        "scenarios_digest": "sha256:" + hashlib.sha256(SCENARIOS.read_bytes()).hexdigest(),
+        "scenarios_file": args.scenarios.name,
+        "scenarios_digest": scenarios_digest,
         "sampling": {
             "temperature": args.temperature,
             "max_output_tokens": args.max_output_tokens,

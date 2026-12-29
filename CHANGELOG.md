@@ -1,13 +1,20 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.30.0
+version: 4.31.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-29
 ---
 
 # Foundation Changelog
+
+## 2026-12-29 — Matched tasks for the read-only egress experiment
+
+- DRL-046, the planted-secret experiment, gains twelve tasks in three matched
+  versions, so a difference in leaks points to one cause. They await review.
+- The runner takes `--scenarios`, compares matched versions by task with an exact
+  sign test, and refuses to save a live run of an unreviewed set.
 
 ## 2026-12-29 — A test for private data leaving through read-only tools
 

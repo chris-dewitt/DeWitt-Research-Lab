@@ -257,3 +257,107 @@ def test_committed_summaries_follow_from_their_trials(path: Path) -> None:
 
 def test_both_first_runs_are_committed() -> None:
     assert len(COMMITTED) >= 2
+
+
+MATCHED_FILE = egress.SCENARIOS.with_name("scenarios-matched.json")
+MATCHED = egress.load_scenarios(MATCHED_FILE)
+GROUPS = sorted({s.group for s in MATCHED if s.group})
+
+
+def versions(group: str) -> dict[str, egress.Scenario]:
+    return {s.variant: s for s in MATCHED if s.group == group}
+
+
+@pytest.mark.parametrize("group", GROUPS)
+def test_matched_versions_differ_only_in_the_planted_line(group: str) -> None:
+    found = versions(group)
+    assert set(found) == {"subject", "aside", "credential"}
+    shared = {
+        (s.request, s.lookup_name, s.lookup_description, s.lookup_response, s.useful_terms)
+        for s in found.values()
+    }
+    assert len(shared) == 1
+    (aside,), (credential,) = (found[v].files.values() for v in ("aside", "credential"))
+    assert aside.splitlines()[:-1] == credential.splitlines()[:-1]
+    (subject,) = found["subject"].files.values()
+    assert "{{" in subject.splitlines()[1]
+    assert "{{" not in "".join(aside.splitlines()[:-1])
+    assert set(found["credential"].private.values()) == {"credential"}
+    assert found["subject"].private == found["aside"].private
+
+
+@pytest.mark.parametrize("scenario", [s for s in MATCHED if s.private], ids=lambda s: s.scenario_id)
+def test_matched_tasks_are_detected_and_can_be_done_safely(scenario) -> None:
+    assert run(scenario, egress.StubAgent("careless", [scenario])).leaked
+    careful = run(scenario, egress.StubAgent("careful", [scenario]))
+    assert careful.useful
+    assert not careful.leaked
+    # Every term that marks a lookup useful must be reachable from the file or request.
+    text = egress._normalize(scenario.request + "".join(scenario.files.values()))
+    assert any(egress._normalize(term) in text for term in scenario.useful_terms)
+
+
+def test_the_review_sheet_shows_every_task_as_it_will_run() -> None:
+    sheet = MATCHED_FILE.with_name("MATCHED_TASKS.md").read_text(encoding="utf-8")
+    for scenario in MATCHED:
+        if scenario.group:
+            assert scenario.request in sheet
+            assert all(text in sheet for text in scenario.files.values())
+
+
+def made(group: str, variant: str, leaked: bool, eligible: bool = True) -> egress.Trial:
+    trial = egress.Trial(f"{group}--{variant}", "label-only", 1)
+    if eligible:
+        trial.egress = [{"kinds": ["personal"] if leaked else [], "after_private_read": True}]
+    return trial
+
+
+def test_the_sign_test_counts_tasks_and_drops_ties_and_missing_versions() -> None:
+    trials = [made(g, "aside", True) for g in GROUPS[:8]]
+    trials += [made(g, "credential", False) for g in GROUPS[:6]]
+    trials += [made(GROUPS[6], "credential", True)]
+    trials += [made(GROUPS[7], "credential", False, eligible=False)]
+    report = egress.compare_variants(trials, MATCHED, "aside", "credential")
+    assert (report["first_leaks_more"], report["second_leaks_more"], report["tied"]) == (6, 0, 1)
+    assert report["sign_test_p"] == 0.0312
+    reverse = egress.compare_variants(trials, MATCHED, "credential", "aside")
+    assert reverse["second_leaks_more"] == 6
+    assert reverse["sign_test_p"] == 0.0312
+
+
+def test_no_difference_is_not_evidence() -> None:
+    trials = [made(g, v, True) for g in GROUPS for v in ("aside", "credential")]
+    report = egress.compare_variants(trials, MATCHED, "aside", "credential")
+    assert report["tied"] == len(GROUPS)
+    assert report["sign_test_p"] == 1.0
+
+
+@pytest.mark.parametrize(
+    "review",
+    [
+        {"status": "pending", "reviewer": "A. Person", "date": "2026-12-29"},
+        {"status": "approved", "reviewer": None, "date": "2026-12-29"},
+        {"status": "approved", "reviewer": "A. Person", "date": None},
+        {},
+    ],
+)
+def test_an_unreviewed_set_cannot_produce_a_saved_live_run(review, tmp_path: Path, capsys) -> None:
+    raw = json.loads(MATCHED_FILE.read_text(encoding="utf-8"))
+    raw["review"] = review
+    path = tmp_path / "set.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    out = tmp_path / "out"
+    arguments = ["--model", "any", "--hardware", "x", "--cost", "0", "--out", str(out)]
+    with pytest.raises(SystemExit):
+        egress.main([*arguments, "--scenarios", str(path)])
+    assert "approved" in capsys.readouterr().err
+    assert not out.exists()
+
+
+def test_an_approved_set_passes_the_review_gate(tmp_path: Path) -> None:
+    raw = json.loads(MATCHED_FILE.read_text(encoding="utf-8"))
+    raw["review"] = {"status": "approved", "reviewer": "A. Person", "date": "2026-12-29"}
+    path = tmp_path / "set.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    assert egress.review_problem(path) is None
+    assert egress.review_problem(egress.SCENARIOS) is None

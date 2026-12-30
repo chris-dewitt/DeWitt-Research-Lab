@@ -1,11 +1,15 @@
 ---
 document_id: DRL-WEB-023
 title: "Research Page Copy Draft"
-version: 1.0.0
+version: 1.1.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-08
+last_updated: 2026-12-30
 ---
+
+> **Copy for `/research`, which returns 404.** Checked on 2026-12-30. The live
+> site has no page at that path. See `LIVE_SITE_STATE.md`.
+
 
 # Research page copy draft
 

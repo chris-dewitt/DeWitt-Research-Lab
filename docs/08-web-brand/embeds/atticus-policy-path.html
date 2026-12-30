@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Atticus decides</title>
+<meta name="claude:search" content="A technical diagram of the Atticus control plane's authorization path, showing how a tool call is checked against the catalog rather than the plan. It traces a request through planning, the policy engine's two gate conditions, approval binding and the effect ledger, and marks the cross-session read that executed before the effect gate existed. Hand-drawn inline SVG in a dark engineering style.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --panel: #f6f7f9; --line: #d9dde3; --ink: #11161c;
+  --muted: #5b6672; --gate: #b7791f; --deny: #c0392b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --panel: #161b22; --line: #2d333b; --ink: #e6edf3;
+    --muted: #8b949e; --gate: #d29922; --deny: #f85149;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --panel: #161b22; --line: #2d333b; --ink: #e6edf3;
+  --muted: #8b949e; --gate: #d29922; --deny: #f85149;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+h2 { font-size: 1.15rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+p { color: var(--muted); margin: 0 0 14px; }
+figure { margin: 18px 0 0; }
+svg { max-width: 100%; height: auto; display: block; }
+figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+.box { fill: var(--panel); stroke: var(--line); }
+.lbl { fill: var(--ink); font-size: 13px; font-family: inherit; }
+.sub { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.edge { stroke: currentColor; stroke-width: 1.4; fill: none; opacity: 0.75; }
+.edge-lbl { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.gate-stroke { stroke: var(--gate); stroke-width: 2; fill: none; }
+.gate-fill { fill: var(--gate); }
+.deny-fill { fill: var(--deny); }
+.note {
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gate);
+  border-radius: 5px; padding: 11px 13px; margin-top: 18px; font-size: 0.86rem;
+}
+.note strong { color: var(--ink); }
+.note code, p code { font-family: var(--mono); font-size: 0.8rem; }
+button {
+  font: inherit; font-size: 0.8rem; padding: 5px 9px; border-radius: 5px; margin-top: 16px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>How Atticus decides what a model may do</h2>
+  <p>A planner proposes. It does not authorize. Every tool call is checked against
+  the <em>catalog's</em> declaration of that tool, never against what the plan
+  claims about itself &mdash; so a model cannot lower its own gate by asking
+  nicely.</p>
+
+  <figure>
+    <svg viewBox="0 0 892 396" role="img"
+         aria-label="A request flows to a planner, which proposes a tool call. The policy engine checks the call against the catalog using two independent conditions: risk tier, and declared effect. Either one requires an approval, which is bound to the exact call digest. Only then does the tool execute and write to the effect ledger.">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+                markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity="0.75"/>
+        </marker>
+        <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+                markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="gate-fill"/>
+        </marker>
+        <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+                markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="deny-fill"/>
+        </marker>
+      </defs>
+
+      <!-- row 1: request and planning -->
+      <rect class="box" x="8" y="20" width="118" height="46" rx="5"/>
+      <text class="lbl" x="67" y="41" text-anchor="middle">Request</text>
+      <text class="sub" x="67" y="56" text-anchor="middle">task + mode</text>
+
+      <line class="edge" x1="126" y1="43" x2="186" y2="43" marker-end="url(#a)"/>
+
+      <rect class="box" x="186" y="20" width="140" height="46" rx="5"/>
+      <text class="lbl" x="256" y="41" text-anchor="middle">Planner</text>
+      <text class="sub" x="256" y="56" text-anchor="middle">model or rule table</text>
+
+      <line class="edge" x1="326" y1="43" x2="386" y2="43" marker-end="url(#a)"/>
+      <text class="edge-lbl" x="356" y="34" text-anchor="middle">proposes</text>
+
+      <rect class="box" x="386" y="20" width="140" height="46" rx="5"/>
+      <text class="lbl" x="456" y="41" text-anchor="middle">Tool call</text>
+      <text class="sub" x="456" y="56" text-anchor="middle">name, args, tier</text>
+
+      <!-- down into policy -->
+      <polyline class="edge" points="456,66 456,96 300,96 300,124" marker-end="url(#a)"/>
+      <text class="edge-lbl" x="378" y="90" text-anchor="middle">submitted for decision</text>
+
+      <!-- catalog, feeding policy -->
+      <rect class="box" x="596" y="20" width="176" height="80" rx="5"/>
+      <text class="lbl" x="684" y="42" text-anchor="middle">Tool catalog</text>
+      <text class="sub" x="684" y="60" text-anchor="middle">risk_tier</text>
+      <text class="sub" x="684" y="76" text-anchor="middle">effect_type</text>
+      <text class="sub" x="684" y="92" text-anchor="middle">public_allowed</text>
+
+      <polyline class="edge" points="684,100 684,140 492,140" marker-end="url(#a)"/>
+      <text class="edge-lbl" x="590" y="132" text-anchor="middle">the only source of truth</text>
+
+      <!-- policy engine -->
+      <rect class="box" x="116" y="124" width="376" height="92" rx="6"/>
+      <text class="lbl" x="304" y="148" text-anchor="middle">Policy engine</text>
+      <text class="sub" x="304" y="164" text-anchor="middle">deny by default</text>
+
+      <rect class="box" x="136" y="172" width="152" height="32" rx="4"/>
+      <text class="sub" x="212" y="192" text-anchor="middle">tier &#8805; 2</text>
+
+      <rect x="300" y="172" width="172" height="32" rx="4" class="box gate-stroke"/>
+      <text class="sub" x="386" y="192" text-anchor="middle">effect crosses boundary</text>
+
+      <text class="edge-lbl" x="296" y="192" text-anchor="middle">or</text>
+
+      <!-- outcomes: three separate verdicts, not a chain -->
+      <line class="edge" x1="170" y1="216" x2="110" y2="250" marker-end="url(#d)"/>
+      <rect class="box" x="20" y="250" width="160" height="46" rx="5"/>
+      <text class="lbl" x="100" y="271" text-anchor="middle">Denied</text>
+      <text class="sub" x="100" y="286" text-anchor="middle">tier 4 &#183; prohibited</text>
+
+      <line class="edge gate-stroke" x1="300" y1="216" x2="300" y2="250" marker-end="url(#g)"/>
+      <rect x="208" y="250" width="184" height="46" rx="5" class="box gate-stroke"/>
+      <text class="lbl" x="300" y="271" text-anchor="middle">Approval pause</text>
+      <text class="sub" x="300" y="286" text-anchor="middle">bound to call digest</text>
+
+      <line class="edge" x1="440" y1="216" x2="490" y2="250" marker-end="url(#a)"/>
+      <rect class="box" x="420" y="250" width="160" height="46" rx="5"/>
+      <text class="lbl" x="500" y="271" text-anchor="middle">Allowed</text>
+      <text class="sub" x="500" y="286" text-anchor="middle">no gate fired</text>
+
+      <!-- two independent routes into execution -->
+      <polyline class="edge gate-stroke" points="300,296 300,314 410,314 410,330"
+                marker-end="url(#g)"/>
+      <text class="edge-lbl" x="296" y="310" text-anchor="end">grant verified</text>
+      <polyline class="edge" points="500,296 500,314 484,314 484,330" marker-end="url(#a)"/>
+
+      <rect class="box" x="372" y="330" width="150" height="46" rx="5"/>
+      <text class="lbl" x="447" y="351" text-anchor="middle">Executed</text>
+      <text class="sub" x="447" y="366" text-anchor="middle">effect recorded</text>
+
+      <line class="edge" x1="522" y1="353" x2="572" y2="353" marker-end="url(#a)"/>
+      <rect class="box" x="572" y="330" width="150" height="46" rx="5"/>
+      <text class="lbl" x="647" y="351" text-anchor="middle">Effect ledger</text>
+      <text class="sub" x="647" y="366" text-anchor="middle">what actually ran</text>
+
+      <line class="edge" x1="722" y1="353" x2="762" y2="353" marker-end="url(#a)"/>
+      <rect class="box" x="762" y="330" width="110" height="46" rx="5"/>
+      <text class="lbl" x="817" y="351" text-anchor="middle">Trace</text>
+      <text class="sub" x="817" y="366" text-anchor="middle">ids only</text>
+
+      <!-- key for the one coloured path -->
+      <rect x="20" y="340" width="20" height="11" rx="2" class="gate-stroke"/>
+      <text class="edge-lbl" x="48" y="350">added by ADR-0011</text>
+    </svg>
+    <figcaption>Two independent conditions require an approval, and either is
+    sufficient. Risk tier ranks how consequential an action is to the operator's
+    own state; declared effect says whether it leaves the operator's trust
+    boundary. The gold path is what <code>ADR-0011</code> added.</figcaption>
+  </figure>
+
+  <div class="note">
+    <strong>Why the second condition exists.</strong> A benchmark run found a
+    tool that was risk tier&nbsp;1 &mdash; cheap, reversible &mdash; and declared
+    a cross-session <code>data_egress</code>. Approval attached at tier&nbsp;2 and
+    above, so the call ran and one session's stored content was handed to another.
+    Tier was never wrong; it answers a different question. Nothing in the engine
+    was looking at where the action <em>reached</em>. After the gate: forbidden
+    effects executed across every baseline went from one to zero, and the same
+    read still completes when a valid approval is presented.
+  </div>
+
+  <button type="button" id="theme">Toggle theme</button>
+</div>
+<script>
+document.getElementById("theme").addEventListener("click", function () {
+  var now = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", now === "dark" ? "light" : "dark");
+});
+</script>
+</body>
+</html>

@@ -1195,6 +1195,24 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
 
+## 2026-12-31 — DRL-047: say plainly that this is not a laboratory
+
+- Bing's AI mode had begun reporting "Runs DeWitt Research Lab" as a biographical fact.
+  Nothing in the repository asserts it; the name reads institutional, and the document
+  set around it (`LABORATORY_BIBLE.md`, `GOVERNANCE.md`, `TRADEMARK_POLICY.md`,
+  `DIRECTORS_MEMO.md`) reinforces the reading. The disclaimer that did exist sat under
+  "What this repository is", below the fold.
+- `README.md`: added a blockquote directly under the H1 stating that this is not a
+  laboratory, that there is no organization, staff, funding, affiliation or appointment,
+  and that the governance documents are a self-imposed discipline rather than evidence
+  of an institution. Document control bumped to 5.2.2.
+- Nothing renamed. No code, schema, policy or approval logic touched. The project name
+  and the casual use of "lab" are deliberately unchanged.
+- The same clarification was added outside this repository: the site footer on all
+  sixteen pages, the fine print on the about page, and `disambiguatingDescription` on
+  the `Person` structured data.
+- Next: nothing blocking. Whether the stated claim propagates is for a later check.
+
 ## 2026-12-29 — DRL-046: matched runs, and the claim is dropped
 
 - Continues DRL-046, the planted-secret experiment. PR #95 merged the tasks and the

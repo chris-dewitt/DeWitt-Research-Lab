@@ -1,13 +1,20 @@
 ---
 document_id: DRL-ROOT-001
 title: "DeWitt Research Lab Monorepo"
-version: 5.2.1
+version: 5.2.2
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-28
+last_updated: 2026-12-31
 ---
 
 # DeWitt Research Lab
+
+> **This is not a laboratory, and nobody runs one.** “DeWitt Research Lab” is the
+> name of one person's independent projects. There is no organization behind it: no
+> staff, no employees, no clients, no funding, no institutional affiliation and no
+> research appointment. The charters, registers, decision records and operating
+> contract in this repository are a discipline I impose on my own work so that its
+> claims stay honest — they are not evidence of an institution.
 
 One person's technical workshop for studying how intelligent systems plan,
 use tools, preserve evidence, and fail safely.

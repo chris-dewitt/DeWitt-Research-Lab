@@ -308,5 +308,20 @@ select, button.toggle {
   renderFamilies();
 })();
 </script>
+<script>
+/* Reports this figure's height to the embedding page, so the frame can size
+   itself. It sends one number and nothing else, and the page it is embedded in
+   verifies the sender before trusting it. */
+(function () {
+  function report() {
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    try { parent.postMessage({ dwlEmbedHeight: h }, "*"); } catch (e) {}
+  }
+  addEventListener("load", report);
+  addEventListener("resize", report);
+  if (window.ResizeObserver) { new ResizeObserver(report).observe(document.body); }
+  report();
+})();
+</script>
 </body>
 </html>

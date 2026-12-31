@@ -1,7 +1,7 @@
 ---
 document_id: DRL-WEB-022
 title: "Field Notes on the Machine — Site Map and Copy"
-version: 4.0.0
+version: 4.1.0
 status: IN REVIEW
 owner: Christopher Noxon DeWitt
 last_updated: 2026-12-31
@@ -118,18 +118,25 @@ are what turn "I built an agent system" into something a reader can check.
 
 ## Known gaps
 
-Things that are true today and worth fixing, rather than things to admire:
+Things that are true today and worth fixing, rather than things to admire.
+Resolved entries are struck through rather than deleted, so that a claim made
+here can be traced to what happened to it:
 
-- **`/privacy` does not exist.** It 404s. Nothing on the site should collect
-  anything until it does.
+- ~~`/privacy` does not exist.~~ **Published 2026-12-31.** `privacy.html` is
+  live and linked from the footer of every page. It states what the audit
+  found: no cookies, no analytics, no network calls from the site's own code,
+  and local storage used only by the odds sliders, the proposal marks and the
+  learn checklist.
 - **`learn.html` is the thinnest page** — roughly 25 links with one-line
   descriptions, no original prose, no graphics, in a set where every other page
   carries both. `open-models.html` is next-thinnest.
 - **In-body cross-linking is sparse** outside the glossary. Politics, futures,
   open-models and learn link to other guides only through the footer chain,
   which wastes the structure the rest of the site has built.
-- **`futures.html` has no "Worth passing on" callout**, unlike the other
-  narrative guides.
+- ~~`futures.html` has no callout.~~ **Not true, and this entry was wrong.**
+  It carries the same `aside.hook` share block as its siblings, under the
+  kicker "Your odds" rather than "Worth passing on". The difference is a label,
+  not a missing feature.
 - **`agent-diag`'s only branch is named `westworld`**, and it is that
   repository's default branch, so the site's link to it resolves correctly. The
   cost is convention, not breakage: a reader who edits the URL to `/main`, or

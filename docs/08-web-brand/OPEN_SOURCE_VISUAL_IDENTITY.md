@@ -1,13 +1,33 @@
 ---
 document_id: DRL-WEB-017
 title: "Open Source Visual Identity and Interface Language"
-version: 3.2.0
-status: APPROVED FOUNDATION
+version: 2.0.0
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2026-12-31
 ---
 
 # Open Source Visual Identity and Interface Language
+
+## Scope
+
+This specifies the visual language for an **Open Source portal that is not
+built**. The live site has no artifact cards, no Open Stack lineage view, and no
+contributor profiles.
+
+It also no longer describes the live site's look. `www.dewitt-labs.com` is not a
+cream-on-black research terminal and does not use tmux-style panels; it is a
+publication with a light default theme, prose columns, and sourced charts. See
+`SITE_COPY.md` for what is served and `HOMEPAGE_SPEC.md` for the homepage.
+
+Two principles below outlive the surface they were written for and apply to
+anything published under the DRL name:
+
+- an interface must never claim a **higher maturity or openness class than its
+  manifest supports**;
+- `OPEN RESEARCH` is a document status, never styled as a government
+  classification.
+
 
 ## Design objective
 

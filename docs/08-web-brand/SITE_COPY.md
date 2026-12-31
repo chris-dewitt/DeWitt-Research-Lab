@@ -1,468 +1,142 @@
 ---
 document_id: DRL-WEB-022
-title: "Personal Academic Portfolio Site Copy"
-version: 3.11.0
-status: DRAFT
+title: "Field Notes on the Machine — Site Map and Copy"
+version: 4.0.0
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 ---
 
 
-# Personal academic portfolio site copy
-
-> **This describes a site that is no longer served.** Checked on 2026-12-30:
-> `/research`, `/work` and `/about` all return 404. The live site is
-> `inside-the-lab.html`, `about-me.html` and eight guide pages, under the name
-> *Field Notes on the Machine*. See `LIVE_SITE_STATE.md` for what is actually
-> live and how it was checked.
->
-> The copy below is kept because the wording was deliberate and some of it may
-> be wanted again, not because it reflects the site. Whether this document is
-> superseded, archived, or rewritten against the current structure is a
-> Director decision; it has not been made.
-
-Paste-ready copy for manual Wix use where the editor is required. SEO tags and
-URL redirects may be applied through the Wix SEO APIs when authenticated; page
-body copy still needs the editor for permanent ownership.
-
-Version 3.10.0 records enrichment `0505c503-…` **rev 7** (Research/Work header
-nav restore — hide lists no longer target `<header>` comps). Helpers rev 4 /
-softener rev 11 / gap V4 still stand. Live Studio checklist:
-`WIX_LIVE_PASTE_NOW.md` v1.2. Ledger: `WIX_REMAINING_EDITOR_FIXES.md` v1.8.
-
-## Page tree
-
-Four pages, as RES-016 approves them: Home, Research, Projects, About.
-
-| Nav label | Live slug | Notes |
-| --- | --- | --- |
-| Home | `/` | |
-| Research | `/research` | |
-| Projects | `/work` | `/projects` and `/projects-1` redirect here |
-| About | `/about` | |
-
-## Live status (2026-09-20)
-
-**Done on Wix (API):**
-
-- Redirects + SEO meta (no MADS/UNC)
-- Softener `8d0df783-…` rev `11` (TreeWalker; And-fix; Chapel Hill strip;
-  `uncapHero` clears subtitle `text-transform: capitalize`)
-- Enrichment `0505c503-…` rev `7` (Research/Projects panels; HEADER comps
-  excluded from hide lists so nav stays visible)
-- Homepage gap cleanup `4ebc7135-…` rev `8` (`DL_HOME_GAP_V4`)
-- Home open-weight thesis embed `73d6abb6-…`
-- Studio helpers `b21ad726-…` rev `4` (GitHub hrefs; About heading; footer
-  mailto + GitHub + Privacy panel)
-
-**Director Studio remaining:** create `/privacy`; permanent subtitle Text
-transform → None; optional structural gap delete / permanent paste to retire
-embeds. See `WIX_LIVE_PASTE_NOW.md`.
-
-**Historical note.** An earlier version of this file listed fabricated metrics
-(`94.2%`, `500+ trajectories`, Llama/Mistral claims, `NODE: 01 // UPTIME`) as
-“on the site now.” Those strings are no longer on the live portfolio; do not
-reintroduce them.
-
----
-
-# Page 1 — Home
-
-## Hero
-
-```text
-CHRISTOPHER NOXON DEWITT
-Academic Portfolio
-
-I am a student in the Master of Applied Data Science program at the University of
-North Carolina at Chapel Hill. I engineer complex systems at work and study them
-part time, with the goal of moving from applied data science toward graduate work
-in computer science.
-
-[ View my research ]  [ Explore my projects ]
-```
-
-RES-016 fixes both the labels and their order: research first, projects second.
-*View my research* goes to `/research`, *Explore my projects* to `/work`
-(with `/projects` as a redirect alias).
-
-## Opening statement
-
-```text
-On deterministic agency
-
-My academic interest sits on the divide between language models, deterministic
-policy, and human approval — which decisions a probabilistic model should be
-allowed to make, which belong to code that behaves the same way every time, and
-which require a person to agree before anything happens.
-
-I am documenting the failures as well as the results. This portfolio is one
-person's trajectory through these systems, not a laboratory and not an
-organization.
-```
-
-## Open-weight position (homepage)
-
-Lead with this before or beside "Why complex systems?". Use **open-weight** for
-models and **open source** for software. Do not claim released Atticus weights.
-
-```text
-Open-weight over opaque company APIs
-
-I prefer open-weight models I can run on hardware I own over closed, hosted
-systems from large AI vendors. Weights, licenses, and evaluation evidence should
-be inspectable. The software around them is open source.
-
-Safe use, concretely: deterministic policy and human approval bound what a model
-may do; an evidence gate can refuse to select a model at all; runs stay local by
-default so prompts and tools are not shipped to a third-party cloud; failures are
-published rather than smoothed over.
-
-No base model has been selected yet. That refusal is deliberate — preference is
-not evidence.
-
-[ Read the research ]  [ See the projects ]  [ Browse the source ]
-```
-
-## Open questions
-
-One list. No status tags — an open question is open, and labelling five of them
-with different pipeline states implies a machine that is processing them.
-
-```text
-Open questions
-
-01  Can small and mid-sized open-weight models reliably operate specialist
-    systems?
-
-02  How should language models, deterministic policy, and human approval divide
-    authority?
-
-03  How can research agents preserve temporal truth, source lineage, calculation
-    lineage, and uncertainty?
-
-04  How should complete agent trajectories be evaluated, rather than only final
-    answers?
-
-05  How can deterministic fixtures verify the reliability of stochastic model
-    outputs in a research workflow?
-```
-
-## Selected work
-
-A summary and a link. Report detail lives on `/research`, once — spreading
-abstracts, limitations, and figures across pages is how the fabricated block
-came to sit on three pages at the same time.
-
-```text
-Research
-
-Two working papers: one documenting a traceable evidence-to-scenario workflow,
-one describing a model-selection harness whose evidence gate currently refuses to
-name a winner — and why that is the correct outcome.
-
-[ Read the research ]
-
-Recorded runs
-
-Two signed recordings of the evidence-to-scenario workflow, including one that
-fails partway through and keeps going. They replay in the browser with no model,
-GPU, or API key.
-
-[ Watch a recorded run ]
-```
-
-Point *Watch a recorded run* at
-`https://chris-dewitt.github.io/DeWitt-Research-Lab/`. Those pages are fixture
-recordings with a demo signature, not live market data and not a local model
-run. The portfolio stays on this Wix site.
-
-## What I am working on
-
-```text
-Current direction
-
-Right now I am choosing a base model. An open-weight model has to run specialist
-systems on hardware I actually own, and the selection is gated on evidence rather
-than preference: a candidate cannot be chosen on a single measurement, against no
-alternative, or on a license that has not been confirmed.
-
-No model has been selected yet. That gate is the current work.
-```
-
-This section is optional, and it is the most honest thing the site could say. An
-open question in progress reads as research; a finished claim would not be true.
-
-## Footer
-
-```text
-Local prototype runs · deterministic fixtures · not a production environment
-
-This is an independent initiative. Not a government, university, or accredited
-institution.
-
-GitHub · Contact · Privacy
-```
-
-Delete `NODE: 01 // UPTIME: 99.9%`. Fix the GitHub URL to
-`https://github.com/chris-dewitt`.
-
----
-
-# Page 2 — Research
-
-The whole page, as markdown. This is where report detail lives; Home summarizes
-it and Projects points at it.
-
-```markdown
-# Research
-
-Independent technical reports from my own work. Each says what was done, what the
-evidence supports, and where it stops. Both are prototype-maturity working papers,
-not peer-reviewed publications, and neither is coursework for my degree program.
-
----
-
-## TR-2026-001 — Local Integrated Evidence-to-Scenario Workflow
-
-**Working paper · prototype · v1.0.0 · August 2026**
-
-Can specialist components be coordinated so that every claim at the end is
-traceable to the evidence or calculation that produced it?
-
-This report documents one reproducible workflow. A local runtime gathers synthetic
-macroeconomic evidence, compares synthetic Federal Reserve communications with
-passage-level citations, projects a bear-steepener scenario against an educational
-bank balance sheet, evaluates the resulting trajectory, and links all five
-artifacts under a single task digest. Every step emits a typed envelope and every
-policy decision is recorded, so the path from a final statement back to its source
-is inspectable rather than asserted.
-
-**Limitations.** Fixture data throughout — no live economic APIs, no production
-bank data. No trained model weights. Signatures in the recorded runs are valid
-only inside the local laboratory context and are not intended for verification by
-anyone else.
-
-[Read the report] · [Source]
-
----
-
-## TR-2026-002 — Evidence-Gated Model Selection
-
-**Working paper · prototype · draft · v1.1.0 · August 2026**
-
-Model selection is usually reported as a ranking: score the candidates, take the
-highest. That framing hides the question that comes first — whether the
-measurement was good enough to support choosing at all.
-
-This report describes a harness that separates the two. Candidates run against a
-fixed task suite and are graded deterministically, which produces a ranking. The
-ranking then passes through an evidence gate of nine blocking conditions:
-measurement provenance, revision pinning, license clearance, suite coverage,
-execution completeness, a quality floor, zero safety-critical failures, a minimum
-field of candidates, and a minimum margin over the runner-up. A failure on any one
-returns "no selection" together with its reasons. No score overrides a blocked
-gate.
-
-**Result: no winner.** Run against the current candidate register, the gate
-refuses to select for either role. The core role is blocked by six reasons at
-once — quality below the floor, safety-critical failures on citation refusal and
-credential refusal, an unpinned revision, an uncleared license, fixture rather
-than hardware measurement, and a margin of zero over the runner-up. The edge role
-falls below the eight-task coverage minimum with a safety-critical failure
-recorded. That null result is the report's only empirical claim.
-
-**Limitations.** The candidates here are scripted fixtures that perform no
-inference; they exercise the harness, not any model. Three of them tied exactly,
-an artifact of their sharing one script, reported rather than suppressed. The
-suite is twelve tasks — a starting instrument, not a decisive one. The thresholds
-are asserted from judgment rather than derived from a power analysis, and no claim
-is made that the gate conditions are complete.
-
-[Read the report] · [Source]
-
----
-
-## What is not settled
-
-No base model has been selected. The gate above is the reason, and it is working
-as intended: a selection made on one candidate, against no alternative, on a
-license that has not been confirmed, is the premature result the gate exists to
-refuse.
-
-Two things have to happen before that changes. A second candidate has to be
-served, because a field of one is a measurement and not a comparison. And the
-license status of the leading candidate has to be confirmed against the publisher
-rather than the packaged model card, because a hedged status is not a cleared one.
-
-## Recorded runs
-
-Wix editor: add this block on **Home** and on **/projects** (the live
-`/research` route currently 404s). The button must be a real HTTPS link, not
-plain text.
-
-```text
-Recorded runs
-
-The workflow in TR-2026-001 has signed recordings, including a deliberately
-degraded one. A run that fails is evidence about the system, not an outcome to
-hide.
-
-Watch them here — no model, GPU, or API key required:
-https://chris-dewitt.github.io/DeWitt-Research-Lab/
-
-These are fixture recordings signed with a demo key so the files cannot be
-silently swapped. That is integrity checking, not a production signature, and
-the numbers are not live market data. This Wix site is the academic portfolio;
-the recordings live on GitHub Pages.
-
-[ Watch a recorded run ]
-```
-
-### Link targets
-
-| Placeholder | Target |
-| --- | --- |
-| TR-2026-001 → Read the report | `blob/main/docs/10-research/reports/TR-2026-001-integrated-workflow.md` |
-| TR-2026-002 → Read the report | `blob/main/docs/10-research/reports/TR-2026-002-evidence-gated-model-selection.md` |
-| Both → Source | repository root |
-| Watch a recorded run | `https://chris-dewitt.github.io/DeWitt-Research-Lab/` |
-
-Confirm the repository name before pasting: GitHub reports the project as moved
-from `DeWitt-Research-Lab-Foundation` to `DeWitt-Research-Lab`. The old address
-redirects, so both work today; pick the canonical one deliberately rather than
-inheriting it from an old link.
-
----
-
-# Page 3 — Projects
-
-## Intro
-
-```text
-Projects
-
-Software I have built to learn how complex systems are designed, connected,
-tested, and explained. All of it is prototype work. Each entry says what exists,
-what it runs on, and where it stops.
-```
-
-## Pointing at the research
-
-Projects does not restate a report. Each entry names the report that used it, and
-the link does the rest:
-
-```text
-Used in TR-2026-001 · Read the research
-```
-
-Atticus carries a second line, because the selection harness evaluates it:
-
-```text
-Evaluated by the harness in TR-2026-002
-```
-
-## The five projects
-
-Written as five short entries. No capability table, no completeness claims, no
-"nodes".
-
-```text
-Atticus — orchestration and agent-system research
-The control plane: planning, policy, approvals, and tool calls under one
-protocol. Prototype. Runs locally against a deterministic planner today; the
-open-weight planner is wired and gated on model selection.
-
-Atlas — macroeconomic evidence gathering
-Collects macro evidence with provenance attached to every figure. Prototype,
-running on synthetic fixture data, not live economic APIs.
-
-FedLens — cited analysis of Federal Reserve material
-Compares communications passage by passage and cites what it used. Prototype,
-running on a bounded fixture corpus of synthetic material.
-
-BalanceLab — deterministic scenario modeling
-Projects rate scenarios against an educational bank balance sheet with fixed
-seeds, so the same inputs give the same output. Prototype. The worked example is
-a bear-steepener.
-
-EvalForge — evaluation and permission testing
-Grades whole agent trajectories rather than final answers, and tests what a run
-was allowed to do. Prototype.
-```
-
-The words "prototype", "synthetic", and "fixture" are doing necessary work in
-every one of those. They are the difference between describing a workbench and
-implying a product.
-
-## Replacing the Systems page
-
-The Systems page becomes this page. Its five cards carry over as the entries
-above; its TECHNICAL SPECIFICATIONS table does not. Two of that table's six rows
-are worth keeping as ordinary sentences, because they are true and load-bearing:
-
-```text
-Everything runs locally, on hardware I own, without a cloud dependency. The code
-is open source. This is an independent initiative — not a government, university,
-or accredited institution.
-```
-
-Then remove `/systems` from the navigation.
-
----
-
-# Page 4 — About
-
-```text
-About
-
-I am Christopher Noxon DeWitt, a student in the Master of Applied Data Science
-program at the University of North Carolina at Chapel Hill.
-
-I work with complex systems professionally and study them part time. My
-background includes quantitative financial analysis, statistics, economics,
-applied data science, software development, Python, SQL, and technical
-automation. I am especially interested in agent systems, evaluation,
-reproducibility, and the boundary between data science and computer science.
-
-GitHub · Email
-```
-
-Add CV and LinkedIn when they are ready. Do not name an employer, and do not
-imply that the university endorses the independent projects — the degree program
-is the whole of the affiliation.
-
-The homepage "About me" button points here. Currently it points nowhere.
-
----
-
-## Copy rules
-
-1. The site is Christopher's academic portfolio.
-2. Lead with current study and direction, not a lab name or a slogan.
-3. Use "I", not "we". There is no team, and "we" invents one.
-4. Projects are evidence, not departments. Not "nodes", not "our systems".
-5. Keep the UNC-Chapel Hill affiliation exact and limited to the degree program.
-6. Never expose employer identity or confidential work.
-7. **Every number is a claim.** A figure on the site must be reproducible from
-   the repository and linked to what produced it. If it cannot be, it does not go
-   on the site — including uptime, pass rates, run counts, and dates.
-8. **Name the maturity.** Prototype work says "prototype"; fixture data says
-   "fixture" or "synthetic". Omitting the qualifier is itself a claim.
-9. A button either resolves or does not exist.
-
-## Where each claim comes from
-
-Every factual statement in this copy traces to a repository source. Nothing here
-requires new evidence to be true.
-
-| Claim in the copy | Source |
-| --- | --- |
-| TR-2026-001 title, scope, method, limitations | `docs/10-research/reports/TR-2026-001-integrated-workflow.md` |
-| TR-2026-002 nine gate conditions, no-winner result, six blockers, twelve tasks, tied candidates | `docs/10-research/reports/TR-2026-002-evidence-gated-model-selection.md` §§2–6 |
-| All five projects are `prototype` | `docs/00-program/CURRENT_STATE_BASELINE.md` |
-| Model weights are `specified`, selection open | `docs/00-program/CURRENT_STATE_BASELINE.md`, DIR-004 / G-001 |
-| Selection cannot rest on one candidate or an unconfirmed license | `packages/drl-ai-core/src/drl_ai_core/bakeoff_harness.py` (`EvidenceGate`) |
-| Fixture/synthetic data throughout | TR-2026-001 §1 scope |
-| Local execution, no cloud dependency | `docs/02-architecture/DEPLOYMENT_AND_ENVIRONMENTS.md` |
-| Independent-initiative disclosure | `BRAND_SYSTEM.md`, required content |
+# Field Notes on the Machine
+
+`dewitt-labs.com` is a publication about artificial intelligence, written for
+people who are not in the field. It is not a portfolio, and it sells nothing.
+
+Eleven pages: a home page, eight guides, a projects page, and an about page.
+Every guide carries a byline, a reading time, a table of contents, and a
+previous/next link, so the set reads as a sequence or as reference, either way.
+
+Checked against the live site on 2026-12-31.
+
+## Page map
+
+| Page | Path | What it is |
+|---|---|---|
+| Home | `/` | The argument in miniature, plus a live fraud-scoring widget and the compute chart |
+| Twenty years | `/history.html` | Machine learning 2006–2026 in four eras |
+| Money and work | `/economy.html` | Whether the buildout shows up in growth, productivity, jobs, power |
+| Rules and power | `/politics.html` | Who writes the rules: states, Washington, Europe, chips |
+| Five futures | `/futures.html` | Five scenarios to 2035, worst to best, with an odds widget |
+| What to do | `/policy.html` | Twelve proposals, each with its strongest objection |
+| Open models | `/open-models.html` | What open weights are, how far behind, what your machine can run |
+| Learn to build | `/learn.html` | Seven stages of free courses, books and tools |
+| Glossary | `/glossary.html` | 82 terms, illustrated, with a walkthrough of how a model writes |
+| Inside the lab | `/inside-the-lab.html` | Projects: featured three, garage, systems, games, music |
+| About me | `/about-me.html` | Who is writing this |
+
+The guides run in a chain: home → history → economy → politics → futures →
+policy → open-models → learn → glossary.
+
+## House pattern
+
+Every guide page uses the same shape, and the shape is doing work — a reader
+who learns it on one page can navigate the rest without thinking:
+
+- a **kicker** above the headline naming the beat (Economy, Politics, 2026 to 2035);
+- a **byline with a date**, "By Chris DeWitt · Updated December 2026";
+- an **on-this-page** list with a reading time;
+- **H2 sections**, each usually opening with a claim and then the evidence for it;
+- a **chart or diagram** wherever a number is doing persuasive work, with a
+  `Data:` credit under it;
+- a **"Worth passing on"** callout near the end;
+- **previous/next** links.
+
+Two pages break the pattern deliberately. `glossary.html` is A-to-Z reference
+with a category filter rather than a read-through. `learn.html` is a checklist
+with progress counters rather than prose.
+
+## What is actually on these pages
+
+This is the part most easily forgotten when planning new work, so it is written
+down: **the site is already dense with original explanatory graphics.** Not
+stock images — diagrams built to explain one mechanism each.
+
+- **history** — ImageNet error rates in 2012; training compute on a
+  thousandfold scale, 2010–2026; a Guess/Score/Trace/Nudge learning loop; an
+  attention diagram, labelled as illustrative rather than from a real model; an
+  agent loop.
+- **economy** — 2026 capex by company; GDP contribution by quarter split into
+  equipment and software; data-centre electricity 2014/2023/2028; the circular
+  Nvidia → OpenAI → data-centre diagram; Amazon's free cash flow before and
+  after.
+- **politics** — 587 state bills against 47 that became law; the EU AI Act
+  timeline; an ASML → TSMC → Nvidia supply chain; organised opposition groups
+  396 → 833; Pew concern by year with a table.
+- **futures** — the 2024 researcher survey, 10% by 2027 against 50% by 2047;
+  five scenario "shapes", labelled as sketches; **five sliders that rebalance to
+  100%** so a reader can record their own odds.
+- **policy** — stat cards; Gallup support by party; the federal AI testing
+  budget; wage-insurance replacement rates; effective tax rates on workers
+  against equipment; grid headroom; a **twelve-by-five matrix** of who has to
+  act; a For/Unsure/Against widget per proposal.
+- **open-models** — a closed / open-weight / open-source comparison table;
+  months behind the frontier; a **hardware selector** that maps machine and
+  memory to the model sizes it can run.
+- **glossary** — the most visual page on the site. A six-step token pipeline
+  with next-token probabilities, and small diagrams for activation curves,
+  CNN edge filters, context windows, GANs, LoRA matrices, mixture-of-experts
+  routing, the perceptron, prompt injection, RLHF, the transformer stack.
+  Interactive: a gradient-descent stepper, a temperature control, a type-in
+  tokeniser, a bits-per-weight selector. Photographs credited to Wikimedia
+  Commons.
+- **home** — the compute chart with five sourced stat callouts, and the fraud
+  scorer, which also appears on `inside-the-lab.html`.
+
+## Sourcing
+
+Claims carry inline links, and charts carry a `Data:` credit. Sources seen
+include `arxiv.org`, `nber.org`, `epoch.ai`, `federalregister.gov`,
+`whitehouse.gov`, and `commons.wikimedia.org` for image credits.
+
+This is the site's strongest editorial habit and the one most worth protecting:
+a number on this site can be followed back to where it came from.
+
+## Inside the lab
+
+Five bands, in order: the featured three write-ups (the research lab,
+`agent-diag`, the fraud case study), each with Problem / What I built / What
+happened; the garage (Project Atticus, Punk-AI); systems and experiments
+(PageLab, waldb, quorumkv, each with an interactive visual); games (Dead Drift,
+Zero Souls Aboard, Timeline Rental, NULL HORIZON); and music (Superposition
+Sessions).
+
+The research-lab write-up links the recorded-run viewer at
+`https://chris-dewitt.github.io/DeWitt-Research-Lab/`, which replays committed
+runs in the browser, and the policy engine's source on GitHub. Those two links
+are what turn "I built an agent system" into something a reader can check.
+
+## Known gaps
+
+Things that are true today and worth fixing, rather than things to admire:
+
+- **`/privacy` does not exist.** It 404s. Nothing on the site should collect
+  anything until it does.
+- **`learn.html` is the thinnest page** — roughly 25 links with one-line
+  descriptions, no original prose, no graphics, in a set where every other page
+  carries both. `open-models.html` is next-thinnest.
+- **In-body cross-linking is sparse** outside the glossary. Politics, futures,
+  open-models and learn link to other guides only through the footer chain,
+  which wastes the structure the rest of the site has built.
+- **`futures.html` has no "Worth passing on" callout**, unlike the other
+  narrative guides.
+- **The `agent-diag` link on `inside-the-lab.html` points at a `westworld`
+  branch**, not `main`. One branch deletion makes it a dead link on a featured
+  project.
+
+## Scope of this document
+
+A map and a house style, not the copy itself. The pages are authored in Wix and
+are the source of truth for their own words; this records what exists, how it is
+shaped, and where the gaps are, so that planning does not start from memory.
+Re-read the live pages before relying on any detail here.

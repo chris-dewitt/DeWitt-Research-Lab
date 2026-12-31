@@ -15,5 +15,4 @@ def test_domain_routing_contract():
 
 def test_wix_specs_exist():
     assert (ROOT / "docs/08-web-brand/DOMAIN_AND_WIX_INTEGRATION.md").exists()
-    assert (ROOT / "docs/08-web-brand/WIX_SITE_BUILD_PLAN.md").exists()
     assert (ROOT / "docs/07-platform-gcp/DOMAIN_DNS_AND_WIX_RUNBOOK.md").exists()

@@ -1,75 +1,91 @@
 ---
 document_id: DRL-WEB-004
-title: "Personal Academic Portfolio Homepage Specification"
-version: 5.1.0
-status: APPROVED FOUNDATION
+title: "Homepage Specification"
+version: 6.0.0
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-24
+last_updated: 2026-12-31
 ---
 
-# Personal Academic Portfolio Homepage Specification
 
-## Purpose
+# Homepage Specification
 
-The homepage at `https://www.dewitt-labs.com` introduces Christopher Noxon
-DeWitt, not a laboratory or workshop. It should read like a clear academic
-portfolio for a working graduate student.
+## What the homepage is for
 
-## Hero
+The homepage at `https://www.dewitt-labs.com` opens a publication, not a
+portfolio. A first-time reader should understand within one screen that this is
+writing about artificial intelligence for people outside the field, by someone
+who builds things and shows his working.
 
-```text
-CHRISTOPHER NOXON DEWITT
-Academic Portfolio
+The page earns the rest of the site in four moves: a claim, something to try,
+proof the author builds, and a number with a source.
 
-I am a student in the Master of Applied Data Science program at the University
-of North Carolina at Chapel Hill. I engineer complex systems at work and study
-them part time, with the goal of moving from data science toward graduate work
-in computer science.
+## The four moves, in order
 
-[View my research] [Explore my projects]
-```
+**1. Hero — the claim.** A headline that names the subject in human terms, two
+sentences, two buttons. Currently *"From the lab to the power grid"*. No job
+title, no credentials in the hero; those belong on `/about-me.html`.
 
-Optional third text link: `About me`.
+**2. Try it — the interactive.** A working widget above the fold-and-a-half,
+currently the fraud scorer: sliders for amount, purchase count, distance,
+merchant risk, new device and late hour, and a *Score a purchase* button. It
+makes an abstract subject tangible in one interaction and costs the reader
+nothing.
 
-Do not put DeWitt Research Workshop/Laboratory, `DRL`, Atticus, a mission slogan,
-or a simulated terminal status line above this introduction.
+**3. Inside the lab — the proof.** Three teaser cards, one or two sentences
+each, linking into `/inside-the-lab.html`. These exist so that the opinions in
+the guides are read as coming from someone who ships.
 
-## Homepage order
+**4. The chart — the evidence habit.** One chart with a visible source credit,
+and a small set of stat callouts, each one line with its own source. Currently
+training compute 2010–2026, credited to Epoch AI under CC BY 4.0.
 
-1. **Introduction** — name, current degree, working/student context, and future
-   direction.
-2. **Research interests** — complex systems, artificial intelligence, agent
-   systems, evaluation, reproducibility, evidence, and related computer-science
-   questions.
-3. **Selected research** — lead with `TR-2026-001`; state that it is independent
-   prototype work, not UNC-Chapel Hill coursework unless that is actually true.
-4. **Selected projects** — Atticus, Atlas, FedLens, BalanceLab AI, and EvalForge
-   as projects Christopher built or is developing.
-5. **Recorded demonstration** — link to the live GitHub Pages viewer
-   `https://chris-dewitt.github.io/DeWitt-Research-Lab/` (signed fixture
-   success and degraded recordings). Label it as a fixture replay, not a live
-   Atticus service.
-6. **Current direction** — what he is learning now and why he hopes to pursue
-   further graduate work in computer science.
-7. **Contact** — a simple route for academic or relevant professional contact.
+Then the seven guide teasers, two or three sentences each, and the footer.
 
-An **Open Source portal** link may appear within Projects for source, licenses,
-and local-run details; it is not a primary navigation identity.
+## Openness, on the page itself
 
-## Truth rules
+The Open Research Charter requires that openness is visible rather than
+claimed, and the homepage is where that is first tested. Three things carry it:
 
-- Never imply UNC-Chapel Hill sponsors, supervises, endorses, or owns independent
-  work unless a source explicitly establishes that relationship.
-- Never name an employer or show employer-confidential work.
-- Use first person. Do not invent a team, institute, laboratory, workshop staff,
-  public Atticus service, or collaborator program.
-- Projects show maturity and limitations. They support the portfolio; they do
-  not become the site's identity.
-- The page works without chat, sign-in, animation, or a live backend.
+- **Open Source links out, repeatedly.** The projects teasers point at public
+  repositories, and the footer links the GitHub profile directly. A reader can
+  go from a claim to the code behind it without asking for anything.
+- **An open-weight guide is one of the seven teasers.** `/open-models.html` is
+  not buried: the homepage treats "weights you can download" as a subject
+  worth a reader's time.
+- **The "not a business" paragraph is the proof.** No clients, no ads, no
+  investors, nothing for sale. Openness is cheap to assert and expensive to
+  mean; this is the line that costs something.
 
-## Visual direction
+Use the words precisely, here and everywhere: *open source*, *open weight* and
+*source available* are three different claims, and the charter does not permit
+them to be used interchangeably.
 
-Keep the cream-on-black research-terminal aesthetic, but make it serve a
-personal academic portfolio: generous reading space, restrained metadata,
-selected diagrams or traces, and no institutional chrome. The person's name and
-educational story must be clearer than the visual theme.
+## Rules
+
+- **Every number carries its source, inline.** This is the site's defining
+  habit and the homepage sets the expectation for all eight guides. A figure
+  without a traceable source does not go on this page.
+- **Nothing is for sale, and the page says so.** The footer's "not a business"
+  paragraph is load-bearing, not boilerplate: no clients, no ads, no investors,
+  nothing to buy.
+- **The interactive must work without explanation.** A reader who ignores the
+  labels and drags a slider should still learn something.
+- **A chart that is illustrative says so.** Where a graphic is a sketch rather
+  than data — the scenario shapes on `/futures.html`, the attention diagram on
+  `/history.html` — the label is part of the graphic, not a caption below it.
+- **No credentials in the hero.** The writing argues for itself; the author is
+  one click away.
+
+## What does not belong here
+
+A status console, a command palette, a terminal aesthetic, or a research-paper
+index. Those were specified for an earlier version of this site that was never
+built in that form, and they do not fit a publication whose readers are not
+engineers.
+
+## Open gap
+
+There is no `/privacy` page; the path 404s. Nothing on the homepage may collect
+anything — not analytics with identifiers, not an email field — until one
+exists. See `ANALYTICS_CONSENT_AND_SEO.md`.

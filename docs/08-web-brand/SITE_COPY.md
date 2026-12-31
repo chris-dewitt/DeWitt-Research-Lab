@@ -1,14 +1,25 @@
 ---
 document_id: DRL-WEB-022
 title: "Personal Academic Portfolio Site Copy"
-version: 3.10.0
+version: 3.11.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-20
+last_updated: 2026-12-30
 ---
 
 
 # Personal academic portfolio site copy
+
+> **This describes a site that is no longer served.** Checked on 2026-12-30:
+> `/research`, `/work` and `/about` all return 404. The live site is
+> `inside-the-lab.html`, `about-me.html` and eight guide pages, under the name
+> *Field Notes on the Machine*. See `LIVE_SITE_STATE.md` for what is actually
+> live and how it was checked.
+>
+> The copy below is kept because the wording was deliberate and some of it may
+> be wanted again, not because it reflects the site. Whether this document is
+> superseded, archived, or rewritten against the current structure is a
+> Director decision; it has not been made.
 
 Paste-ready copy for manual Wix use where the editor is required. SEO tags and
 URL redirects may be applied through the Wix SEO APIs when authenticated; page

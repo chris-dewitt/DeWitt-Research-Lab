@@ -2,13 +2,22 @@
 document_id: DRL-WEB-005
 title: "Atticus Console, Trace, and Approval UX"
 version: 2.0.0
-status: APPROVED FOUNDATION
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2026-12-31
 ---
 
 
 # Atticus Console, Trace, and Approval UX
+
+## Scope
+
+This specifies the console for **Atticus, which is not built**. The application
+is recorded as `planned` in `configs/domain-routing.yaml`, and
+`atticus.dewitt-labs.com` serves nothing. Nothing here describes
+`www.dewitt-labs.com`, which is a publication and has no console, execution
+pane, or approval surface.
+
 
 ## Desktop layout
 

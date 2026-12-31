@@ -20,6 +20,7 @@ on:
       - "services/evalforge/fixtures/signed_replays/**"
       - "services/evalforge/src/evalforge_service/replay_site.py"
       - "scripts/build_replay_site.py"
+      - "docs/08-web-brand/embeds/**"
       - ".github/workflows/publish-pages.yml"
   workflow_dispatch:
 
@@ -47,12 +48,33 @@ jobs:
         run: uv sync --all-packages --locked
       - name: Verify replay bundles and build the viewer
         run: uv run python scripts/build_replay_site.py --out site/replays --metadata
+      - name: Check the committed figures match their sources
+        # The explorer is generated from the run records. Publishing a figure
+        # that no longer matches the data behind it is the exact drift this
+        # check exists to prevent, so it runs before the figure is published
+        # rather than after.
+        run: uv run python scripts/build_bench_embed.py --check
+
+      - name: Add the figures to the published site
+        # These are the embeddable figures the website frames. They were built
+        # and drift-checked in this repository but served nowhere, so no reader
+        # could reach them. Publishing them here keeps one source of truth: the
+        # file CI checks is the file that is served.
+        run: |
+          mkdir -p site/replays/figures
+          cp docs/08-web-brand/embeds/atticusbench-explorer.html site/replays/figures/
+          cp docs/08-web-brand/embeds/atticus-policy-path.html site/replays/figures/
+          cp docs/08-web-brand/embeds/agent-diag-loops.html site/replays/figures/
+
       - name: Check the build produced pages
         run: |
           test -s site/replays/index.html
           test -s site/replays/success.html
           test -s site/replays/degraded.html
           test -s site/replays/site.json
+          test -s site/replays/figures/atticusbench-explorer.html
+          test -s site/replays/figures/atticus-policy-path.html
+          test -s site/replays/figures/agent-diag-loops.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/replays

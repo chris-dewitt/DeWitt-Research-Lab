@@ -1,24 +1,32 @@
 ---
 document_id: DRL-WEB-002
 title: "DeWitt Research Workshop Brand System"
-version: 2.3.0
-status: APPROVED FOUNDATION
+version: 3.0.0
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2026-12-31
 ---
 
 
-# DeWitt Research Workshop Brand System
+# Brand System
 
 ## Positioning
 
-This is Christopher Noxon DeWitt's personal academic portfolio. It is not the
-website of a laboratory, institute, workshop, startup, agency, or team. The
-register is direct, personal, and academically serious without pretending that
-student work is an institution.
+The site is **Field Notes on the Machine**, a publication about artificial
+intelligence written for people outside the field. It is not the website of a
+laboratory, institute, workshop, startup, agency, or team, and it is not a
+portfolio.
 
-Research, software, technical reports, and recorded runs demonstrate that
-trajectory.
+The register is direct and plain-spoken. It explains hard things without
+flattering the reader or the author, and it treats a general audience as capable
+of following real evidence when the evidence is laid out honestly.
+
+Christopher Noxon DeWitt writes it. He is a student in the Master of Applied
+Data Science program at the University of North Carolina at Chapel Hill, he
+engineers complex systems at work and studies them part time, and he builds the
+things the writing is about. That last part is what `inside-the-lab.html` is
+for. The credentials themselves belong on `about-me.html`, never in the
+masthead.
 
 Enforcing this is the point of `RES-004` — describe the work as an independent
 initiative run by one person tinkering, researching, and building applied AI in
@@ -26,10 +34,10 @@ public. Institutional inflation is a defect, not a style preference.
 
 ## Public name hierarchy
 
-- site title: Christopher Noxon DeWitt;
-- descriptor: Academic Portfolio;
-- education line: Master of Applied Data Science student, University of North
-  Carolina at Chapel Hill;
+- site title: Field Notes on the Machine;
+- byline, on every guide: By Chris DeWitt, with the month it was updated;
+- author page: Christopher Noxon DeWitt, Master of Applied Data Science student,
+  University of North Carolina at Chapel Hill;
 - optional project/repository label: DeWitt Research Workshop, used only when
   naming the repository or a specific body of work.
 
@@ -47,7 +55,7 @@ mission statement, and no copy should explain or apologise for the mismatch.
 This remains a repository/project mission. It is not the personal portfolio's
 headline or required homepage copy.
 
-## Portfolio statement
+## Author statement
 
 > I engineer complex systems at work and study them part time through UNC-Chapel
 > Hill's Master of Applied Data Science program.
@@ -58,8 +66,14 @@ the next degree he hopes to pursue.
 
 ## Audience and invitation posture
 
-Secondary: developers and curious readers. The site is read-mostly and does
-not recruit collaborators.
+Primary: a general reader who keeps meeting claims about artificial
+intelligence and wants to know what is established, what is contested, and what
+is being guessed at. Secondary: developers, peers, and anyone who follows a
+link from the code.
+
+The site is read-mostly and does not recruit collaborators. It asks nothing of
+the reader except attention, and the interactive pieces — the odds sliders, the
+hardware selector, the tokeniser — give something back for it.
 
 Work context may be described as engineering complex systems and quantitative
 financial analysis.

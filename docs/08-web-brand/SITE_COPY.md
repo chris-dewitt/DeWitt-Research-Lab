@@ -130,9 +130,11 @@ Things that are true today and worth fixing, rather than things to admire:
   which wastes the structure the rest of the site has built.
 - **`futures.html` has no "Worth passing on" callout**, unlike the other
   narrative guides.
-- **The `agent-diag` link on `inside-the-lab.html` points at a `westworld`
-  branch**, not `main`. One branch deletion makes it a dead link on a featured
-  project.
+- **`agent-diag`'s only branch is named `westworld`**, and it is that
+  repository's default branch, so the site's link to it resolves correctly. The
+  cost is convention, not breakage: a reader who edits the URL to `/main`, or
+  any tool that assumes `main` exists, gets a 404. Renaming it would need the
+  site's link updated in the same change.
 
 ## Scope of this document
 

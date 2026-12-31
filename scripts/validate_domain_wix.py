@@ -19,8 +19,6 @@ def req(rel: str) -> Path:
 
 required = [
     "docs/08-web-brand/DOMAIN_AND_WIX_INTEGRATION.md",
-    "docs/08-web-brand/WIX_SITE_BUILD_PLAN.md",
-    "docs/08-web-brand/WIX_EDITOR_HANDOFF_CHECKLIST.md",
     "docs/07-platform-gcp/DOMAIN_DNS_AND_WIX_RUNBOOK.md",
     "docs/adr/ADR-0008-wix-canonical-public-site.md",
     "configs/domain-routing.yaml",

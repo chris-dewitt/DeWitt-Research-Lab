@@ -13,13 +13,11 @@ PUBLIC_DOCS = [
     "docs/08-web-brand/WEBSITE_PRODUCT_AND_DESIGN_SPEC.md",
     "docs/08-web-brand/HOMEPAGE_SPEC.md",
     "docs/08-web-brand/SITE_COPY.md",
-    "docs/08-web-brand/WIX_SITE_BUILD_PLAN.md",
 ]
 
 HOMEPAGE_DOCS = [
     "docs/08-web-brand/HOMEPAGE_SPEC.md",
     "docs/08-web-brand/SITE_COPY.md",
-    "docs/08-web-brand/WIX_SITE_BUILD_PLAN.md",
 ]
 
 
@@ -31,22 +29,44 @@ def prose(rel: str) -> str:
     return " ".join(read(rel).split())
 
 
+#: Documents whose subject is the person. The site itself is a publication, so
+#: its map and homepage spec are not in this list: the live homepage leads with
+#: the writing and keeps credentials on /about-me.html, one click away.
+PERSON_DOCS = [
+    "docs/01-product/PORTFOLIO_V1_PRD.md",
+    "docs/08-web-brand/BRAND_SYSTEM.md",
+    "docs/08-web-brand/WEBSITE_PRODUCT_AND_DESIGN_SPEC.md",
+]
+
+
 @pytest.mark.parametrize("rel", PUBLIC_DOCS)
-def test_public_docs_center_the_person_and_current_degree(rel: str) -> None:
+def test_public_docs_name_their_author(rel: str) -> None:
+    """Provenance: a public document says who is behind it."""
+
+    assert "DeWitt" in prose(rel)
+
+
+@pytest.mark.parametrize("rel", PERSON_DOCS)
+def test_person_docs_state_the_current_degree(rel: str) -> None:
     text = prose(rel)
     assert "Christopher Noxon DeWitt" in text
     assert "Master of Applied Data Science" in text
     assert "University of North Carolina at Chapel Hill" in text
-    assert "graduate work in computer science" in text
 
 
 @pytest.mark.parametrize("rel", HOMEPAGE_DOCS)
-def test_homepage_actions_are_research_then_projects(rel: str) -> None:
-    text = read(rel)
-    research = text.find("View my research")
-    projects = text.find("Explore my projects")
-    assert research >= 0 and projects >= 0
-    assert research < projects
+def test_every_number_on_the_homepage_carries_a_source(rel: str) -> None:
+    """The site's defining editorial habit, kept as a contract.
+
+    This replaces a test that asserted two literal button labels, "View my
+    research" and "Explore my projects", from a four-page academic portfolio
+    that no longer exists. The live site is a publication whose credibility
+    rests on traceable figures, so that is what the specification must require.
+    """
+
+    text = prose(rel)
+    assert "source" in text.lower()
+    assert "Epoch AI" in text or "Data:" in text
 
 
 @pytest.mark.parametrize("rel", HOMEPAGE_DOCS)

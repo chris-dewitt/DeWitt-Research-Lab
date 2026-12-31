@@ -1,64 +1,83 @@
 ---
 document_id: DRL-WEB-001
-title: "Personal Academic Portfolio Product and Design Specification"
-version: 5.0.0
-status: APPROVED FOUNDATION
+title: "Website Product and Design Specification"
+version: 6.0.0
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2026-12-31
 ---
 
-# Personal Academic Portfolio Product and Design Specification
+
+# Website Product and Design Specification
 
 ## Product definition
 
-`https://www.dewitt-labs.com` is Christopher Noxon DeWitt's personal academic
-portfolio.
+`https://www.dewitt-labs.com` is **Field Notes on the Machine**, a publication
+about artificial intelligence written for people who are not in the field.
 
-The repository may retain DeWitt Research Workshop/DRL identifiers internally.
-The public site does not present those identifiers as an institution or brand.
+It is not a portfolio, not a laboratory homepage, and not a business. It sells
+nothing: no clients, no ads, no investors, nothing to buy. The footer says so,
+and that line is load-bearing rather than decorative.
 
-## Primary story
+The site that exists is a different product, and the change was deliberate:
+eleven pages, eight of them guides, roughly fifteen thousand words, dozens of
+original explanatory graphics, and figures that can be followed back to their
+sources.
 
-1. Christopher is currently a student in the Master of Applied Data Science
-   program at the University of North Carolina at Chapel Hill.
-2. He engineers complex systems at work and studies them part time.
-3. His portfolio explores artificial intelligence, agent systems, evidence,
-   evaluation, deterministic tools, and related complex-system questions.
+## Who is behind it
+
+Christopher Noxon DeWitt, a student in the Master of Applied Data Science
+program at the University of North Carolina at Chapel Hill, who engineers
+complex systems at work and studies them part time.
+
+That matters to the product in exactly one way: **the author builds the things
+he writes about**, and the projects page exists to prove it. The credentials
+themselves live on `about-me.html`, one click from anywhere, and never in the
+hero. The writing argues for itself.
 
 ## Audience
 
-Developers may inspect the code, but contribution is not the site's purpose.
+A general reader who keeps encountering claims about artificial intelligence
+and wants to understand what is actually known, what is contested, and what is
+being guessed at.
 
-## Required routes
+The test for a page is whether someone with no background finishes it knowing
+something true that they can check.
 
-- Home
-- Research
-- Projects
-- About
+## Routes
 
-## Selected evidence
+Eleven live pages: home, eight guides, `inside-the-lab.html`,
+`about-me.html`. The full map and the structure each guide follows are in
+`SITE_COPY.md`; the homepage's own composition is in `HOMEPAGE_SPEC.md`.
 
-`TR-2026-001`, recorded success/degraded runs, source code, architecture,
-evaluation, and negative results can appear as selected research or project
-evidence. None outranks the personal introduction or turns the site into a
-laboratory homepage.
+`/research`, `/work` and `/about` were replaced by that structure and now return
+404.
 
 ## Design
 
-Use the existing cream-on-black research-terminal influence with simpler
-composition, readable typography, and fewer panels. No fake status, laboratory
-map, institutional seal, department language, or Atticus navigation layer.
+A publication, not a terminal. Light default theme, a readable prose column,
+generous type, and charts that look like figures in an article rather than
+panels in a dashboard.
 
-## Boundaries
+Specifically **not** used, despite earlier specifications: the cream-on-black
+research-terminal aesthetic, tmux-style panels, a command palette, a status
+console, a fake laboratory map, institutional seals, or department language.
+Those were designed for a product this is not, and they would make the writing
+harder to read for the audience above.
 
-- No unverified claim that independent work is UNC-Chapel Hill coursework,
-  research, sponsorship, or endorsement.
-- No employer name or confidential/proprietary material.
-- No fictional staff, collaborators, laboratory, institute, or public service.
-- No chat or live backend required.
-- Every project state and evidence claim remains accurate.
+## Evidence standard
 
-## Success criteria
+Every figure carries its source inline, and every chart credits its data. A
+graphic that is a sketch rather than a measurement says so **inside the
+graphic**, where the label travels with it — the scenario shapes on
+`futures.html` and the attention diagram on `history.html` both do this.
 
-The visitor can then reach selected research, projects, source, CV/contact,
-and honest limitations.
+This is the site's defining editorial habit and the thing most worth protecting.
+A number without a traceable source does not go up.
+
+## Open-by-construction obligations
+
+Per `OPEN_RESEARCH_CHARTER.md`, openness has to be visible rather than claimed:
+projects link to public repositories, `open-models.html` treats downloadable
+weights as a subject in its own right, and the terms *open source*, *open
+weight* and *source available* are used precisely and never interchangeably.

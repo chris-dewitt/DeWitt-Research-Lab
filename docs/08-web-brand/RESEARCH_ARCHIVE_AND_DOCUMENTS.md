@@ -2,13 +2,21 @@
 document_id: DRL-WEB-008
 title: "Research Archive and Controlled Document Experience"
 version: 2.0.0
-status: APPROVED FOUNDATION
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2026-12-31
 ---
 
 
 # Research Archive and Controlled Document Experience
+
+## Scope
+
+This specifies a **research archive that is not built**. There is no `/research`
+route on the live site; the path returns 404. The repository's controlled
+documents carry the frontmatter described here, but no public archive renders
+them.
+
 
 ## Content types
 

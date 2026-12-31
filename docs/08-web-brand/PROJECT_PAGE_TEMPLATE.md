@@ -1,14 +1,24 @@
 ---
 document_id: DRL-WEB-007
 title: "Project Page and Case Study Template"
-version: 3.2.0
-status: APPROVED FOUNDATION
+version: 2.0.0
+status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2026-12-31
 ---
 
 
 # Project Page and Case Study Template
+
+## Scope
+
+The live site has **no per-project pages**. Projects appear as write-ups on the
+single `inside-the-lab.html` page: the featured three follow a Problem / What I
+built / What happened shape, and the rest are shorter cards. The fuller template
+below — maturity badges, live and replay actions, a visual loop, trust-boundary
+sections — is the target for a project page should one be built, not a
+description of what a reader sees today.
+
 
 ## Opening
 

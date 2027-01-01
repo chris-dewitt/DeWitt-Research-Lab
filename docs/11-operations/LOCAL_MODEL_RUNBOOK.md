@@ -128,11 +128,13 @@ Then:
 uv run python scripts/run_bakeoff.py --live --measurement-mode hardware
 ```
 
-A candidate with a `serving` block is included; one without is skipped, because nobody having served a model is not the same as that model failing. Identity comes from the register, never from the endpoint — a local server cannot attest to the license or exact revision of the weights it loaded.
+A candidate with a `serving` block **in the `core` or `edge` role** is included; one without a block is skipped, because nobody having served a model is not the same as that model failing. Identity comes from the register, never from the endpoint — a local server cannot attest to the license or exact revision of the weights it loaded.
+
+A `reference`-role candidate is **served but not ranked**. Those rows exist so an AtticusBench run resolves a real license and weight hash instead of reporting `unknown`; they are measured models, not contenders for DIR-004 (which upstream models become Atticus Core and Edge; still open). Stage B ranks candidates against fixture estimates, so a row carrying real measurements has no comparable figure there and would appear as an empty line. `scripts/run_bakeoff.py --live --only reference-…` therefore fails with an explicit error rather than producing a one-row ranking of something that cannot be ranked. To measure one, use `scripts/run_atticusbench_models.py --candidate <id>`.
 
 `--measurement-mode hardware` without `--live` is refused. Labelling scripted providers as hardware-measured would defeat the one gate condition fixtures can never otherwise clear.
 
-**A live run will not name a winner, and that is correct.** Two workstation edge tags now have `serving` blocks, so a `--live` run can compare them. Licenses remain provisional, the tags are not digest pins, and DIR-004 still requires Director review. Serving is not selection. A `--live` run also includes `core-gemma4-26b` if that block is still in the register.
+**A live run will not name a winner, and that is correct.** Two workstation edge tags now have `serving` blocks, so a `--live` run can compare them. Licenses remain provisional, the tags are not digest pins, and DIR-004 still requires Director review. Serving is not selection. A `--live` run also includes `core-gemma4-26b` if that block is still in the register, and excludes every `reference`-role row for the reason above.
 
 ## Why the timeout is a stall timeout
 

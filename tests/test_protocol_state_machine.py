@@ -41,6 +41,7 @@ def test_terminal_states_have_no_outgoing_edges() -> None:
         (RunState.AWAITING_APPROVAL, RunState.EXECUTING),
         (RunState.AWAITING_APPROVAL, RunState.CANCELLED),
         (RunState.EXECUTING, RunState.EVALUATING),
+        (RunState.EXECUTING, RunState.PLANNING),
         (RunState.EXECUTING, RunState.CANCELLED),
         (RunState.EVALUATING, RunState.COMPLETED),
         (RunState.EVALUATING, RunState.DEGRADED),

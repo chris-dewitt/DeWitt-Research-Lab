@@ -1,7 +1,7 @@
 ---
 document_id: DRL-DOC-002
 title: "Controlled Documentation Index"
-version: 3.8.1
+version: 3.8.2
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -90,6 +90,8 @@ Some older seed documents may remain under unnumbered domain paths for history. 
 - `adr/ADR-0011-effect-class-approval-gate.md` — approval gates on a tool's
   declared effect as well as its risk tier. Approved as RES-026; the benchmark
   measured the gap and then measured it closed.
+- `adr/ADR-0012-bounded-observe-and-replan.md` — lets a planner read tool results
+  and plan again, within limits. In review.
 - `11-operations/ATTICUSBENCH_LOCAL_MODEL_RUNBOOK.md` — how to measure a local
   model on the public split, what a run records, and how to read the result
   without overstating it.

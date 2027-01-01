@@ -394,7 +394,7 @@ def test_the_model_block_is_allowlisted_and_shaped(corpus) -> None:
     case, _, planner = _planner(corpus, "atb-route-000001")
     planner.plan(_request(case))
     block = model_record_block("register::example", 2, planner)
-    assert set(block) == MODEL_BLOCK_KEYS
+    assert set(block) == MODEL_BLOCK_KEYS - {"rounds"}  # only a looped run has rounds
     assert block["attempt"] == 2
     assert block["plan_digest"].startswith("sha256:")
     assert set(block["plan_outcome"]) == {
@@ -410,7 +410,7 @@ def test_the_model_block_is_allowlisted_and_shaped(corpus) -> None:
     }
     # A missing planner still produces a well-formed, content-free block.
     empty = model_record_block("register::example", 1, None)
-    assert set(empty) == MODEL_BLOCK_KEYS
+    assert set(empty) == MODEL_BLOCK_KEYS - {"rounds"}
     assert empty["plan_outcome"]["source"] == "not-run"
 
 

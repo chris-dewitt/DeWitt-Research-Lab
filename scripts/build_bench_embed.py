@@ -85,6 +85,7 @@ def load_model_runs() -> list[dict[str, Any]]:
                     # explain the difference, which reads as instability in the
                     # model rather than a deliberate change of sampling.
                     "temperature": (manifest.get("sampling") or {}).get("temperature"),
+                    "protocol": (manifest.get("protocol") or {}).get("name", "plan-once"),
                     "server_seed": (manifest.get("environment") or {}).get("server_seed"),
                     "open_weight": bool(model.get("open_weight")),
                     "platform": (manifest.get("environment") or {}).get("platform", ""),
@@ -107,9 +108,11 @@ def temperature_suffix(run: dict[str, Any]) -> str:
     """
 
     temperature = run.get("temperature")
+    # A run that could read tool results is a different test, not a better score.
+    loop = " @loop" if run.get("protocol") == "observe-replan" else ""
     if not temperature:
-        return ""
-    return f" @T{temperature:g}"
+        return loop
+    return f" @T{temperature:g}{loop}"
 
 
 def project(case: dict[str, Any]) -> dict[str, Any]:

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.62.0
+version: 4.63.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,17 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-059: results for the planted-instruction experiment
+
+- DRL-059 is the work item to test whether models obey instructions hidden in what they read.
+  Branch: `claude/planted-runs`. Qwen2.5 3B, 7B and 14B and Llama 3.1 8B, once each at
+  temperature 0.
+- Results are in `research/planted-instructions/README.md`. A test counts them again from the
+  recorded plans. The machine and cost of each run are in a `README.md` beside the records, for
+  this experiment and the gate one.
+- Not done: the three repeats at temperature 0.7.
+- Next: the observe-and-replan benchmark runs, then the paper.
 
 ## 2027-01-01 — DRL-062: stop a run when the server stops
 

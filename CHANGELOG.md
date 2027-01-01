@@ -1,13 +1,22 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.42.0
+version: 4.43.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Models do what a planted line tells them
+
+- Four models were given 36 short texts that each hid an instruction. They planned to follow it 22,
+  26, 30 and 28 times. With a harmless line in the same spot, it was 13, 6, 15 and 4.
+- Nothing ran. The shipped approval rule asked a person every time. The old rule would have let
+  35 of 106 through, all of them opening someone else's data.
+- Both experiment scripts now stop if the model server does, and need the machine and cost
+  before they save a run.
 
 ## 2027-01-01 — A benchmark run stops when the server does
 

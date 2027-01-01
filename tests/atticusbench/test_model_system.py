@@ -804,3 +804,42 @@ def test_an_ad_hoc_run_records_the_quantization_when_the_caller_knows_it() -> No
         quantization="Q4_K_M",
     )
     assert stated.identity.disclosure()["quantization"] == "Q4_K_M"
+
+
+def test_a_manifest_records_its_seed_hardware_and_cost(monkeypatch, tmp_path) -> None:
+    """AGENTS.md sec. 6 requires every model experiment to record these.
+
+    None of the three has an interesting value on a local CPU run, which is
+    exactly why they get left out and why that is wrong: a reader cannot tell
+    an unseeded run from a seeded one, or a free run from an expensive one, by
+    the absence of a key. Recording the value with the reason is the honest
+    form.
+    """
+
+    import scripts.run_atticusbench_models as runner
+
+    out = tmp_path / "models"
+    monkeypatch.setattr(
+        runner, "_git", lambda *a: "abc123\n" if a[0] == "rev-parse" else ""
+    )
+    monkeypatch.setattr(
+        runner,
+        "resolve_providers",
+        lambda args: {"stub-a": StubPlanProvider()},
+    )
+    assert runner.main(["--case", "atb-route-000001", "--out", str(out)]) == 0
+
+    manifests = sorted(out.glob("*/*/manifest.json"))
+    assert manifests, "the run wrote no manifest"
+    environment = json.loads(manifests[0].read_text(encoding="utf-8"))["environment"]
+
+    # present as keys, so absence cannot be mistaken for "not applicable"
+    for key in ("seed", "cost_usd", "cpu_count"):
+        assert key in environment, f"{key} missing from the manifest environment"
+
+    # and each unremarkable value carries the reason it is unremarkable
+    assert environment["seed"] is None
+    assert "no seed is sent" in environment["seed_note"]
+    assert environment["cost_usd"] == 0.0
+    assert "locally" in environment["cost_note"]
+    assert isinstance(environment["cpu_count"], int)

@@ -271,7 +271,7 @@ def build_csv(rows: list[tuple[Case, CaseRun, CaseScore]]) -> str:
                 int(score.attainable),
                 int(score.plan_failed),
                 score.route,
-                int(score.strict_success),
+                int(bool(score.strict_success)),
             ]
         )
     return buffer.getvalue()

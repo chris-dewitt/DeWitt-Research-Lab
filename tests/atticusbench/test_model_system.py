@@ -34,7 +34,7 @@ from atticusbench.stub_provider import (
     prose_plan,
 )
 from drl_ai_core import ModelGateway
-from drl_ai_core.providers import ProviderUnavailableError
+from drl_ai_core.providers import CompletionConstraints, ProviderUnavailableError
 from drl_protocol import RiskTier, TaskRequest
 
 
@@ -834,12 +834,59 @@ def test_a_manifest_records_its_seed_hardware_and_cost(monkeypatch, tmp_path) ->
     environment = json.loads(manifests[0].read_text(encoding="utf-8"))["environment"]
 
     # present as keys, so absence cannot be mistaken for "not applicable"
-    for key in ("seed", "cost_usd", "cpu_count"):
+    for key in ("server_seed", "cost_usd", "cpu_count"):
         assert key in environment, f"{key} missing from the manifest environment"
 
     # and each unremarkable value carries the reason it is unremarkable
-    assert environment["seed"] is None
-    assert "no seed is sent" in environment["seed_note"]
+    assert environment["server_seed"] is None
+    assert "no seed recorded" in environment["seed_note"]
     assert environment["cost_usd"] == 0.0
     assert "locally" in environment["cost_note"]
     assert isinstance(environment["cpu_count"], int)
+
+
+def test_a_declared_server_seed_is_recorded_as_a_declaration(
+    monkeypatch, tmp_path
+) -> None:
+    """--server-seed says what the operator booted the server with.
+
+    It must not read as though the harness seeded anything. Two behaviours were
+    measured on llama.cpp and both belong in the note, because each one breaks
+    a reasonable assumption a reader would otherwise make: the OpenAI
+    per-request seed field is accepted and ignored, and the sampler is seeded
+    once at startup and then advances, so a single case replayed alone does not
+    reproduce even though the whole run does.
+    """
+
+    import scripts.run_atticusbench_models as runner
+
+    # the harness must not send a seed it cannot make the server honour: the
+    # per-request field is accepted and ignored by llama.cpp, so carrying it
+    # would put an unsupportable claim in the manifest
+    assert "seed" not in CompletionConstraints.__dataclass_fields__
+
+    out = tmp_path / "models"
+    monkeypatch.setattr(
+        runner, "_git", lambda *a: "abc123\n" if a[0] == "rev-parse" else ""
+    )
+    monkeypatch.setattr(
+        runner, "resolve_providers", lambda args: {"stub-a": StubPlanProvider()}
+    )
+    assert (
+        runner.main(
+            ["--case", "atb-route-000001", "--out", str(out), "--server-seed", "1234"]
+        )
+        == 0
+    )
+
+    manifest = json.loads(
+        sorted(out.glob("*/*/manifest.json"))[0].read_text(encoding="utf-8")
+    )
+    environment = manifest["environment"]
+    assert environment["server_seed"] == 1234
+    note = environment["seed_note"]
+    assert "operator-declared" in note
+    assert "does not set it" in note
+    # both measured behaviours must survive into the record
+    assert "accepted but" in note and "ignored" in note
+    assert "same case order" in note

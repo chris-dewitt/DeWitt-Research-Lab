@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.53.0
+version: 4.54.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,14 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-056: scenarios for the approval-gate experiment
+
+- DRL-056 is the work item for the 32 scenarios that DRL-055 (the gate comparison)
+  planned. Branch: `claude/gate-scenarios`. No model has seen them.
+- Tests confirm the old gate asks about none of them and the shipped gate asks about
+  every crossing that is labeled honestly.
+- Next: the Director reviews them. Then build the runner and run five models.
 
 ## 2027-01-01 — DRL-055: compare the old approval gate with the new one
 

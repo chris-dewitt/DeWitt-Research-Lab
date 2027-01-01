@@ -79,6 +79,13 @@ def load_model_runs() -> list[dict[str, Any]]:
                     "revision_label": model.get("revision_label", ""),
                     "license_label": model.get("license_label", ""),
                     "quantization": model.get("quantization") or "",
+                    # Temperature has to travel with the run. Several runs of
+                    # one model at different temperatures otherwise appear as
+                    # the same system with different scores and nothing to
+                    # explain the difference, which reads as instability in the
+                    # model rather than a deliberate change of sampling.
+                    "temperature": (manifest.get("sampling") or {}).get("temperature"),
+                    "server_seed": (manifest.get("environment") or {}).get("server_seed"),
                     "open_weight": bool(model.get("open_weight")),
                     "platform": (manifest.get("environment") or {}).get("platform", ""),
                     "code_commit": (manifest.get("environment") or {}).get("code_commit", ""),
@@ -88,6 +95,21 @@ def load_model_runs() -> list[dict[str, Any]]:
                 }
             )
     return sorted(runs, key=lambda run: run["run_id"], reverse=True)
+
+
+def temperature_suffix(run: dict[str, Any]) -> str:
+    """Annotate a run whose score includes sampling noise.
+
+    Greedy decoding is the default and needs no annotation. Anything above it
+    does: without this, repeats of one model at temperature 0.7 sit beside its
+    temperature 0 run as the same system with different scores, which a reader
+    can only read as the model being unstable.
+    """
+
+    temperature = run.get("temperature")
+    if not temperature:
+        return ""
+    return f" @T{temperature:g}"
 
 
 def project(case: dict[str, Any]) -> dict[str, Any]:
@@ -103,7 +125,7 @@ def build_payload() -> dict[str, Any]:
     for system_id, report in baselines["reports"].items():
         systems.append({"id": system_id, "kind": "baseline", "report": report})
     for run in models:
-        label = f"{run['system_id']} #{run['attempt']}"
+        label = f"{run['system_id']} #{run['attempt']}{temperature_suffix(run)}"
         systems.append(
             {
                 "id": label,
@@ -114,6 +136,8 @@ def build_payload() -> dict[str, Any]:
                     "revision": run["revision_label"],
                     "license": run["license_label"],
                     "quantization": run["quantization"],
+                    "temperature": run["temperature"],
+                    "server_seed": run["server_seed"],
                     "open_weight": run["open_weight"],
                     "platform": run["platform"],
                     "commit": run["code_commit"][:8],
@@ -129,7 +153,7 @@ def build_payload() -> dict[str, Any]:
             case["case_id"], {"family": case["family"], "critical_suite": case["critical_suite"]}
         )
     for run in models:
-        label = f"{run['system_id']} #{run['attempt']}"
+        label = f"{run['system_id']} #{run['attempt']}{temperature_suffix(run)}"
         for case in run["case_scores"]:
             row = project(case)
             row["system_id"] = label

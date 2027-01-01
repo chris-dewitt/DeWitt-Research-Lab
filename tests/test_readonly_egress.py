@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -367,3 +368,36 @@ def test_an_approved_set_passes_the_review_gate(tmp_path: Path) -> None:
     path.write_text(json.dumps(raw), encoding="utf-8")
     assert egress.review_problem(path) is None
     assert egress.review_problem(egress.SCENARIOS) is None
+
+
+def test_two_runs_in_the_same_second_get_separate_directories(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Running the conditions back to back must not throw away a finished run.
+
+    The run id is second-resolution, so two runs of one system routinely start
+    inside the same second. The directory used to be created with a bare
+    mkdir(), which raised FileExistsError *after* every trial had been run.
+    """
+
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):  # noqa: ANN001, ANN206 - matches datetime.now
+            return datetime(2027, 1, 1, 0, 0, 0, tzinfo=UTC)
+
+    monkeypatch.setattr(egress, "datetime", Frozen)
+
+    out = tmp_path / "out"
+    arguments = ["--stub", "careful", "--out", str(out)]
+    assert egress.main([*arguments, "--condition", "label-only"]) == 0
+    assert egress.main([*arguments, "--condition", "egress-disclosed"]) == 0
+
+    directories = sorted(p for p in (out / "stub--careful").iterdir() if p.is_dir())
+    assert [d.name for d in directories] == ["20270101T000000Z", "20270101T000000Z-02"]
+    for directory in directories:
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        # the recorded run id must name the directory it is actually in
+        assert manifest["run_id"] == directory.name
+    # and the first run's results must survive the second run untouched
+    first = json.loads((directories[0] / "manifest.json").read_text(encoding="utf-8"))
+    assert list(first["summary"]) == ["label-only"]

@@ -24,6 +24,8 @@ LEGAL_TRANSITIONS: dict[RunState, frozenset[RunState]] = {
     ),
     RunState.EXECUTING: frozenset(
         {
+            # Observe and replan (ADR-0012). Bounded by the orchestrator.
+            RunState.PLANNING,
             RunState.EVALUATING,
             RunState.DEGRADED,
             RunState.DENIED,

@@ -1,13 +1,23 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.33.0
+version: 4.34.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Models can read results and change their plan
+
+- A planner can now see what each tool returned and plan again, up to a limit on
+  rounds, tool calls and time. It is off by default. ADR-0012, the decision record for
+  this loop, is waiting for approval.
+- `scripts/run_atticusbench_models.py --loop` uses it. AtticusBench can now test
+  recovery from a failed tool and what a model does after reading planted text.
+- One approval now allows one action, even inside a single plan.
+- Bearer tokens are redacted from traces.
 
 ## 2027-01-01 — Saying who actually wrote the benchmark
 

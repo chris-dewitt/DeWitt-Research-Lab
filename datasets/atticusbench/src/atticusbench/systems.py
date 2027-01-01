@@ -12,6 +12,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
 
+from atticus_control_plane.replanning import LoopLimits
 from drl_protocol import RiskTier, TaskRequest, ToolCall
 
 from .model import Case, Fixture, risk_tier
@@ -164,6 +165,9 @@ class System:
     #: case's plan into this case's record.
     build_planner: Callable[[Case, Fixture], BenchPlanner]
     uses_declared_approvals: bool
+    #: Set to let the planner read tool results and plan again. ``None`` is the
+    #: original protocol: one plan, written before any tool runs.
+    loop: LoopLimits | None = None
 
 
 def static_system(

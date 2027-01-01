@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PKG-002
 title: "DRL AI Core Package"
-version: 3.3.0
+version: 3.3.1
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-29
+last_updated: 2027-01-01
 ---
 
 # DRL AI Core Package
@@ -69,6 +69,12 @@ The package is not permission to centralize unrelated project logic, add hidden 
 ## Provider and failure semantics
 
 Provider calls return model identity, revision, quantization/runtime profile, timing, token/compute usage, finish reason, and structured errors. A fallback is policy, not exception handling: callers state eligible routes and disclosure. Timeouts and cancellation propagate. Retries are bounded and occur only when side effects are absent or idempotent.
+
+Tools may be passed in two shapes. The short one is `{name, description, parameters}`. The
+other is the OpenAI one, `{"type": "function", "function": {...}}`. `http_provider` wraps the
+short shape before sending it, because llama-server refuses a tool without the wrapper, and
+sends anything that already has a `type` unchanged. Example: `{"name": "lookup"}` is sent as
+`{"type": "function", "function": {"name": "lookup"}}`.
 
 ## Dependency boundaries
 

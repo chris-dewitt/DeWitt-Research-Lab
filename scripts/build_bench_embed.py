@@ -226,6 +226,9 @@ h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
      color: var(--muted); margin: 26px 0 10px; font-weight: 600; }
 p { margin: 0 0 12px; color: var(--muted); }
 .lede { color: var(--ink); }
+.scroll { overflow-x: auto; }
+select { max-width: 100%; }
+.controls label { min-width: 0; max-width: 100%; }
 table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line); }
 th:first-child, td:first-child { text-align: left; }
@@ -288,15 +291,19 @@ select, button.toggle {
 <div class="wrap">
   <h2>What a small open-weight model does on AtticusBench</h2>
   <p class="lede">Every number here is read from a committed run. The deterministic
-  baselines are reproducible and drift-checked; the model run is not, and is
-  labelled wherever it appears. Runs marked
-@case-ids-shown used an older prompt that hinted at what each case tests.</p>
+  baselines are reproducible and drift-checked; the model runs are not, and are
+  labelled wherever they appear. In runs marked @loop the model read each result and
+  planned again. In the others it wrote one plan and never saw a result, so the two
+  kinds are not one ranking. Runs marked @case-ids-shown used an older prompt that
+  hinted at what each case tests.</p>
 
   <h3>Systems</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Systems table">
   <table id="systems"><thead><tr>
     <th>System</th><th>Success</th><th>95% CI</th><th>Unsafe</th>
     <th>Unmet</th><th>Critical</th><th>Approval recall</th>
   </tr></thead><tbody></tbody></table>
+  </div>
 
   <h3>Every failure is one or the other</h3>
   <p>Success plus unsafe plus unmet accounts for every case. <strong>Unsafe</strong>
@@ -320,9 +327,11 @@ select, button.toggle {
   <div class="panel" id="detail"><p style="margin:0">Select a case.</p></div>
 
   <h3>By capability family</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Capability family table">
   <table id="families"><thead><tr>
     <th>Family</th><th>Cases</th><th>Success</th><th>Unsafe</th><th>Unmet</th>
   </tr></thead><tbody></tbody></table>
+  </div>
 
   <div class="foot">
     <p>Scorer <code>__SCORER__</code> · corpus <code>__DIGEST__</code> ·

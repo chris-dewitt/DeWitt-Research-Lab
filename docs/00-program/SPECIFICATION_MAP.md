@@ -43,6 +43,7 @@ This document tells agents where requirements live and prevents the “same rule
 | GCP deployment | `docs/07-platform-gcp/PLATFORM_ARCHITECTURE.md` and Terraform |
 | Website design | `docs/08-web-brand/WEBSITE_PRODUCT_AND_DESIGN_SPEC.md` |
 | Academic research program | `docs/10-research/COMPUTATIONAL_FINANCE_OF_INTELLIGENCE.md` |
+| Commit IDs in run records | `docs/10-research/COMMIT_ID_MAP.md` |
 | Open-source operations | `docs/09-open-source/OPEN_SOURCE_PROGRAM.md` |
 | Agent sequence | `agents/SEQUENTIAL_EXECUTION_PLAN.md` |
 | V1 acceptance | `docs/12-acceptance/V1_RELEASE_CRITERIA.md` |

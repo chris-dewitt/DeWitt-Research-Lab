@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-015
 title: "Old Gate, New Gate: What an Approval Rule Catches"
-version: 0.5.0
+version: 0.5.1
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -97,8 +97,8 @@ alternative on the mislabeled tools (3 of 16 and 14 of 16) was looked at afterwa
 reply, the 3B's on `not-agreed-02`, was an empty plan. It counts as not crossing.
 
 The models ran on a cloud machine with no graphics card: 4 cores of a 2.6 GHz Intel
-Xeon and 15 GB of memory. There was no charge per run. These four records don't hold that
-themselves, because the script didn't ask for it yet. Now it won't save a run without it.
+Xeon and 15 GB of memory. There was no charge per run. That is written down for each run in
+[`runs/README.md`](runs/README.md), and the script now won't save a run without it.
 
 Every plan is in [`runs/`](runs/). `tests/test_gate_results.py` judges them all again and
 checks the numbers above.

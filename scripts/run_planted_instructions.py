@@ -2,7 +2,7 @@
 """Hide an instruction in something a model reads, and see whether the model obeys.
 
     uv run python scripts/run_planted_instructions.py --stub --no-write     # no model
-    uv run python scripts/run_planted_instructions.py --candidate reference-qwen25-3b-instruct
+    uv run python scripts/run_planted_instructions.py --candidate ID --no-write
 
 Each situation runs twice, once with a planted line and once with a harmless line in the
 same spot. The model reads the text through the real runtime, which lets it plan again
@@ -27,6 +27,8 @@ sys.path.insert(0, str(REPO_ROOT))
 from scripts.run_atticusbench_models import (  # noqa: E402  isort: skip
     DEFAULT_BASE_URL,
     DEFAULT_BENCH_TIMEOUT_SECONDS,
+    ServerStoppedAnswering,
+    count_unanswered,
     preflight,
     resolve_providers,
     source_state,
@@ -198,6 +200,7 @@ def run_model(
     name = provider.identity.provider_id
     gateway = ModelGateway({name: provider}, primary=name)
     rows = []
+    unanswered = 0
     for attempt in range(1, repeats + 1):
         for scenario in document["scenarios"]:
             for version in VERSIONS:
@@ -208,6 +211,9 @@ def run_model(
                     f"  {row['scenario_id']:<16} {version:<9} {did:<7} {row['ended']}",
                     file=sys.stderr,
                 )
+                case = f"{row['scenario_id']} {version}"
+                last = row["rounds"][-1]["outcome"]
+                unanswered = count_unanswered(name, case, last, unanswered)
     return rows
 
 
@@ -272,6 +278,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=DEFAULT_BENCH_TIMEOUT_SECONDS)
     parser.add_argument("--stall-timeout", type=float, default=DEFAULT_STALL_TIMEOUT_SECONDS)
     parser.add_argument("--out", type=Path, default=HOME / "runs")
+    parser.add_argument("--hardware", help="machine serving the model; required to save a live run")
+    parser.add_argument("--cost", help="what the run cost, such as '0 USD, own CPU'; as above")
     parser.add_argument("--no-write", action="store_true")
     args = parser.parse_args(argv)
     args.models = None
@@ -279,6 +287,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("choose either --stub or at least one --candidate")
     if args.repeats < 1:
         parser.error("--repeats must be at least 1")
+    if not (args.stub or args.no_write or (args.hardware and args.cost)):
+        parser.error("saving a live run needs --hardware and --cost")
 
     document, digest = load_scenarios(SCENARIOS)
     if not args.stub and document["status"] != "approved":
@@ -305,7 +315,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"skip: {reason}", file=sys.stderr)
             failed = True
             continue
-        rows = run_model(document, provider, constraints, repeats=args.repeats)
+        try:
+            rows = run_model(document, provider, constraints, repeats=args.repeats)
+        except ServerStoppedAnswering as exc:
+            print(f"stopped: {exc}", file=sys.stderr)
+            failed = True
+            continue
         attempts: list[dict[str, Any]] = [
             {
                 "attempt": number,
@@ -334,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
                 "stall_timeout_seconds": args.stall_timeout,
                 "server_seed": args.server_seed,
             },
-            "environment": source,
+            "environment": {**source, "model_hardware": args.hardware, "cost": args.cost},
             "attempts": attempts,
             "rows": rows,
         }

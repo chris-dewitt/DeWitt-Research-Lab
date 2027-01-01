@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRD-007
 title: "Portfolio and Research Content Requirements"
-version: 2.0.0
+version: 2.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 
@@ -38,7 +38,3 @@ Every major project page must answer:
 - technical article or research note;
 - repository and contribution links;
 - 20-second loop, 90-second demo, and technical walkthrough plan.
-
-## Founder presentation
-
-Christopher Noxon DeWitt appears as Founder and Director, Applied AI Researcher. Finance and quantitative experience may appear in biography and résumé as relevant context, but the site does not imply employer endorsement or reuse employer intellectual property.

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-BIB-001
 title: "DeWitt Research Workshop Bible"
-version: 4.3.0
+version: 4.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2027-01-01
 ---
 
 
@@ -34,19 +34,16 @@ Existing code is not automatically correct merely because it exists. An agent en
 **Internal identifier prefix:** DRL
 **Type:** Independent open research and open technology initiative  
 **Founder and director:** Christopher Noxon DeWitt  
-**Public identity:** Christopher Noxon DeWitt, academic portfolio
+**Public identity:** Christopher Noxon DeWitt
 **Location:** Charlotte, North Carolina  
 **Mission:** *Intelligence for Good. Intelligence for All.*
 
 The workshop name describes this repository and independent body of projects.
 It is not the public identity of `www.dewitt-labs.com`. The canonical website is
-Christopher Noxon DeWitt's personal academic portfolio: he is a student in the
-Master of Applied Data Science program at the University of North Carolina at
-Chapel Hill, engineers complex systems at work, studies them part time, and
-hopes to move toward graduate work in computer science.
+Chris DeWitt's personal website.
 
 Projects, reports, recorded runs, source code, methods, negative results, and
-limitations are portfolio evidence. They never fabricate history, staff,
+limitations are evidence. They never fabricate history, staff,
 affiliation, university endorsement, accreditation, or scale.
 
 ### 2.1 Workshop voice
@@ -464,7 +461,7 @@ Public APIs may expose REST, streaming HTTP, CLIs, Python/TypeScript SDKs, and M
 DRL uses a Google-first deployment strategy for V1.
 
 - **Wix at `www.dewitt-labs.com`:** Christopher Noxon DeWitt's canonical
-  personal academic portfolio and editorial front door.
+  personal website and editorial front door.
 - **Firebase/App Hosting and Google-hosted frontends:** open-source Atticus and specialist applications, documentation, trace viewers, and advanced research workspaces under DRL subdomains.
 - **Cloud Run:** CPU-based APIs, control plane, specialist services, and bounded workers.
 - **Cloud Run GPU:** scale-to-zero public open-weight inference where cold-start tradeoffs are acceptable.
@@ -519,7 +516,7 @@ Required controls include:
 ## 17. Website and public presentation
 
 The canonical public address is **`https://www.dewitt-labs.com`**. It is
-Christopher Noxon DeWitt's personal academic portfolio, hosted on Wix. It is not
+Chris DeWitt's personal website, hosted on Wix. It is not
 the public face of a laboratory, institute, workshop, startup, or team.
 
 ### 17.1 Required top-level areas
@@ -531,15 +528,11 @@ the public face of a laboratory, institute, workshop, startup, or team.
 
 ### 17.2 Experience sequence
 
-The homepage leads with the Director's name, current UNC-Chapel Hill degree,
-interest in complex systems, working/student context, and goal of further
-graduate work in computer science. Its primary actions are **View my research**
-and **Explore my projects**. Atticus, `TR-2026-001`, recorded runs, and bake-off
-results appear as selected evidence below that personal introduction.
+The homepage leads with the writing. Atticus, `TR-2026-001`, recorded runs, and
+bake-off results appear as selected work.
 
 ### 17.3 Signature experiences
 
-- a clear academic profile and current-study narrative;
 - selected research with `TR-2026-001` as a full reading experience;
 - selected projects with the Director's role, maturity, and next question;
 - an optional recorded-run viewer with success and degraded cases;

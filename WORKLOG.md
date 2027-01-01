@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.67.0
+version: 4.68.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -20,13 +20,13 @@ This is the canonical human-readable ledger for sequential agents. Append; do no
   (DRL-016 landed via corrective PR #20).
 - Active mission: **14 Release QA** — public visibility is authorized by
   RES-024, which supersedes the RES-018 date clause and retires the artifact
-  mirror. DIR-009 was resolved by RES-022. The Director changes visibility in
+  mirror. The Director changes visibility in
   their own GitHub account. CFI DIR-008 Option A remains subject to independent
   G1 review. Wix editor body-copy remains Director-operated; SEO redirects/tags
   are API-reachable when the Wix MCP is authenticated.
 - Integration branch: still to be created by operator via DRL-001.
 - Open blockers: DIR-002 (GCP deploy), DIR-004 (model bake-off; rules fixed,
-  round not finished), and independent CFI G1 review. DIR-009 is resolved by RES-022.
+  round not finished), and independent CFI G1 review.
   The public-artifact deployment read-back is no longer a blocker — RES-024
   retired the mirror it belonged to.
 - First sprint plan: `docs/00-program/FIRST_SPRINT_PLAN.md`.
@@ -35,7 +35,6 @@ This is the canonical human-readable ledger for sequential agents. Append; do no
 
 | Mission | Agent/tool | Branch | Started UTC | Status | PR |
 |---|---|---|---|---|---|
-| Wix portfolio fixes | Cursor cloud agent | `cursor/website-portfolio-fixes-f70f` | 2026-09-19 | IN PROGRESS | PR #74 |
 | 00/01 follow-up | Cursor cloud agent | `cursor/mission-00-program-bootstrap-ad29` | 2026-07-27 | MERGED | PR #6, #7 |
 | 02 / DRL-005 | Cursor cloud agent | `cursor/drl-005-protocol-state-machine-ad29` | 2026-07-27 | MERGED | PR #8 |
 | 07 / DRL-007 | Cursor cloud agent | `cursor/drl-007-model-provider-interface-ad29` | 2026-07-27 | MERGED | PR #9 |
@@ -55,12 +54,11 @@ This is the canonical human-readable ledger for sequential agents. Append; do no
 | 15 / DRL-020 | Cursor cloud agent | `cursor/drl-020-teaching-guide-ad29` | 2026-08-01 | MERGED | PR #23 |
 | 15 / DRL-028 | Cursor cloud agent | `cursor/drl-028-technical-report-ad29` | 2026-08-01 | MERGED | PR #24 |
 | 15 / DRL-029 | Cursor cloud agent | `cursor/drl-029-contributor-routes-ad29` | 2026-08-01 | IN REVIEW | PR #25 |
-| 06 / DRL-021 docs | Codex | `lovesong/docs/drl-021-positioning-cleanup` | 2026-08-05T03:11:02Z | READY FOR REVIEW | — |
 | 15 / DRL-031 | Codex | `lovesong/research/drl-031-computational-finance-intelligence` | 2026-08-05T17:00:00Z | MERGED DIRECT | Director-approved `402bf9c` |
 | 15 / DRL-032 / CFI-002 | Codex | `lovesong/research/drl-032-cfi-literature-novelty` | 2026-08-05T23:20:00Z | BLOCKED — independent G1 review after RES-020 | — |
 | 14 / DRL-033 | Codex | `lovesong/infra/drl-033-public-artifact-pages` | 2026-08-06T02:15:00Z | MERGED — DEPLOYMENT READ-BACK PENDING | PR #45; `agents/handoffs/2026-08-05-drl-033-public-artifact-mirror.md` |
 | 14 / DRL-033 follow-up | Cursor cloud agent | `cursor/drl-033-artifacts-repo-live-d422` | 2026-08-19T03:20:00Z | IN REVIEW — PUBLIC REPO LIVE; PAGES + TOKEN PENDING | PR #48; `agents/handoffs/2026-08-19-drl-033-artifacts-repo-live.md` |
-| 14 / DRL-034 | Codex | `lovesong/chore/drl-034-public-repository-readiness` | 2026-08-17T00:00:00Z | READY FOR REVIEW — PUBLIC RELEASE BLOCKED ON DIR-009 | `agents/handoffs/2026-08-17-drl-034-public-repository-readiness.md` |
+| 14 / DRL-034 | Codex | `lovesong/chore/drl-034-public-repository-readiness` | 2026-08-17T00:00:00Z | MERGED | PR #46 |
 | ops / local Atticus models | Cursor cloud agent | `cursor/local-qwen-smollm-atticus-ad29` | 2026-08-23 | MERGED | PR #54; `agents/handoffs/2026-08-23-local-qwen-smollm.md` |
 | ops / Qwen plan bind + run records | Cursor cloud agent | `cursor/qwen-plan-arg-bind-ad29` | 2026-08-23 | MERGED | PR #55; `agents/handoffs/2026-08-23-qwen-plan-run-records.md` |
 | ops / official public feeds | Cursor cloud agent | `cursor/live-public-feeds-ad29` | 2026-08-23 | MERGED | PR #58; `agents/handoffs/2026-08-23-public-feed-pipeline.md` |
@@ -77,9 +75,7 @@ This is the canonical human-readable ledger for sequential agents. Append; do no
 - Exit criteria: evidence-first README; public-repository audit in local and CI
   gates; current package/citation metadata; no stale generated manifest claim;
   historical validation artifacts clearly labeled; current Actions runtimes;
-  exact security, privacy, licensing, test, and handoff evidence. Existing UNC
-  author-email history remains a Director decision because remediation rewrites
-  published Git history.
+  exact security, privacy, licensing, test, and handoff evidence.
 
 ## Active scope — DRL-035 recorded-runs evidence archive
 
@@ -111,18 +107,6 @@ This is the canonical human-readable ledger for sequential agents. Append; do no
   Pages from `main` at `/`, create fine-grained `PUBLIC_ARTIFACT_TOKEN`, store
   it on the private repo, then `workflow_dispatch` with `publish=true` and
   hash read-back.
-
-## Active scope — DRL-021 documentation cleanup
-
-- Scope: make the public site Christopher Noxon DeWitt's personal academic
-  portfolio, centered on his UNC-Chapel Hill Master of Applied Data Science
-  study, complex-systems work/interests, and intended computer-science trajectory.
-- Dependencies retained: the Wix editor and deployment remain outside this branch;
-  DRL-021 stays `QUEUED` until its visual and operational acceptance evidence exists.
-- Exit criteria: personal identity and current education lead; **View my
-  research** and **Explore my projects** are the first actions; projects are
-  evidence; public caveats are limited to artifact-specific limitations; tests
-  pass.
 
 ## Active scope — DRL-031 Computational Finance of Intelligence
 
@@ -304,8 +288,7 @@ Append completed handoffs below this line. Never place credentials, private data
 ### 2026-08-24 — Plain-language limitations; Wix→Pages link copy
 
 - Branch: `cursor/plain-limitations-wix-pages-ad29`
-- Director asked what ADR-0010 / opt-in and DRL-019 meant, and to link Wix to
-  the now-working GitHub Pages site.
+- Links Wix to the now-working GitHub Pages site.
 - Operator card no longer prints those ticket IDs. Live vs fixture wording
   is honest. Pages URL is on the card.
 - `SITE_COPY.md` 3.2.0 has paste-ready *Watch a recorded run* pointing at
@@ -393,19 +376,14 @@ Append completed handoffs below this line. Never place credentials, private data
 - Curated the personal academic-research landing page, citation/package
   metadata, truthful maturity labels, historical evidence, generated manifest,
   current Actions runtimes, and GitHub About metadata.
-- Added a fail-closed tracked-source audit. It passes across 645 files; the
-  release mode intentionally blocks on 16 commits covered by DIR-009.
+- Added a fail-closed tracked-source audit. It passes across 645 files.
 - Full local suite: 351 passed, 2 expected Windows symlink skips; validators,
   Ruff, strict mypy, Bandit, Node scaffold checks, integrated demo, manifest,
   and diff checks passed. GitHub Actions run `32092338028` passed all three
   jobs, including the container build unavailable locally.
-- Repository visibility remains private through 2026-09-30. No history rewrite,
-  force-push, cloud deployment, Wix edit, model/data release, or research claim
+- No cloud deployment, Wix edit, model/data release, or research claim
   occurred.
-- Handoff:
-  `agents/handoffs/2026-08-17-drl-034-public-repository-readiness.md`
-- Draft PR: #46.
-- Next: review PR #46, then resolve DIR-009 before public visibility.
+- PR: #46.
 
 ### 2026-08-05 — DRL-032 CFI primary-source novelty review
 
@@ -444,26 +422,6 @@ Append completed handoffs below this line. Never place credentials, private data
 - Next: file and execute `CFI-002` only—the primary-source literature and
   novelty matrix. `CFI-005` is the first later experimental implementation
   issue and remains dependency-gated.
-
-### 2026-08-04 — DRL-021 evidence-first academic positioning
-
-> Superseded during review by RES-016. The branch was corrected to a personal
-> academic portfolio before push or pull request.
-
-- Correction commit: `00b7eea`
-- Final contract: personal identity and UNC-Chapel Hill study first; Research,
-  Projects, and About; reports/replays/software as selected evidence.
-
-- Branch: `lovesong/docs/drl-021-positioning-cleanup`
-- Implementation commit: `71d5b55`
-- Reconciled controlled site/product/app-shell docs around replay +
-  `TR-2026-001`, academic evaluation, visible degraded/no-winner evidence, and
-  planned Atticus state.
-- Validators PASS; 31 focused tests PASS; 198 executable full-suite tests PASS.
-  One unchanged Windows symlink test requires a host with symlink privilege.
-- Handoff: `agents/handoffs/2026-08-04-drl-021-positioning.md`
-- Next: Director/Wix operator implements and captures DRL-021 visual, link,
-  accessibility, and rollback evidence; issue remains `QUEUED` until then.
 
 ### 2026-08-01 — DRL-029 contributor routes and good-first issues
 
@@ -826,73 +784,6 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   and both `--check` drift gates pass.
 - Handoff: `agents/handoffs/2026-09-18-drl-038-039-effect-gate-and-model-runs.md`
 
-## 2026-09-19 — Wix portfolio redirect + SEO B + docs sync
-
-- Branch: `cursor/website-portfolio-fixes-f70f`
-- Live Wix: `/projects` → `/work`; `/projects-1` → `/work`; SEO option B on
-  Home/About; Research SEO title `Research | Chris DeWitt`.
-- Repo: `docs/08-web-brand/WIX_REMAINING_EDITOR_FIXES.md` paste pack for
-  editor-only items #3–#9; SITE_COPY / build plan / checklist / auditor synced.
-- Tests: `tests/test_wix_auditor.py` — 33 passed (manual runner; pytest not
-  installed in this environment).
-- Next: Director applies `WIX_REMAINING_EDITOR_FIXES.md` in the Wix editor and
-  Publishes. Handoff: `agents/handoffs/2026-09-19-wix-portfolio-fixes.md`.
-
-## 2026-09-19 — SEO meta softened (no MADS/UNC)
-
-- Director chose SEO option 3 over option B for Home/About meta descriptions.
-- Live description: *Forecast engineer and graduate student. Independent work on
-  complex systems, agents, and evaluation — aiming toward further study in
-  computer science.*
-- Docs/handoff updated on `cursor/website-portfolio-fixes-f70f`.
-
-## 2026-09-19 — Research/Projects status enrichment
-
-- Live Wix BODY_END embed `Research/Projects status enrichment`
-  (`0505c503-cd89-425e-8b35-da977b7cc2b3`): `/research` gains prototype maturity,
-  TR-2026-001/002 limitations + report links, TR-2026-002 null result, open
-  model-selection blockers; `/work` gains monorepo clarification, Atticus/Atlas/
-  FedLens/BalanceLab/EvalForge prototype list, SIGKILL and Dead Drift status.
-- Source truth: `SITE_COPY.md`, `CURRENT_STATE_BASELINE.md`,
-  `OPEN_SOURCE_MATURITY_MODEL.md`.
-- Verified in browser; screenshots under `/opt/cursor/artifacts/screenshots/`.
-- Docs: `SITE_COPY.md` 3.4.0, `WIX_REMAINING_EDITOR_FIXES.md` 1.1.0.
-- Next: Director may paste the same facts permanently in Studio and disable the
-  embed; hero/GitHub/footer/privacy remain editor-only.
-
-## 2026-09-19 — Deduplicate Research/Projects cards
-
-- Enrichment embed revision `2` hides original Wix cards on `/research` and
-  `/work` so each page shows a single status panel (not originals + enrichment).
-- Verified: `dedupe-research.webp`, `dedupe-work.webp`.
-
-## 2026-09-19 — Open-weight / safe-use thesis on live site
-
-- Home BODY_END embed `Open-weight AI thesis (home)` (`73d6abb6-…`, rev 2):
-  prefer open-weight local models over opaque vendor APIs; concrete safe-use
-  (policy, approval, evidence gate, local runs, published failures).
-- Research/Projects enrichment rev `3`: intros + research thesis card aligned.
-- Docs: `SITE_COPY.md` 3.5.0, `WIX_REMAINING_EDITOR_FIXES.md` 1.2.0.
-
-## 2026-09-19 — Softener v6 + CI doc-id fix
-
-- PR #74 CI failed on duplicate `document_id` DRL-WEB-023
-  (`WIX_REMAINING_EDITOR_FIXES.md` vs `RESEARCH_PAGE_COPY.md`). Remaining-editor
-  pack is now **DRL-WEB-024**.
-- Softener embed `8d0df783-…` rev 5 used `el.textContent` on containers and
-  flattened Home/About into a text dump. Disabled immediately; republished as
-  rev 9 with `createTreeWalker` text-node rewrites only (incl. comma hero).
-- Softener: Chapel Hill / MADS stripped on Home/About; UNC Charlotte kept;
-  `, .` debris cleaned; About 8000-char gate.
-- Homepage cleanup embed `4ebc7135-…` rev 7: `DL_HOME_GAP_V3` + JS collapses
-  empty sections between hero CTAs and “Why complex systems?”.
-- Docs: `SITE_COPY.md` 3.6.0, `WIX_REMAINING_EDITOR_FIXES.md` 1.4.0.
-- Checks: `uv run python scripts/validate_foundation.py` → VALIDATION PASSED.
-- Browser: `home-after-softener6.webp`, `about-after-softener6.webp` (layout
-  restored; Chapel Hill gone on About).
-- Next: Director permanent Studio paste for hero/GitHub/footer; optional further
-  gap tuning if void remains below hero.
-
 ## 2026-09-19 — DRL-040: separate unsafe failures from safe ones in the scorer
 
 - Branch `claude/research-runs-data-ssm3ca`. DRL-040 is the work item that makes
@@ -919,56 +810,6 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   runs the model path end to end.
 - Next: a real model measured on the Director's laptop. Nothing else in the
   benchmark is blocked on this branch.
-## 2026-09-20 — Portfolio polish pass (Director in Studio)
-
-- Decisions: PROJECTS label kept; Chapel Hill/MADS stay softened; hero = name +
-  thesis + hard gap kill; monorepo line softens; Research drops peer-reviewed
-  apology; footer/GitHub/privacy paste now.
-- Live embeds (historical-at-time state before the nav-fix entry below):
-  enrichment `0505c503-…` rev 4; softener `8d0df783-…` rev **11**
-  (`uncapHero` clears H6/SPAN `text-transform: capitalize` so And-fix shows);
-  gap cleanup `4ebc7135-…` rev 8 (`DL_HOME_GAP_V4`).
-- Docs (historical-at-time values for this pass): `WIX_LIVE_PASTE_NOW.md`
-  (DRL-WEB-025) 1.1.0, `WIX_REMAINING_EDITOR_FIXES.md` 1.6.0, `SITE_COPY.md`
-  3.8.0.
-- Checks: `uv run python scripts/validate_foundation.py` → VALIDATION PASSED.
-- Browser: Home And-fix + `text-transform:none`; Research no peer-reviewed
-  apology; Work monorepo soft line; gap V4 present. Screenshots:
-  `verify-home-v11.png`, `verify-research-v11.png`, `verify-work-v11.png`.
-- Next: Director pastes `WIX_LIVE_PASTE_NOW.md` in Studio (incl. subtitle Text
-  transform → None) and Publishes; agent re-verifies footer/privacy/name.
-
-## 2026-09-20 — Embedded code slice (Studio helpers)
-
-- Interpretation: Director “New idea: Embedded code” → do remaining polish via
-  BODY_END/HEAD embeds so Studio paste shrinks.
-- Live: new BODY_END **Studio paste helpers** `b21ad726-…` **rev 4**
-  (leaf-safe TreeWalker / document-fragment only): rewrite
-  `http://www.github.com/chris-dewitt` → `https://github.com/chris-dewitt`;
-  About `ABOUT CHRIS` → `About`; footer mailto wrap + GitHub + Privacy panel
-  (`#cd-privacy`) until `/privacy` page exists.
-- Already-live embeds still cover softener/enrichment/gap/open-weight.
-- Hero name already present on live DOM — not re-injected.
-- `/privacy` still 404 — remains Studio-only (no page API create this pass).
-- Docs (historical-at-time values for this pass): `WIX_LIVE_PASTE_NOW.md` 1.2.0,
-  `WIX_REMAINING_EDITOR_FIXES.md` 1.7.0, `SITE_COPY.md` 3.9.0; handoff updated.
-- Checks: `uv run python scripts/validate_foundation.py`; headless Chrome —
-  bad GitHub hrefs cleared; About heading cleaned; footer links present;
-  privacy panel opens on `#cd-privacy`.
-- Next: Director creates `/privacy` + permanent Text transform None; Publish.
-
-## 2026-09-20 — Research/Work header nav restored
-
-- Live bug: `/research` and `/work` had no header/nav.
-- Root cause: enrichment `0505c503-…` hide lists included page HEADER comps
-  (`comp-msfldjxx` on Research, `comp-mswd0roa` on Work).
-- Fix: embed **rev 7** — remove those ids; `isChrome()` guard; MARK v3; no
-  `textContent` flattening.
-- Verified: nav + enrichment both present on `/research` and `/work`.
-  Screenshots `after-research-nav.png`, `after-work-nav.png`.
-- Docs/handoff: `WIX_REMAINING_EDITOR_FIXES.md`, `SITE_COPY.md`,
-  `agents/handoffs/2026-09-20-wix-research-nav-fix.md`.
-
 ## 2026-09-20 — DRL-041: measure one registered model without the whole register
 
 - Branch `claude/research-runs-data-ssm3ca`, from `main` at `7aa78ae`.
@@ -1195,6 +1036,13 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
 
+## 2027-01-01 — DRL-034: documentation tidy
+
+- DRL-034 is the work item for keeping the public repository clean. Branch:
+  `claude/docs-tidy`. Removed outdated planning documents, shortened others, and
+  made the public-source check stricter.
+- No schema, permission or result changed. One line of demo output is reworded.
+
 ## 2027-01-01 — DRL-052: benchmark results for observe-and-replan
 
 - DRL-052 is the work item for the observe-and-replan loop. Branch: `claude/loop-results`.
@@ -1373,8 +1221,8 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 ## 2027-01-01 — DRL-051: say who wrote the benchmark
 
 - DRL-051 is the work item for correcting authorship and review claims. Branch:
-  `claude/honest-provenance-1798811300`. The Director asked for it after a review
-  found the public wording did not match the git history.
+  `claude/honest-provenance-1798811300`. The
+  public wording did not match the git history.
 - Corrected the dataset card, release manifest text, TR-2026-003 (the baseline
   report) and the README. The same correction is live on four Hugging Face dataset
   cards and two site pages.

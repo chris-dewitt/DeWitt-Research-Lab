@@ -1,27 +1,19 @@
 ---
 document_id: DRL-WEB-108
 title: "Website User Flows"
-version: 1.2.0
+version: 1.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2027-01-01
 ---
 
 # Website User Flows
 
-## Faculty member or prospective adviser — primary
+## General reader
 
-Wix Home -> current UNC-Chapel Hill degree and research direction -> Research ->
-`TR-2026-001` -> methods/limitations -> source or recorded run -> About/contact.
+Home -> guide -> figures and sources -> Projects.
 
-No account, chat, or live backend is required. Success means the visitor can
-state Christopher's current education, interests, selected work, and intended
-computer-science direction.
-
-## Research-oriented employer
-
-Wix Home -> recorded run -> trace/architecture -> degraded behavior -> Projects
--> report -> About/contact.
+No account, chat, or live backend is required.
 
 ## Research peer
 

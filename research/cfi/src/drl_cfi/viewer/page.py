@@ -144,7 +144,7 @@ def _footer() -> str:
         "<p>Christopher Noxon DeWitt · Charlotte, North Carolina · Status: Prototype</p>\n"
         "<p>Independent student research artifact. UNC-Chapel Hill is identified "
         "for educational context and does not endorse this project.</p>\n"
-        '<p><a href="https://www.dewitt-labs.com">Return to academic portfolio →</a></p>\n'
+        '<p><a href="https://www.dewitt-labs.com">Return to website →</a></p>\n'
         "</footer>"
     )
 

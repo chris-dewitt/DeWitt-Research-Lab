@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OSS-020
 title: "V1 Open Source Showcase and Public Demonstration"
-version: 3.2.0
+version: 3.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 # V1 Open Source Showcase and Public Demonstration
@@ -65,7 +65,6 @@ Atticus provides tailored tours for:
 - **Researcher:** inspect model/data/evaluation lineage and reproduce a claim.
 - **Developer:** run locally, read interfaces, and pick up a scoped issue.
 - **Teacher:** find lesson plans and reproducible exercises.
-- **Hiring manager:** inspect architecture, security boundaries, operational evidence, and decisions.
 - **Maintainer:** review upstream dependencies and contribution opportunities.
 
 ## Failure museum integration

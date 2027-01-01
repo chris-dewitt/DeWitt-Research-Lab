@@ -1,10 +1,10 @@
 ---
 document_id: DRL-HO-033-20260805
 title: "Handoff: DRL-033 Public Artifact Deployment Mirror"
-version: 1.0.0
+version: 1.1.0
 status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-05
+last_updated: 2027-01-01
 ---
 
 # Handoff: DRL-033 Public Artifact Deployment Mirror
@@ -58,7 +58,7 @@ read-back gate passes.
   - record the approved architecture, authority boundary, release gate,
     licensing, self-hosting path, and rollback.
 - `services/evalforge/src/evalforge_service/replay_site.py`
-  - presents recorded runs as Christopher Noxon DeWitt's academic portfolio
+  - presents recorded runs as Christopher Noxon DeWitt's website
     evidence, not as a separate institution;
   - adds the portfolio return link and truthful UNC-Chapel Hill
     non-endorsement disclosure.

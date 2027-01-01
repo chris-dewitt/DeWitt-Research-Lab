@@ -1,10 +1,10 @@
 ---
 document_id: DRL-HO-031-MAIN-20260805
 title: "Handoff: DRL-031 Main Integration"
-version: 1.0.0
+version: 1.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-05
+last_updated: 2027-01-01
 ---
 
 # Handoff: DRL-031 Main Integration
@@ -22,7 +22,7 @@ last_updated: 2026-08-05
 
 ## Result
 
-The personal academic portfolio correction and the Computational Finance of
+The personal website correction and the Computational Finance of
 Intelligence program now coexist on `main` with the replay-viewer work that was
 already present at `aae8c09`. The merge was performed with a clean worktree,
 produced no conflicts, and preserved the upstream replay files.

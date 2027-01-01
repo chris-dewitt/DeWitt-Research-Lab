@@ -1,10 +1,10 @@
 ---
 document_id: DRL-WEB-100
 title: "DeWitt Research Lab Web Project README"
-version: 4.1.0
+version: 4.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2027-01-01
 ---
 
 # DeWitt Research Lab Web
@@ -14,7 +14,7 @@ last_updated: 2026-08-17
 This directory defines the planned Next.js/TypeScript research interface. It is
 not currently an implemented application: its package commands explicitly
 report `implementation pending`, and no user interface or web test suite exists
-here yet. The live personal portfolio remains
+here yet. The live personal website remains
 [`www.dewitt-labs.com`](https://www.dewitt-labs.com).
 
 ## Intended scope

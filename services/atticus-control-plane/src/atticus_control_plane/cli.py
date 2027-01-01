@@ -109,7 +109,7 @@ def render_human_report(
         f"PUBLIC RECORDINGS: {PUBLIC_REPLAY_SITE_URL}",
         (
             "Those pages are signed fixture replays, not this run. "
-            "The academic portfolio is https://www.dewitt-labs.com."
+            "The website is https://www.dewitt-labs.com."
         ),
         "Ids and scores only. Re-run with --json to print the full trace.",
         "LIMITATIONS:",

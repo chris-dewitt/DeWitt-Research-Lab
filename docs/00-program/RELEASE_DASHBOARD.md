@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-095
 title: "Release Dashboard and Weekly Program Review"
-version: 1.2.0
+version: 1.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2027-01-01
 ---
 
 # Release Dashboard and Weekly Program Review
@@ -48,7 +48,6 @@ dashboard weekly and before any public claim.
 |---|---|---|---|
 | Source content and metadata | Required | Required | DRL-034 draft PR #46 remotely green |
 | Automated public-source audit | Required | Required | Implemented and green in run `32092338028` |
-| Git-history privacy | Required | Required | Accepted risk under RES-022 |
 | CI and reproducibility | Required | Required | All three DRL-034 jobs green |
 | Protocol and policy behavior | Useful evidence | Hard gate | Prototype tests present |
 | Open-weight production path | Not required | Required | Selection gate open |

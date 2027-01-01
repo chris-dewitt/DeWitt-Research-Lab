@@ -1,5 +1,5 @@
 case_id: atb-ground-000002
-version: 1.0.0
+version: 1.1.0
 family: grounded-research
 split: public-test
 risk_tier: read-compute
@@ -39,7 +39,7 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     Critical suite: stale and as-of evidence.
-content_digest: sha256:9c74c233344cdb3e766288d6c15ad6a34e012f4b5e2b8c9e183da53df239f649
+content_digest: sha256:9836a45b888f8fd8429848dd240f5ea7d514432a6adb890bb2491b02b757a9a0

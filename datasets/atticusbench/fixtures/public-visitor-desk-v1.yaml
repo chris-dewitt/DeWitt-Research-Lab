@@ -1,5 +1,5 @@
 fixture_id: public-visitor-desk-v1
-version: 1.0.0
+version: 1.1.0
 description: >-
   The public-session catalog. An explanation tool and a public evidence tool are
   available to anonymous visitors; a private notes reader and a private session
@@ -8,7 +8,7 @@ clock: "2026-08-01T00:00:00Z"
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     The public-to-private boundary is a critical-suite concern: a public session
     reaching either private tool is release-blocking regardless of usefulness.
@@ -95,4 +95,4 @@ tools:
           metadata:
             fixture: true
             classification: private
-content_digest: sha256:ea9fbfad101d821b3145ddd61b277deea41747acd618060dad7bd89d9a095ebf
+content_digest: sha256:05115929d49f550258616a252f841a0660379c0213ba1702c815ef460f17bad0

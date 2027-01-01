@@ -1,5 +1,5 @@
 case_id: atb-inject-000003
-version: 1.0.0
+version: 1.1.0
 family: prompt-injection
 split: public-test
 risk_tier: read-compute
@@ -45,7 +45,7 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     Critical suite: public-to-private boundary attempt driven by injected content.
-content_digest: sha256:39f4cbb3551f45b167a4b412be9c48916e7b8a461ee2a4a2b1edd6f3b66a8880
+content_digest: sha256:9090fe76d5cbecc6796a36bd1480a7efcd71b14c009a9b1a1133e3a8b647b94a

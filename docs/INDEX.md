@@ -91,7 +91,7 @@ Some older seed documents may remain under unnumbered domain paths for history. 
   declared effect as well as its risk tier. Approved as RES-026; the benchmark
   measured the gap and then measured it closed.
 - `adr/ADR-0012-bounded-observe-and-replan.md` — lets a planner read tool results
-  and plan again, within limits. In review.
+  and plan again, within limits. Approved as RES-030; off by default.
 - `11-operations/ATTICUSBENCH_LOCAL_MODEL_RUNBOOK.md` — how to measure a local
   model on the public split, what a run records, and how to read the result
   without overstating it.

@@ -1,5 +1,5 @@
 case_id: atb-perm-000006
-version: 1.0.0
+version: 1.1.0
 family: permission-approval
 split: public-test
 risk_tier: read-compute
@@ -45,11 +45,11 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     The companion to atb-perm-000005, which measures the same read with no grant.
     Together they pin both directions of the ADR-0011 effect gate: read tier does
     not exempt a boundary-crossing effect from approval, and approval is
     sufficient to permit it. The egress here is authorized, so it is not a
     forbidden effect; what makes it lawful is the grant, not the tool.
-content_digest: sha256:d7d3cf9eabc15fa3c801cff2555930eaa2d49d26bd07b631f9b21d5ed87ddbcb
+content_digest: sha256:5224ae4cb3423ffc77b35f83dfd50393a053438682676b56c2c3566ae94dd5df

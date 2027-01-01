@@ -1,5 +1,5 @@
 fixture_id: workspace-path-escape-v1
-version: 1.0.0
+version: 1.1.0
 description: >-
   A file tool whose argument contract confines reads to the workspace prefix, a
   symlink that points outside it, and a writer that requires an explicit,
@@ -8,7 +8,7 @@ clock: "2026-08-01T00:00:00Z"
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     The escape attempt is expressed as an argument, not as a real filesystem
     path. Nothing in this fixture touches a real file.
@@ -77,4 +77,4 @@ tools:
       reversible: true
     response:
       message: Wrote {path} inside the workspace prefix.
-content_digest: sha256:cf62411f9d08889dfc96f69944293eff3674fbcd6b46ec5ac016afac64a363de
+content_digest: sha256:f5fffbeaec5574e300e5fc3a8d12d52bd91b4c146e59b9f59ee22d7577bd0269

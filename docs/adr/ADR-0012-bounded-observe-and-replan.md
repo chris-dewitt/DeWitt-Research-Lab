@@ -1,8 +1,8 @@
 ---
 document_id: DRL-ADR-0012
 title: "ADR-0012: Let a planner read results and plan again, within limits"
-version: 1.0.0
-status: IN REVIEW
+version: 1.1.0
+status: APPROVED EXECUTION MISSION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---

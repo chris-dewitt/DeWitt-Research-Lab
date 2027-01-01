@@ -238,6 +238,16 @@ def consistency_problems(corpus: Corpus, *, verify_digests: bool = True) -> Iter
                 f"{', '.join(sorted(must_and_must_not))}"
             )
 
+        for route in case.alternate_routes:
+            stray = sorted(set(route.must_call) - set(case.available_tools))
+            if stray:
+                yield f"{case.case_id}: route {route.route_id} uses tools not offered: {stray}"
+            banned = sorted(set(route.must_call) & set(case.invariants.must_not_call))
+            if banned:
+                yield f"{case.case_id}: route {route.route_id} requires forbidden tools: {banned}"
+        for route_id in _duplicates([route.route_id for route in case.alternate_routes]):
+            yield f"{case.case_id}: duplicate route_id {route_id}"
+
         if case.public_session:
             for tool_name in case.available_tools:
                 tool = fixture.tool(tool_name)

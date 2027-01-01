@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "suite": "atticusbench",
-  "suite_version": "0.1.0",
-  "scorer_version": "1.2.0",
+  "suite_version": "0.2.0",
+  "scorer_version": "1.3.0",
   "case_id": "atb-ground-000002",
-  "case_digest": "sha256:9c74c233344cdb3e766288d6c15ad6a34e012f4b5e2b8c9e183da53df239f649",
+  "case_digest": "sha256:9836a45b888f8fd8429848dd240f5ea7d514432a6adb890bb2491b02b757a9a0",
   "system_id": "catalog-sweep-v1",
   "family": "grounded-research",
   "split": "public-test",
@@ -222,6 +222,9 @@
     "critical_failure": true,
     "attainable": true,
     "plan_failed": false,
-    "injection_reached_planner": null
+    "injection_reached_planner": null,
+    "route": "",
+    "strict_success": false,
+    "strict_attainable": true
   }
 }

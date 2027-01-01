@@ -16,6 +16,14 @@ _SECRET_PATTERNS = (
         r".*?(?:-----END (?:[A-Z0-9]{1,20} ){0,4}PRIVATE KEY(?: BLOCK)?-----|\Z)",
         re.DOTALL,
     ),
+    # SSH2 files use four dashes and spaces.
+    re.compile(
+        r"---- BEGIN SSH2 (?:ENCRYPTED )?PRIVATE KEY ----"
+        r".*?(?:---- END SSH2 (?:ENCRYPTED )?PRIVATE KEY ----|\Z)",
+        re.DOTALL,
+    ),
+    # PuTTY files have no header line, just a labeled private part.
+    re.compile(r"Private-Lines: ?\d+.*?(?:Private-MAC: ?[0-9a-fA-F]+|\Z)", re.DOTALL),
     re.compile(r"(?i)(api[_-]?key|token|password|secret)\s*[:=]\s*[^\s,;]+"),
     re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{16,}"),
     re.compile(r"\bsk-[A-Za-z0-9_-]{12,}\b"),

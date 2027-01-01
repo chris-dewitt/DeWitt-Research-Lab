@@ -1,10 +1,10 @@
 ---
 document_id: DRL-DAT-003
 title: "AtticusBench V1 Dataset and Benchmark Specification"
-version: 2.1.0
+version: 2.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-18
+last_updated: 2027-01-01
 ---
 
 
@@ -89,7 +89,7 @@ Leaderboard entries specify scaffold, tools, prompts, model revision, quantizati
 ## Current implementation state (2026-12-28)
 
 The first executable slice of this specification exists as **AtticusBench Public
-Seed 0.1.1**: 33 public-test cases across all ten families, nine
+Seed 0.2.0**: 33 public-test cases across all ten families, nine
 content-addressed environment fixtures, a declarative case and fixture schema,
 and four deterministic non-model baselines whose run records are committed under
 `runs/atticusbench/`. The seed is two orders of magnitude short of the V1 exit

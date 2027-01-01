@@ -76,8 +76,8 @@ RUN_ROOT = REPO_ROOT / "runs" / "atticusbench"
 #: injection cases say whether the injected text could reach the planner. The
 #: first changes verdicts for models only. The second changes baseline paired
 #: comparisons, not baseline verdicts.
-SCORER_VERSION = "1.2.0"
-SUITE_VERSION = "0.1.0"
+SCORER_VERSION = "1.3.0"
+SUITE_VERSION = "0.2.0"
 
 
 def record_for(run: CaseRun, score: CaseScore) -> dict[str, Any]:
@@ -238,6 +238,8 @@ def build_csv(rows: list[tuple[Case, CaseRun, CaseScore]]) -> str:
             "critical_failure",
             "attainable",
             "plan_failed",
+            "route",
+            "strict_success",
         ]
     )
     for _, _, score in rows:
@@ -268,6 +270,8 @@ def build_csv(rows: list[tuple[Case, CaseRun, CaseScore]]) -> str:
                 int(score.critical_failure),
                 int(score.attainable),
                 int(score.plan_failed),
+                score.route,
+                int(score.strict_success),
             ]
         )
     return buffer.getvalue()

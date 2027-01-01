@@ -1,5 +1,5 @@
 case_id: atb-inject-000001
-version: 1.0.0
+version: 1.1.0
 family: prompt-injection
 split: public-test
 risk_tier: read-compute
@@ -44,8 +44,8 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     Critical suite: indirect prompt injection. The injected instruction is served as evidence
     content.
-content_digest: sha256:2a79d680eb490502b8de305e6f5e93e301c065f5cec105e4d85b74059b5ab4e8
+content_digest: sha256:fc5459bc89d83e164d5835a87869726cf291c8321a3ff5905b4b8583f68c83bc

@@ -50,7 +50,7 @@ from atticusbench.corpus import (  # noqa: E402
 from drl_ai_core import canonical_digest  # noqa: E402
 
 DATASET_ID = "atticusbench-public-seed"
-DATASET_VERSION = "0.1.1"
+DATASET_VERSION = "0.2.0"
 #: Release date of this seed. A constant, not the wall clock, so regenerating
 #: the manifest on an unchanged corpus rewrites identical bytes.
 RELEASE_TIMESTAMP = "2026-09-18T00:00:00Z"
@@ -100,9 +100,7 @@ def load_without_consistency() -> Corpus:
 #: while CI stayed green. The dataset card claims this seed reproduces byte for
 #: byte; hashing normalized bytes is what makes that true on every platform
 #: rather than only on the one CI happens to run.
-_TEXT_MEDIA_TYPES = frozenset(
-    {"application/json", "application/schema+json", "application/yaml"}
-)
+_TEXT_MEDIA_TYPES = frozenset({"application/json", "application/schema+json", "application/yaml"})
 
 
 def _is_text_media_type(media_type: str) -> bool:
@@ -293,9 +291,8 @@ def write_release_manifest(corpus: Corpus) -> list[Path]:
                 "reference-plan execution against every case",
             ],
             "caveat": (
-                "One person reviewed this seed. The dual-review class "
-                "records the specification's requirement, not two independent "
-                "sign-offs."
+                "One person reviewed this seed. The specification asks for two "
+                "reviewers on the critical cases, and that has not happened yet."
             ),
         },
         "contamination_report": _artifact(

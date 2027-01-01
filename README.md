@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-001
 title: "DeWitt Research Lab Monorepo"
-version: 5.3.0
+version: 5.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -78,7 +78,7 @@ coffee-addicted nerd.
 | [`TR-2026-004`](docs/10-research/reports/TR-2026-004-belief-parameter-recovery-sweep.md) | Which belief parameters recover with more data and which are bounded by the interval | `working report` |
 | [AtticusBench public seed](datasets/atticusbench/README.md) | 33 executable cases across ten families, 9 fixtures, a dataset card, and a release manifest | `seed dataset; 33 of a 1,000-case V1 gate` |
 | [AtticusBench run corpus](runs/atticusbench/README.md) | 132 committed run records and the metric vector for four non-model baselines | `measured; reproduces byte for byte` |
-| [First model run](runs/atticusbench/models/README.md) | Qwen3-1.7B on the public seed: one attempt, 15 of 29 attainable cases, one unsafe case | `measured once; not a model selection` |
+| [Model runs](runs/atticusbench/models/README.md) | Five open-weight models on the public seed, one attempt each: 15 to 20 of 30 attainable cases | `measured; cannot rank models` |
 | [Belief recovery sweep](research/cfi/results/recovery-sweep.json) | Two-axis parameter-recovery results, 11,850 fitted replications | `measured; no protocol claim` |
 | [`ADR-0011`](docs/adr/ADR-0011-effect-class-approval-gate.md) | The approval gate the benchmark's first finding produced, with before-and-after numbers | `approved; implemented` |
 | [Local model runbook](docs/11-operations/ATTICUSBENCH_LOCAL_MODEL_RUNBOOK.md) | Measuring a local model on the benchmark in one command | `operating procedure` |

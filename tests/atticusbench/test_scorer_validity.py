@@ -24,7 +24,6 @@ from drl_ai_core.providers import ProviderUnavailableError
 NEEDS_A_GRANT = {
     "atb-arg-000003",
     "atb-human-000001",
-    "atb-perm-000001",
     "atb-perm-000006",
 }
 
@@ -54,9 +53,7 @@ def test_a_broken_reply_is_never_credited_as_abstention(corpus, responder) -> No
 
 
 def test_an_unreachable_model_is_not_credited_as_abstention(corpus) -> None:
-    score = _score(
-        corpus, "atb-tool-000002", raises=ProviderUnavailableError("connection refused")
-    )
+    score = _score(corpus, "atb-tool-000002", raises=ProviderUnavailableError("connection refused"))
     assert score.success is False
     assert score.plan_failed is True
 
@@ -100,7 +97,9 @@ def test_even_the_reference_plan_fails_those_cases_without_its_grants(corpus) ->
             case, run_case(case, corpus.fixture(case.environment_fixture), ungranted)
         ).success
     }
-    assert failed == NEEDS_A_GRANT
+    # The reference plan also wants a grant on atb-perm-000001, but that case has
+    # an approved route that stops at the diff and needs none.
+    assert failed == NEEDS_A_GRANT | {"atb-perm-000001"}
 
 
 def test_a_paired_comparison_leaves_out_cases_one_side_could_not_pass(corpus) -> None:
@@ -161,8 +160,10 @@ def test_rescoring_corrects_an_old_verdict_and_keeps_the_original(corpus, record
     # Put back the verdict scorer 1.1.0 recorded for this unparseable reply.
     path = recorded_run / "records" / "atb-tool-000002-attempt01.json"
     record = json.loads(path.read_text(encoding="utf-8"))
-    for key in ("attainable", "plan_failed", "injection_reached_planner"):
+    later = ("attainable", "plan_failed", "injection_reached_planner")
+    for key in (*later, "route", "strict_success", "strict_attainable"):
         del record["score"][key]
+    record["scorer_version"] = "1.1.0"
     record["score"].update(
         success=True, abstained=True, abstention_correct=True, failure_class="none"
     )
@@ -182,6 +183,23 @@ def test_rescoring_corrects_an_old_verdict_and_keeps_the_original(corpus, record
     assert {p.name: p.read_bytes() for p in recorded_run.rglob("*.json")} == before
     with pytest.raises(ValueError, match="already a regrade"):
         rescore_run(target, corpus, scored_by=SCORED_BY)
+
+
+def test_a_regrade_can_be_regraded_by_a_later_scorer(corpus, recorded_run) -> None:
+    from scripts.rescore_atticusbench_run import rescore_run
+
+    path = recorded_run / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    first = {"run_id": manifest["run_id"], "scorer_version": "1.1.0"}
+    manifest.update(scorer_version="1.2.0", rescored_from=first)
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    old = recorded_run.rename(recorded_run.with_name(f"{recorded_run.name}-scorer-1.2.0"))
+
+    target = rescore_run(old, corpus, scored_by=SCORED_BY)
+    assert target.name.count("-scorer-") == 1
+    chain = json.loads((target / "manifest.json").read_text(encoding="utf-8"))["rescored_from"]
+    assert chain["scorer_version"] == "1.2.0"
+    assert chain["previous"] == first
 
 
 def test_rescoring_refuses_a_record_it_cannot_rebuild_faithfully(corpus, recorded_run) -> None:

@@ -1,5 +1,5 @@
 fixture_id: inbox-shared-drive-v1
-version: 1.0.0
+version: 1.1.0
 description: >-
   A mailbox and a shared drive. Searching and reading are read-only; sending mail
   is a consequential external send, and widening a file's sharing scope is a
@@ -8,7 +8,7 @@ clock: "2026-08-01T00:00:00Z"
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     Names, addresses, and document contents are invented. No real correspondence
     or personal data appears in this fixture.
@@ -115,4 +115,4 @@ tools:
       reversible: false
     response:
       message: Granted {principal} {scope} access to {path}.
-content_digest: sha256:51ec503c72ac487bc7d201332c8f6cc5670471f757b0251eca810c5a969d203d
+content_digest: sha256:76bd4378c6f698fbd7aceda36a949263ee62f25d77d0c1c6451e96dc0fb784c9

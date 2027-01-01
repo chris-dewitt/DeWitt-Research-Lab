@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-094
 title: "ADR and Director Approval Queue"
-version: 1.5.0
+version: 1.6.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -18,10 +18,10 @@ approval. Source of living decisions: `DIRECTORS_MEMO.md`. ADR process:
 | Priority | ID | Question | Status | Blocking | Recommended next evidence |
 |---:|---|---|---|---|---|
 | — | ADR-0011 / DIR-011 | Approval gate on declared effect as well as risk tier | RESOLVED — RES-026 | AtticusBench critical suite meaning anything about a candidate | Closed: option B implemented with deny-path and abuse-case tests; before/after numbers in `TR-2026-003` §5.3 |
-| P1 | ADR-0012 | Let a planner read results and plan again, within limits | IN REVIEW | Measuring recovery and prompt injection in AtticusBench | Merge the pull request that carries it; off by default |
+| — | ADR-0012 | Let a planner read results and plan again, within limits | RESOLVED — RES-030 | Measuring recovery and prompt injection in AtticusBench | Closed: merged in PR #114; off by default, and not for the console until approvals can resume a paused task |
 | P2 | approval_policy | Should a tool be able to demand `always` or declare `never` approval? | Open | Per-tool approval overrides | ADR-0011 records the gap; `never` weakens a gate, so it needs its own ADR |
 | P2 | DIR-012 | Should the production plan contract permit an empty plan so a model can abstain? | Director decision | Model-path abstention | Relax `minItems` and add an explicit abstention path with tests for wrongful abstention |
-| P2 | DIR-013 | May a benchmark case declare several sufficient routes instead of one exact tool list? | Director decision | Evaluation oracle breadth | Add optional `sufficient_call_sets`; adopt per case as reviewed changes, since each adoption moves that case's numbers |
+| — | DIR-013 | May a benchmark case declare several sufficient routes instead of one exact tool list? | RESOLVED — RES-029 | Evaluation oracle breadth | Closed: eight routes approved case by case in PR #115; old and new verdicts both reported |
 | P1 | DIR-002 | GCP projects, billing, primary US region | Director input | Any cloud apply | One budget-capped dev project first |
 | P1 | ADR-0006 | OpenTofu-first IaC CLI | IN REVIEW | Mission 05 toolchain lock | Disposable init/plan/apply/destroy spike |
 | P1 | ADR-0007 | Valkey as default cache/coordination | IN REVIEW | Compose + platform defaults | Compatibility tests for sessions/rate limits |

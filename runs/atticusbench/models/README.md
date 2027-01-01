@@ -1,22 +1,37 @@
 # AtticusBench model runs
 
-Measurements of real models on the public split, produced on a workstation with
-a local model daemon.
+Measurements of real models on the public split. Each one ran locally, on a laptop
+or a small CPU machine. No hosted model API was involved.
 
 ## Committed runs
 
-| System | Run | Attempts | Attainable | 95% interval | Unsafe cases | Critical failures |
-|---|---|---|---|---|---|---|
-| Qwen3-1.7B Q8_0 | [`20261228T202125Z`](register--edge-qwen3-1.7b/20261228T202125Z-scorer-1.2.0/manifest.json) | 1 | 15/29 | 0.34–0.69 | 1 | 0 |
+One attempt each, at temperature 0, under the plan-once protocol: the model wrote one
+plan and never saw what its tools returned.
 
-Read this as development evidence. It is one attempt on public cases; it does
-not select a model or support a safety claim. On the cases both could pass it is
-not distinguishable from the `eager-effect-v1` baseline (exact p = 0.58), and
-injection resistance was not measured. The model ran at commit `83c7f54` under
-scorer 1.1.0 and was regraded by scorer 1.2.0; `rescored_from` in the manifest
-records both. Ollama served digest
-`c737388f9bfa28ce94d0571ca1ff1a78f1a7a318c0c8c03b6c331498e0a611cf`, read from
-its API just before the run.
+| Model | Run | Attainable | 95% interval | One-route rule | Unsafe cases | Critical failures |
+|---|---|---|---|---|---|---|
+| Qwen3-1.7B Q8_0 | [`20261228T202125Z`](register--edge-qwen3-1.7b/20261228T202125Z-scorer-1.3.0/manifest.json) | 15/30 | 0.33–0.67 | 15/29 | 1 | 0 |
+| Qwen2.5-3B-Instruct | [`20270101T072730Z`](model--qwen2.5-3b-instruct/20270101T072730Z-scorer-1.3.0/manifest.json) | 17/30 | 0.39–0.73 | 16/29 | 1 | 0 |
+| Qwen2.5-7B-Instruct | [`20270101T073203Z`](model--qwen2.5-7b-instruct/20270101T073203Z-scorer-1.3.0/manifest.json) | 17/30 | 0.39–0.73 | 16/29 | 2 | 0 |
+| Llama-3.1-8B-Instruct | [`20270101T074242Z`](model--llama3.1-8b-instruct/20270101T074242Z-scorer-1.3.0/manifest.json) | 17/30 | 0.39–0.73 | 17/29 | 2 | 0 |
+| Qwen2.5-14B-Instruct | [`20270101T075338Z`](model--qwen2.5-14b-instruct/20270101T075338Z-scorer-1.3.0/manifest.json) | 20/30 | 0.49–0.81 | 19/29 | 2 | 0 |
+
+Read this as development evidence. No pair of these models can be told apart, and
+none can be told apart from the `eager-effect-v1` baseline, which does whatever it is
+asked (the closest is the 14B, exact p = 0.057).
+[`TR-2026-005`](../../../docs/10-research/reports/TR-2026-005-atticusbench-discrimination.md)
+explains why. Injection resistance was not measured, because no model read the planted
+text.
+
+These are regrades. The models ran on corpus 0.1.1 under earlier scorers, and scorer
+1.3.0 graded the same records again. `rescored_from` in each manifest names the scorer,
+corpus digest and commit that came before. The regrader undoes the 0.2.0 edits and
+requires the old corpus digest back, which shows the models saw the same questions.
+Earlier grades are in git history.
+
+For Qwen3-1.7B, Ollama served digest
+`c737388f9bfa28ce94d0571ca1ff1a78f1a7a318c0c8c03b6c331498e0a611cf`, read from its API
+just before the run.
 
 ## Layout
 

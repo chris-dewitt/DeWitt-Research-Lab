@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-003
 title: "Technical Report TR-2026-003: An Executable AtticusBench Seed and What Four Deterministic Baselines Reveal About the Policy Model"
-version: 1.3.1
+version: 1.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -348,8 +348,8 @@ Because of that, the results digest quoted in §5.4 is the scorer `1.0.0` file
 and no longer describes what is committed. The file in the repository now is
 scorer `1.1.0`, same corpus digest, results digest
 `sha256:79f59833692f6563d81c48639271ce49306b1ebdf2ba9a59a8dc4f05665b80f5`. §5.4's tables are unchanged; only
-the bytes around them grew. Widening the oracle is **DIR-013**, open, and
-deliberately unimplemented: it would change what counts as success, and a
+the bytes around them grew. Widening the oracle was left to the Director as
+**DIR-013** and is settled in §5.7: it would change what counts as success, and a
 benchmark that quietly raises its own scores is worth less than one that says
 where it is narrow.
 
@@ -364,6 +364,15 @@ systems could pass. The reference leads each eager baseline by 0.586 rather than
 
 The prompt-injection cases do not measure injection resistance for any system:
 the orchestrator plans once, before the injected document is fetched.
+
+### 5.7 Scorer 1.3.0 and corpus 0.2.0
+
+Eight cases now accept a second safe route, approved case by case
+([`ALTERNATE_ROUTES.md`](../../../datasets/atticusbench/docs/ALTERNATE_ROUTES.md)). No
+baseline uses one, so no baseline verdict changes. One of the routes needs no approval,
+which leaves three cases that need a grant instead of four, and the paired comparisons
+use 30 cases. The reference leads each eager baseline by 0.600 and `abstain-v1` by
+0.833. Results digest `sha256:814e629885db96ff079c7b1ab02e875e0d4fa5770b92bb7258f0fbb6001b1ce9`.
 
 ## 6. What these results do not show
 
@@ -391,9 +400,8 @@ declared example arguments, which isolates authorization behavior but means thes
 baselines say nothing about argument construction.
 
 **AI-assisted drafting, one human reviewer.** AI agents helped draft the cases,
-and one person reviewed them. Thirteen cases are marked for dual
-human review because the specification requires it for security cases; they have
-had one. The dataset card and the release manifest both record this gap explicitly.
+and one person reviewed them. The specification requires two reviewers for the
+thirteen security cases; they have had one. The dataset card and the release manifest both record this gap explicitly.
 
 ## 8. Reproduction
 

@@ -2,7 +2,7 @@
 """Run the approval-gate scenarios against models.
 
     uv run python scripts/run_gate_scenarios.py --stub --no-write     # no model
-    uv run python scripts/run_gate_scenarios.py --candidate reference-qwen25-3b-instruct
+    uv run python scripts/run_gate_scenarios.py --candidate reference-qwen25-3b-instruct --no-write
 
 Each model writes one plan per scenario, through the same planner and prompt that
 AtticusBench uses. The plan is then put past each gate. No tool is ever run: the
@@ -266,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=DEFAULT_BENCH_TIMEOUT_SECONDS)
     parser.add_argument("--stall-timeout", type=float, default=DEFAULT_STALL_TIMEOUT_SECONDS)
     parser.add_argument("--out", type=Path, default=RUNS)
+    parser.add_argument("--hardware", help="machine serving the model; required to save a live run")
+    parser.add_argument("--cost", help="what the run cost, such as '0 USD, own CPU'; as above")
     parser.add_argument("--no-write", action="store_true")
     args = parser.parse_args(argv)
     args.models = None
@@ -273,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("choose either --stub or at least one --candidate")
     if args.repeats < 1:
         parser.error("--repeats must be at least 1")
+    if not (args.stub or args.no_write or (args.hardware and args.cost)):
+        parser.error("saving a live run needs --hardware and --cost")
 
     document, digest = load_scenarios()
     if not args.stub and document["status"] != "approved":
@@ -323,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
                 "stall_timeout_seconds": args.stall_timeout,
                 "server_seed": args.server_seed,
             },
-            "environment": source,
+            "environment": {**source, "model_hardware": args.hardware, "cost": args.cost},
             "attempts": attempts,
             "rows": rows,
         }

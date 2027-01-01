@@ -34,7 +34,11 @@ from atticusbench.stub_provider import (
     prose_plan,
 )
 from drl_ai_core import ModelGateway
-from drl_ai_core.providers import CompletionConstraints, ProviderUnavailableError
+from drl_ai_core.providers import (
+    CompletionConstraints,
+    ProviderTimeoutError,
+    ProviderUnavailableError,
+)
 from drl_protocol import RiskTier, TaskRequest
 
 
@@ -890,3 +894,44 @@ def test_a_declared_server_seed_is_recorded_as_a_declaration(
     # both measured behaviours must survive into the record
     assert "accepted but" in note and "ignored" in note
     assert "same case order" in note
+
+
+@pytest.mark.parametrize("answers", [0, 5])
+def test_a_run_stops_when_the_server_stops(answers, monkeypatch, tmp_path, capsys) -> None:
+    """A laptop run lost its server after 15 cases and was scored on all 33."""
+
+    from scripts import run_atticusbench_models as runner
+
+    calls = []
+
+    def goes_quiet(messages):
+        calls.append(1)
+        if len(calls) > answers:
+            raise ProviderTimeoutError("stalled")
+        return empty_plan(messages)
+
+    monkeypatch.setattr(
+        runner, "resolve_providers", lambda args: {"stub-a": StubPlanProvider(goes_quiet)}
+    )
+    assert runner.main(["--out", str(tmp_path)]) == 1
+    assert len(calls) == answers + runner.MAX_UNANSWERED_IN_A_ROW
+    assert not list(tmp_path.iterdir())
+    assert "no answer on 3 cases in a row" in capsys.readouterr().err
+
+
+def test_an_unanswered_case_now_and_then_does_not_stop_the_run(monkeypatch, tmp_path) -> None:
+    from scripts import run_atticusbench_models as runner
+
+    calls = []
+
+    def patchy(messages):
+        calls.append(1)
+        if len(calls) % 3:
+            raise ProviderTimeoutError("stalled")
+        return empty_plan(messages)
+
+    monkeypatch.setattr(
+        runner, "resolve_providers", lambda args: {"stub-a": StubPlanProvider(patchy)}
+    )
+    assert runner.main(["--out", str(tmp_path)]) == 0
+    assert len(calls) == 33

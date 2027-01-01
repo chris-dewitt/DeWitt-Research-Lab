@@ -1,7 +1,7 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.8.0
+version: 1.9.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -346,6 +346,7 @@ never persisted, so the table below maps codes rather than sentences.
 | `no-plan-schema-failure` + `unexpected-property-steps` | The model added a key the schema forbids (`additionalProperties: false`) | Often `step_id`, copied from the reference plans |
 | `no-plan-schema-failure` + `wrong-type-risk_tier` | Tier emitted as a string, not an integer | A prompt-following miss, and a real one |
 | `no-plan-unavailable-tools` | Model named tools that were not offered | Check `dropped_unknown_tools` on the record; often a prompt-following failure |
+| `stopped: ... no answer on 3 cases in a row` | The server went quiet or died. Nothing is saved, because it says nothing about the model | Restart the server, keep the computer awake, and run it again. The code in brackets is explained in the rows below |
 | `no-plan-provider-error` + `timeout` | The completion exceeded `--timeout` (total budget, default 600 s), or nothing arrived for `--stall-timeout` (default 120 s) | Read `latency_ms` on the record: it now says how long the call actually ran. If it sits at the ceiling, raise `--timeout` or use a smaller quantization |
 | `no-plan-provider-error` + `connection-refused` | Daemon died mid-run | Restart it and re-run; check the host's memory |
 | `no-plan-provider-error` + `not-found` | Tag is not served on that endpoint | Pull it on the daemon answering the port |

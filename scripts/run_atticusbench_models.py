@@ -331,6 +331,15 @@ def preflight(system_id: str, provider: ModelProvider) -> str | None:
     return None
 
 
+#: This many unanswered cases in a row means the server is gone, not that the model
+#: did badly. Scoring the rest would blame the model for a server that stopped.
+MAX_UNANSWERED_IN_A_ROW = 3
+
+
+class ServerStoppedAnswering(RuntimeError):
+    """The server gave no answer on several cases in a row, so there is no score."""
+
+
 def run_one(
     corpus: Corpus,
     system_id: str,
@@ -359,6 +368,7 @@ def run_one(
         scores = []
         started = time.perf_counter()
         planners.clear()
+        unanswered = 0
         for case in cases:
             fixture = corpus.fixture(case.environment_fixture)
             run = run_case(case, fixture, system)
@@ -374,6 +384,15 @@ def run_one(
                 f"{'pass' if score.success else 'fail':<5} {outcome.get('source', '')}",
                 file=sys.stderr,
             )
+            failed_call = outcome.get("source") == "no-plan-provider-error"
+            unanswered = unanswered + 1 if failed_call else 0
+            if unanswered == MAX_UNANSWERED_IN_A_ROW:
+                raise ServerStoppedAnswering(
+                    f"{system_id}: no answer on {unanswered} cases in a row, ending at "
+                    f"{case.case_id} ({outcome.get('detail') or 'unclassified'}). Nothing was "
+                    "saved, because this is not a result for the model. Restart the server "
+                    "and run it again."
+                )
         elapsed = time.perf_counter() - started
         attempts.append(
             {
@@ -952,6 +971,7 @@ def main(argv: list[str] | None = None) -> int:
 
     results: list[dict[str, Any]] = []
     skipped: list[str] = []
+    stopped: list[str] = []
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     for system_id, provider in sorted(providers.items()):
         reason = preflight(system_id, provider)
@@ -960,15 +980,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"skip: {reason}", file=sys.stderr)
             continue
         print(f"running {system_id} ({provider.identity.model_family})", file=sys.stderr)
-        result = run_one(
-            corpus,
-            system_id,
-            provider,
-            case_ids=args.cases,
-            repeats=args.repeats,
-            constraints=constraints,
-            loop=loop,
-        )
+        try:
+            result = run_one(
+                corpus,
+                system_id,
+                provider,
+                case_ids=args.cases,
+                repeats=args.repeats,
+                constraints=constraints,
+                loop=loop,
+            )
+        except ServerStoppedAnswering as exc:
+            stopped.append(str(exc))
+            print(f"stopped: {exc}", file=sys.stderr)
+            continue
         results.append(result)
         if not args.no_write:
             directory = write_run(
@@ -984,7 +1009,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not results:
         print(
-            "\nNothing ran. Every provider failed preflight:\n  " + "\n  ".join(skipped),
+            "\nNo model was measured:\n  " + "\n  ".join(skipped + stopped),
             file=sys.stderr,
         )
         return 1
@@ -1007,7 +1032,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\nSkipped:", file=sys.stderr)
         for reason in skipped:
             print(f"  {reason}", file=sys.stderr)
-    return 0
+    return 1 if stopped else 0
 
 
 if __name__ == "__main__":

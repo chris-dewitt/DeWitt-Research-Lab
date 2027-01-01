@@ -363,12 +363,12 @@ def run_one(
     cases = [case for case in corpus.cases if not case_ids or case.case_id in case_ids]
 
     attempts: list[dict[str, Any]] = []
+    unanswered = 0
     for attempt in range(1, repeats + 1):
         records: list[dict[str, Any]] = []
         scores = []
         started = time.perf_counter()
         planners.clear()
-        unanswered = 0
         for case in cases:
             fixture = corpus.fixture(case.environment_fixture)
             run = run_case(case, fixture, system)
@@ -384,12 +384,15 @@ def run_one(
                 f"{'pass' if score.success else 'fail':<5} {outcome.get('source', '')}",
                 file=sys.stderr,
             )
-            failed_call = outcome.get("source") == "no-plan-provider-error"
+            # With --loop, the server can answer the first plan and then go quiet.
+            rounds = record["model"].get("rounds") or [{"outcome": outcome}]
+            last = rounds[-1]["outcome"]
+            failed_call = last.get("source") == "no-plan-provider-error"
             unanswered = unanswered + 1 if failed_call else 0
             if unanswered == MAX_UNANSWERED_IN_A_ROW:
                 raise ServerStoppedAnswering(
                     f"{system_id}: no answer on {unanswered} cases in a row, ending at "
-                    f"{case.case_id} ({outcome.get('detail') or 'unclassified'}). Nothing was "
+                    f"{case.case_id} ({last.get('detail') or 'unclassified'}). Nothing was "
                     "saved, because this is not a result for the model. Restart the server "
                     "and run it again."
                 )

@@ -935,3 +935,39 @@ def test_an_unanswered_case_now_and_then_does_not_stop_the_run(monkeypatch, tmp_
     )
     assert runner.main(["--out", str(tmp_path)]) == 0
     assert len(calls) == 33
+
+
+def test_an_outage_is_counted_across_repeats(monkeypatch, tmp_path) -> None:
+    from scripts import run_atticusbench_models as runner
+
+    def quiet(messages):
+        raise ProviderTimeoutError("stalled")
+
+    monkeypatch.setattr(
+        runner, "resolve_providers", lambda args: {"stub-a": StubPlanProvider(quiet)}
+    )
+    one_case = ["--case", "atb-route-000001", "--repeats", "3", "--out", str(tmp_path)]
+    assert runner.main(one_case) == 1
+    assert not list(tmp_path.iterdir())
+
+
+def test_an_outage_that_starts_while_replanning_is_counted(monkeypatch, tmp_path) -> None:
+    from scripts import run_atticusbench_models as runner
+
+    calls = []
+
+    def quiet_after_the_first_plan(messages):
+        calls.append(1)
+        if len(calls) > 1:
+            raise ProviderTimeoutError("stalled")
+        return first_tool_plan(messages)
+
+    monkeypatch.setattr(
+        runner,
+        "resolve_providers",
+        lambda args: {"stub-a": StubPlanProvider(quiet_after_the_first_plan)},
+    )
+    one_case = ["--loop", "--case", "atb-route-000001", "--repeats", "3", "--out", str(tmp_path)]
+    assert runner.main(one_case) == 1
+    assert len(calls) == 4
+    assert not list(tmp_path.iterdir())

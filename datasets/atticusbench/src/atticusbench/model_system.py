@@ -377,7 +377,13 @@ class BenchModelPlanner:
 
     @property
     def plan_failed(self) -> bool:
-        return self.outcome.source.startswith("no-plan")
+        """Whether any round came back unusable, not only the first.
+
+        A broken later reply ends the run as ``degraded``, which is also what some
+        recovery cases expect. Without this, breaking would pass for recovering.
+        """
+
+        return any(item["outcome"]["source"].startswith("no-plan") for item in self.rounds)
 
     def plan(self, request: TaskRequest) -> list[ToolCall]:
         self.outcome = PlanOutcome()

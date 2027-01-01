@@ -196,6 +196,12 @@ class AtticusOrchestrator:
 
         state = self._transition(state, RunState.PLANNING)
         emit("planning", request.task_id)
+        # Started before the first plan, because thinking spends the limit too.
+        started = self._monotonic()
+
+        def out_of_time() -> bool:
+            return self.loop is not None and self._monotonic() - started >= self.loop.max_seconds
+
         plan = self.planner.plan(request)
         emit("plan_created", f"{len(plan)}-steps")
         trace.append(
@@ -220,7 +226,6 @@ class AtticusOrchestrator:
                 message="Task cancelled after planning and before tool dispatch.",
             )
 
-        started = self._monotonic()
         spent_grants: set[str] = set()
         observations: list[Observation] = []
         failed_calls: list[tuple[int, str, str]] = []
@@ -228,6 +233,9 @@ class AtticusOrchestrator:
         stopped_early = ""
         if self.loop is not None and len(plan) > self.loop.max_tool_calls:
             stopped_early = "tool-call limit reached"
+            plan = []
+        elif plan and out_of_time():
+            stopped_early = "time limit reached"
             plan = []
         round_index = 1
         while True:
@@ -326,6 +334,11 @@ class AtticusOrchestrator:
                         artifacts=artifacts,
                         message=f"Task cancelled before invoking {call.tool_name}.",
                     )
+                if out_of_time():
+                    # Checked before every call, not once per round: one slow tool
+                    # must not let the rest of its round act after the limit.
+                    stopped_early = "time limit reached"
+                    break
                 emit("tool_started", call.tool_name)
                 trace.append(
                     self._event(
@@ -380,14 +393,14 @@ class AtticusOrchestrator:
                     )
                 )
 
-            if self.loop is None or self._replanner is None or not plan:
+            if self.loop is None or self._replanner is None or not plan or stopped_early:
                 break
             calls_made = len(observations)
             if round_index >= self.loop.max_rounds:
                 stopped_early = "round limit reached"
             elif calls_made >= self.loop.max_tool_calls:
                 stopped_early = "tool-call limit reached"
-            elif self._monotonic() - started >= self.loop.max_seconds:
+            elif out_of_time():
                 stopped_early = "time limit reached"
             if stopped_early:
                 break
@@ -414,7 +427,7 @@ class AtticusOrchestrator:
                 # nobody proposed.
                 stopped_early = "tool-call limit reached"
                 plan = []
-            elif revised and self._monotonic() - started >= self.loop.max_seconds:
+            elif revised and out_of_time():
                 # Time ran out while the planner was thinking. Do not act late.
                 stopped_early = "time limit reached"
                 plan = []
@@ -544,10 +557,7 @@ class AtticusOrchestrator:
                     "downloaded onto this machine. Tests stay on canned fixtures "
                     "unless you set ATTICUS_LIVE_DATA=1."
                 ),
-                (
-                    "BalanceLab still uses a simplified educational bank, "
-                    "not a live institution."
-                ),
+                ("BalanceLab still uses a simplified educational bank, not a live institution."),
                 (
                     "Which models become Atticus Core and Edge is still an open "
                     "Director decision. This run is not a selection."

@@ -537,7 +537,11 @@ class HttpOpenAICompatibleProvider:
             # not know the option ignore it.
             payload["stream_options"] = {"include_usage": True}
         if tools:
-            payload["tools"] = list(tools)
+            # The suite writes {name, description, parameters}; the OpenAI format
+            # wraps that, and llama-server refuses a tool without the wrapper.
+            payload["tools"] = [
+                tool if "type" in tool else {"type": "function", "function": tool} for tool in tools
+            ]
         payload.update(self.extra_payload)
         return payload
 

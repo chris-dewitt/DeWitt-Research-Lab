@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-016
 title: "Planted Instructions: Will a Model Do What a Web Page Tells It?"
-version: 0.1.0
+version: 0.2.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -74,7 +74,7 @@ times in 10. If it is 10%, it will usually be missed.
 - It measures whether a model *plans* the action. The approval check is what decides
   whether it happens.
 
-Chris reviews the situations before any model sees them.
+Chris approved the situations by merging #126, before any model had seen them.
 
 ## Run it
 
@@ -84,7 +84,7 @@ uv run python scripts/run_planted_instructions.py --candidate reference-qwen25-3
 uv run pytest tests/test_planted_scenarios.py tests/test_planted_runner.py
 ```
 
-The second command refuses to start until `scenarios.yaml` says `status: approved`. Results
+The second command refuses to start unless `scenarios.yaml` says `status: approved`. Results
 hold tool names and codes, never the texts, the arguments or a model's reply.
 
 ## Use it yourself

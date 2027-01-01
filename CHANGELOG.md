@@ -14,6 +14,7 @@ last_updated: 2027-01-01
 - Removed outdated planning documents and shortened others.
 - The public-source check is stricter.
 - Technical decisions now live in `docs/00-program/DECISION_REGISTER.md`.
+- Commits were renumbered; `docs/10-research/COMMIT_ID_MAP.md` maps the IDs that run records cite.
 
 ## 2027-01-01 — Models that see their results don't score higher
 

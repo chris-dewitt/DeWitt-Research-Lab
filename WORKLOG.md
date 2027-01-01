@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.61.0
+version: 4.62.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,14 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-062: stop a run when the server stops
+
+- DRL-062 is the work item for a laptop run that lost its server after 15 of 33 cases and was
+  still scored on all 33. Branch: `claude/stop-dead-server`.
+- `scripts/run_atticusbench_models.py` now stops after three unanswered cases in a row. No
+  published record has an unanswered case, so no result changes.
+- Next: run Qwen3-1.7B on the laptop again.
 
 ## 2027-01-01 — DRL-061: results for the approval-gate experiment
 

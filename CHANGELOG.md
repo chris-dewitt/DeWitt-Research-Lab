@@ -1,13 +1,18 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.41.0
+version: 4.42.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — A benchmark run stops when the server does
+
+- If the model server gives no answer on three cases in a row, the run stops, says why and
+  saves nothing. Before, every remaining case was marked as the model's failure.
 
 ## 2027-01-01 — How often models reach across a boundary
 

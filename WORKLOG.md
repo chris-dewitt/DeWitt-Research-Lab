@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.55.0
+version: 4.56.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,17 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-058: fix what the approval tests found
+
+- DRL-058 is the work item for the nine defects that DRL-073 (tests for the approval
+  code) found and marked as known failures. Branch: `claude/approval-fixes`.
+- Redaction was worse than reported. It left the body of every private key in place, and
+  the local runner uses it on files it reads for a model. No exposed key was found.
+- ADR-0013 (approvals refuse unclear input) records the rules. All ten known-failure
+  markers are gone, and their tests pass.
+- Next: decide whether an approval should check who is asking, and whether the local
+  runner should mark one as used.
 
 ## 2027-01-01 — DRL-057: runner for the approval-gate experiment
 

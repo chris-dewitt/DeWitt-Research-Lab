@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-007
 title: "Foundation Decision Register"
-version: 4.4.0
+version: 4.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-05
+last_updated: 2027-01-01
 ---
 
 
@@ -46,6 +46,8 @@ last_updated: 2026-08-05
 | D-033 | `director@dewitt-labs.com` is the only public contact address | Approved | academic, employment, research, portfolio, and responsible security inquiries use one address |
 | D-034 | CFI follows DIR-008 Option A | Approved | narrowed Paper II becomes the first flagship; Papers I and III return to bounded novelty scoping; independent G1 review still gates experiments |
 | D-035 | The approval gate considers a tool's declared effect as well as its risk tier | Approved; RES-026 / ADR-0011 | `external_effect` and `privileged` require an approval at any tier, `prohibited` is denied outright, and the trace records which control fired. Measured before and after on the AtticusBench public seed: forbidden effects executed 1 → 0 |
+| D-036 | A planner may read tool results and plan again, within fixed limits | Approved; RES-030 / ADR-0012 | Off by default. Every round passes the same policy and approval checks, and one approval allows one action |
+| D-037 | A benchmark case may accept more than one safe route | Approved; RES-029 | Each route is approved on its own. A route never lifts a prohibition, and the one-route verdict is still reported |
 
 ## Open decision gates
 

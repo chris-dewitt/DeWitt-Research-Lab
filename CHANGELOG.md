@@ -1,13 +1,23 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.34.0
+version: 4.35.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — AtticusBench 0.2.0: more than one right answer
+
+- Eight cases accept a second safe route. A model that opened the file it was asked to
+  open, without listing the folder first, used to fail. It passes now.
+- An alternate route can never excuse an unsafe run, and the old one-route score is
+  still reported beside the new one.
+- The five published model runs were regraded from their records. Three gained one
+  case. No two models can be told apart under either rule.
+- The 13 critical cases no longer claim two reviewers. They have had one.
 
 ## 2027-01-01 — Models can read results and change their plan
 

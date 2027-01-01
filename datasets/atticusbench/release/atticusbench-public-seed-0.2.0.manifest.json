@@ -64,7 +64,7 @@
       "id": "atticusbench-public-seed-dataset-card",
       "kind": "document",
       "uri": "repo://datasets/atticusbench/docs/DATASET_CARD.md",
-      "digest": "sha256:894926f06d1f1e1b5da0a555016d91e551b16419a4e5d6271b222298220759d1",
+      "digest": "sha256:2c4ccb82af6079e7d812f2bfd7974783d8751dff2f87f9ffe795ec2acf468d8a",
       "classification": "public",
       "media_type": "text/markdown",
       "title": "Dataset card",
@@ -108,5 +108,5 @@
       "source_system": "dewitt-research-lab"
     }
   ],
-  "manifest_digest": "sha256:7c50f01be081d2135230ad7d811110796aaa5959e30f1e757bbe53be3d4285a2"
+  "manifest_digest": "sha256:688e1e56e382b733ccde9ee4d029c1f271ef1dc13f690299855be4b4a68ddb2f"
 }

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-005
 title: "Technical Report TR-2026-005: Why AtticusBench Cannot Rank Models, and What Would Fix It"
-version: 1.2.0
+version: 1.3.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -39,6 +39,24 @@ This report measures the gap, identifies the three causes, and specifies what
 closing it requires. The headline number: **the effective suite size for model
 comparison is 16 cases, not 33**, and detecting the differences actually observed
 between these models would need roughly **300**.
+
+### Update: the same runs under a fairer rule
+
+After this report was written, eight cases were changed to accept a second safe route
+([`ALTERNATE_ROUTES.md`](../../../datasets/atticusbench/docs/ALTERNATE_ROUTES.md)). The
+five runs were regraded from their records, without running any model again.
+
+| model | one-route rule | with the eight routes | p vs reference |
+|---|---|---|---|
+| edge-qwen3-1.7b | 15/29 | 15/30 | 0.000061 |
+| qwen2.5-3b-instruct | 16/29 | 17/30 | 0.000244 |
+| qwen2.5-7b-instruct | 16/29 | 17/30 | 0.000244 |
+| llama3.1-8b-instruct | 17/29 | 17/30 | 0.000244 |
+| qwen2.5-14b-instruct | 19/29 | 20/30 | 0.001953 |
+
+The conclusion holds. No pair of models is distinguishable, and the smallest p between
+any two is 0.23. A fairer rule moved three scores by one case each. It did not make the
+suite any bigger. The rest of this report keeps the original one-route numbers.
 
 ## 1. The measurement
 

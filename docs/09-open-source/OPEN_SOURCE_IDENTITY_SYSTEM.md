@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OSS-015
 title: "Open Source Workshop Identity System"
-version: 3.4.0
+version: 3.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2027-01-01
 ---
 
 # Open Source Workshop Identity System
@@ -88,9 +88,8 @@ A public repository does not qualify a project for the Open Source portal unless
 
 ## Identity acceptance tests
 
-A representative academic evaluator, research-oriented hiring manager, developer,
-and learner must each be able to explain the workshop's open model and software
-commitments after a five-minute site walkthrough. The evaluator must be able to
+A representative researcher, developer, and learner must each be able to explain the workshop's open model and software
+commitments after a five-minute site walkthrough. The researcher must be able to
 reach a recorded run and `TR-2026-001` without searching. At least one technical
 participant should complete a local quickstart without private assistance. The
 test report records confusion, broken expectations, and terminology errors.

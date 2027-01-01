@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OSS-022
 title: "Public Artifact Publication Boundary"
-version: 2.1.0
+version: 2.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-24
+last_updated: 2027-01-01
 ---
 
 # Public Artifact Publication Boundary
@@ -24,7 +24,7 @@ answering: what may be published, and under what claim.
 | Surface | Visibility | Authority | Purpose |
 |---|---|---|---|
 | `chris-dewitt/DeWitt-Research-Lab` | Public (RES-024) | Authoritative preferred source | Code, controlled documents, signed replay fixtures, tests, build policy |
-| `www.dewitt-labs.com` | Public | Canonical academic portfolio | Personal introduction and links to approved evidence |
+| `www.dewitt-labs.com` | Public | Canonical website | Personal introduction and links to approved evidence |
 | `https://chris-dewitt.github.io/DeWitt-Research-Lab/` | Public | Signed fixture replay viewer | Success and degraded recordings; not live Atticus |
 
 The separate mirror `chris-dewitt/dewitt-research-artifacts` is **retired**. No
@@ -86,7 +86,7 @@ or the workflow itself, and on manual dispatch. The live viewer is:
 
 https://chris-dewitt.github.io/DeWitt-Research-Lab/
 
-Wix (`www.dewitt-labs.com`) is the academic portfolio. It must link to that
+Wix (`www.dewitt-labs.com`) is the website. It must link to that
 URL. Pages does not replace Wix, and a local Atticus run is not published
 there. The recordings are signed fixture bundles with a demo HMAC.
 

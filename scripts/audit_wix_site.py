@@ -10,7 +10,7 @@ Compares www.dewitt-labs.com and its Wix CMS collections against:
 - docs/09-open-source/OPEN_SOURCE_MATURITY_MODEL.md (allowed maturity vocabulary)
 
 The page tree and homepage text come from RES-016, which replaced the
-workshop-first `WIX_SITE_BUILD_PLAN.md` with a personal academic portfolio. The
+workshop-first `WIX_SITE_BUILD_PLAN.md` with a personal website. The
 CMS collection list still follows the build plan: the collections exist and are
 provisioned, and emptying them is a separate decision from shrinking the site.
 
@@ -79,9 +79,7 @@ EXPECTED_TOP_SECTIONS = {
 # Required homepage text (RES-016 identity).
 #
 # The hero no longer carries a lab name or a slogan: leading with either is what
-# RES-016 corrected. The Director approved SEO option B (2026-09-19), which keeps
-# "Forecast Engineer" in the title rather than the "Academic Portfolio"
-# descriptor. Identity here is the person plus the degree programme signal.
+# RES-016 corrected. Identity here is the person plus the degree programme.
 REQUIRED_HOME_TEXT = [
     "DeWitt",
     "Applied Data Science",

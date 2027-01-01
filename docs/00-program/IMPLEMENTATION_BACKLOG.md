@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-013
 title: "Implementation Backlog"
-version: 4.1.0
+version: 4.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-27
+last_updated: 2027-01-01
 ---
 
 # Implementation Backlog
@@ -61,7 +61,7 @@ This controlled backlog contains **122** planned work packages. The machine-read
 | WP-06-03 | 06 | Atticus public console | PLANNED |
 | WP-06-04 | 06 | Demonstration and replay system | PLANNED |
 | WP-06-05 | 06 | Accessibility, performance, privacy, and analytics | PLANNED |
-| WP-06-06 | 06 | Recruiter, researcher, learner, and contributor journeys | PLANNED |
+| WP-06-06 | 06 | Reader and contributor journeys | PLANNED |
 | WP-07-01 | 07 | Request/session lifecycle | PLANNED |
 | WP-07-02 | 07 | Skill registry and planner | PLANNED |
 | WP-07-03 | 07 | Model gateway and open-weight routing | PLANNED |

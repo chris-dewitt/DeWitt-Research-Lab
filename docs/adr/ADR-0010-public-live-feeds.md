@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ADR-0010
 title: "ADR-0010: Opt-in official public data feeds"
-version: 1.0.0
+version: 1.1.0
 status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-24
+last_updated: 2027-01-01
 ---
 
 
@@ -23,7 +23,7 @@ This ADR is still **in review**. Using the path does not close it.
 ## Context
 
 Atlas and FedLens currently serve synthetic fixtures. That is correct for CI
-and for the default `atticus-demo`. The Director asked for a true pipeline:
+and for the default `atticus-demo`. The goal is a true pipeline:
 changing variables from public feeds (FRED, market yields, Fed communications).
 
 Yahoo Finance was requested. Yahoo's terms of use do not permit unofficial

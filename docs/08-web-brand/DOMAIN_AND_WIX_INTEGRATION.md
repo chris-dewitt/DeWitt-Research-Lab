@@ -1,13 +1,13 @@
 ---
 document_id: DRL-WEB-018
-title: "Canonical Domain, Personal Portfolio, and Application Integration"
-version: 1.3.0
+title: "Canonical Domain, Personal Website, and Application Integration"
+version: 1.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2027-01-01
 ---
 
-# Canonical Domain, Personal Portfolio, and Application Integration
+# Canonical Domain, Personal Website, and Application Integration
 
 ## Recorded assets and binding decision
 
@@ -19,22 +19,20 @@ https://www.dewitt-labs.com
 
 **Status (2026-08-02):** the Wix site is live at the canonical address. Earlier documentation used the misspelling `dwit-labs.com`; that spelling is retired and must not appear in DNS, links, metadata, or copy (see `DIRECTORS_MEMO.md` RES-011).
 
-This is existing infrastructure, not a placeholder. The Wix site is Christopher
-Noxon DeWitt's personal academic portfolio: education, research interests,
-selected work, projects, future direction, CV/contact, and honest links to
-available or planned evidence.
+This is existing infrastructure, not a placeholder. The Wix site is Chris
+DeWitt's personal website, with honest links to available or planned evidence.
 
 The apex domain `https://dewitt-labs.com` shall redirect permanently to the canonical `www` origin unless a later approved ADR selects the apex as canonical. All public documents, model cards, package metadata, social profiles, repository descriptions, and release manifests shall use the canonical address and avoid competing primary URLs.
 
 ## Architectural principle
 
-Wix is the **personal portfolio publishing and discovery layer**. It is not required to
+Wix is the **personal website publishing and discovery layer**. It is not required to
 become the execution environment for every computational service.
 
 Serious interactive systems remain independently deployable, open-source applications and services. They are linked through DRL-controlled subdomains and a shared design, navigation, authentication, consent, telemetry, and provenance contract.
 
 ```text
-www.dewitt-labs.com          Christopher Noxon DeWitt academic portfolio
+www.dewitt-labs.com          Christopher Noxon DeWitt
 atticus.dewitt-labs.com      planned public Atticus application
 atlas.dewitt-labs.com        Atlas research experience
 fedlens.dewitt-labs.com      FedLens policy archive and analysis
@@ -269,9 +267,7 @@ V1 domain and Wix integration is complete only when:
 - DNS inventory, change procedure, rollback, and ownership are documented;
 - staging and preview origins are not indexed;
 - the website truthfully distinguishes live, replayed, cached, simulated, and planned systems;
-- a faculty member or admissions reader can enter at Wix, understand
-  Christopher's current degree, interests, selected work, and intended
-  computer-science direction, then reach methods, source, CV, or contact without
+- a reader can enter at Wix and reach methods, source, or contact without
   confusion. A planned Atticus service is never required for this flow.
 
 ## Authoritative Wix references

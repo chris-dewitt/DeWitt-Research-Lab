@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-094
 title: "ADR and Director Approval Queue"
-version: 1.6.0
+version: 1.7.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -17,7 +17,6 @@ approval. Source of living decisions: `DIRECTORS_MEMO.md`. ADR process:
 
 | Priority | ID | Question | Status | Blocking | Recommended next evidence |
 |---:|---|---|---|---|---|
-| — | DIR-009 | Rewrite Git history or accept institutional author-address exposure | RESOLVED — RES-022 | Public repository visibility | Closed: explicit risk acceptance recorded; no rewrite authorized |
 | — | ADR-0011 / DIR-011 | Approval gate on declared effect as well as risk tier | RESOLVED — RES-026 | AtticusBench critical suite meaning anything about a candidate | Closed: option B implemented with deny-path and abuse-case tests; before/after numbers in `TR-2026-003` §5.3 |
 | — | ADR-0012 | Let a planner read results and plan again, within limits | RESOLVED — RES-030 | Measuring recovery and prompt injection in AtticusBench | Closed: merged in PR #114; off by default, and not for the console until approvals can resume a paused task |
 | P2 | approval_policy | Should a tool be able to demand `always` or declare `never` approval? | Open | Per-tool approval overrides | ADR-0011 records the gap; `never` weakens a gate, so it needs its own ADR |
@@ -45,12 +44,8 @@ canonical public site · RES-001–RES-010 in `DIRECTORS_MEMO.md`.
 
 ADR-0009 and RES-018 through RES-021 were approved on 2026-08-05. DIR-001,
 DIR-003, and DIR-008 were resolved by RES-018, RES-019, and RES-020
-respectively. DIR-009 was resolved by RES-022 on 2026-08-19. Preserve their full
+respectively. Preserve their full
 history in `DIRECTORS_MEMO.md`; they are no longer approval-queue items.
-
-DIR-009 no longer gates the change from private to public. RES-022 records the
-Director's explicit acceptance of the historical institutional author address in
-place of a history rewrite.
 
 ## Agent rules for this queue
 

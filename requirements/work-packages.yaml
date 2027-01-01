@@ -419,7 +419,7 @@ work_packages:
   evidence: []
 - id: WP-06-06
   mission: 6
-  title: Recruiter, researcher, learner, and contributor journeys
+  title: Reader and contributor journeys
   status: PLANNED
   branch: null
   issue: null

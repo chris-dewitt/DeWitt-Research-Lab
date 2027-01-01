@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ADR-0012
 title: "ADR-0012: Let a planner read results and plan again, within limits"
-version: 1.1.0
+version: 1.2.0
 status: APPROVED EXECUTION MISSION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -94,7 +94,7 @@ To roll back, revert the commit.
 
 ## Approval
 
-The Director asked for this work on 2027-01-01. Merging the pull request approves
+Merging the pull request approves
 the decision as written.
 
 ## Verification

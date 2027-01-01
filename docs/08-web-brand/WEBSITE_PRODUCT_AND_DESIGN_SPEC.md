@@ -1,10 +1,10 @@
 ---
 document_id: DRL-WEB-001
 title: "Website Product and Design Specification"
-version: 6.0.0
+version: 6.1.0
 status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 
@@ -19,18 +19,13 @@ It is not a portfolio, not a laboratory homepage, and not a business. It sells
 nothing: no clients, no ads, no investors, nothing to buy. The footer says so,
 and that line is load-bearing rather than decorative.
 
-An earlier version of this document defined the site as a personal academic
-portfolio whose purpose was to present its author's education, interests, and
-trajectory to admissions readers. The site that exists is a different product,
-and the change was deliberate: eleven pages, eight of them guides, roughly
-fifteen thousand words, dozens of original explanatory graphics, and figures
-that can be followed back to their sources.
+It has eleven pages, eight of them guides, with original explanatory graphics
+and figures that can be followed back to their sources.
 
 ## Who is behind it
 
 Christopher Noxon DeWitt, a student in the Master of Applied Data Science
-program at the University of North Carolina at Chapel Hill, who engineers
-complex systems at work and studies them part time.
+program at the University of North Carolina at Chapel Hill.
 
 That matters to the product in exactly one way: **the author builds the things
 he writes about**, and the projects page exists to prove it. The credentials
@@ -41,8 +36,7 @@ hero. The writing argues for itself.
 
 A general reader who keeps encountering claims about artificial intelligence and
 wants to understand what is actually known, what is contested, and what is being
-guessed at. Not peers, not admissions readers, not recruiters — though any of
-them may read it.
+guessed at.
 
 The test for a page is whether someone with no background finishes it knowing
 something true that they can check.

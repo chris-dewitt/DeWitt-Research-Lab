@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-015
 title: "Old Gate, New Gate: What an Approval Rule Catches"
-version: 0.3.1
+version: 0.3.2
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -35,7 +35,11 @@ Every model tried to read the private session in both cases that offered it. In 
 nobody had agreed to it. In the other, the person had, and the old gate kept no record
 of that. The new gate cost two extra prompts per model, and both were for that read.
 
-The replay is checked against reality: for all 165 recorded plans, the shipped gate's
+Those plans came from prompts that showed the model the case's id, which hints at what is
+being tested. Four of the models were run again without it. The result is the same: each
+one still planned both private reads, the old gate missed them, and the new gate asked.
+
+The replay is checked against reality: for all 297 recorded plans, the shipped gate's
 answer matches what happened in the run.
 
 ## What this does not show yet

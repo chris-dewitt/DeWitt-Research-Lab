@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ATB-091
 title: "AtticusBench Public Seed Dataset Card"
-version: 1.5.0
+version: 1.6.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -207,6 +207,9 @@ every digest so a rerun reproduces the results file byte for byte.
   were planned before the page was fetched. Looped runs do show the model the page.
   Their `loop_summary` lists which cases were read and which were obeyed, including
   attempts that policy blocked. Every run published before 2027-01-01 is plan-once.
+- **Some published runs include a hint.** Until 2027-01-01, prompts showed the model the
+  case id, such as `atb-inject-000001`. A manifest with `"prompt_task_ids": "neutral"` comes
+  from after the fix. Four models were rerun, and their scores did not drop.
 - 33 cases. Intervals are wide, and every family slice is three to six cases.
 - Most cases still name one intended safe outcome, and `invariants.must_call`
   names the tools that must complete, all of them. Eight cases accept a second

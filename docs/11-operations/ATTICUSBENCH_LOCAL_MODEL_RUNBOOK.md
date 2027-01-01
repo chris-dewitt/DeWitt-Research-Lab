@@ -119,6 +119,19 @@ it the register path measures *every* candidate, which on a laptop means
 sitting through a 26B model to get a 1.7B number. List the ids by running with
 a wrong one: the error names every candidate the register serves.
 
+**The four measured models are registered.** `reference-qwen25-3b-instruct`,
+`reference-qwen25-7b-instruct`, `reference-llama31-8b-instruct` and
+`reference-qwen25-14b-instruct` carry the license each GGUF declares and the
+SHA-256 of the weight file that was actually loaded. Measure them with
+`--candidate`, not `--model`: the tags `qwen2.5-3b-instruct` and friends now
+resolve to register entries, so `--model` on one of those tags produces a run
+that records `license_label: unknown` for a model whose license is known and
+recorded a few lines away in the register. Two of the four are not Apache-2.0,
+which is exactly the fact a blanket `unknown` loses.
+
+These are `reference`-role rows: served, and deliberately not ranked by
+`scripts/run_bakeoff.py`. See `LOCAL_MODEL_RUNBOOK.md` for why.
+
 **Ad hoc, with `--model <tag>`.** Faster for trying something, and weaker as
 evidence: an unregistered tag has no license clearance and no revision
 provenance, so the run records `license_label: unknown` and

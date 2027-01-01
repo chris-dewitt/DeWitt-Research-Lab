@@ -23,6 +23,7 @@ invented for these unvalidated dataclasses.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -809,13 +810,15 @@ def test_local_approve_audit_redacts_secret_shaped_actor(tmp_path: Path) -> None
 def test_local_audit_log_sequences_are_unique_under_concurrency(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # Force the race deterministically: both threads compute their sequence
-    # number, then rendezvous inside redaction before either appends.
+    # Force the race: both threads meet inside redaction before either appends.
+    # If a lock lets only one in, the wait gives up and the test carries on, so a
+    # fix that holds a lock across redaction passes here instead of looking broken.
     barrier = threading.Barrier(2)
     real_redact = local_approvals.redact_text
 
     def rendezvous_redact(detail: str) -> str:
-        barrier.wait(timeout=10)
+        with contextlib.suppress(threading.BrokenBarrierError):
+            barrier.wait(timeout=2)
         return real_redact(detail)
 
     monkeypatch.setattr(local_approvals, "redact_text", rendezvous_redact)

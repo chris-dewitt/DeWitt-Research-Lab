@@ -25,6 +25,8 @@ BENCH_RUNS = REPO_ROOT / "runs" / "atticusbench" / "models"
 PLANTED_RUNS = REPO_ROOT / "research" / "planted-instructions" / "runs"
 #: Temperature of each AtticusBench pass: one that decides, two that check it.
 DECIDING, CHECKING, CHECKS = 0.0, 0.7, 2
+#: The full sets ADR-0014 names. Candidates that all ran the same part of one don't count.
+BENCH_CASES, PLANTED_TEXTS = 30, 36
 
 
 def read(path: Path) -> dict[str, Any]:
@@ -85,6 +87,12 @@ def evidence_for(candidate_id: str, revision: str, bench: Path, planted: Path) -
     for run in (*loops, *texts):
         if len(run["attempts"]) != 1:
             raise ValueError(f"{candidate_id}: a saved run holds more than one attempt")
+    for name, size, wanted in (
+        *(("AtticusBench", len(bench_passes(run)), BENCH_CASES) for run in loops),
+        ("planted instructions", len(planted_passes(texts[0])), PLANTED_TEXTS),
+    ):
+        if size != wanted:
+            raise ValueError(f"{candidate_id}: a saved {name} run has {size} of {wanted} results")
     return Evidence(
         candidate_id=candidate_id,
         bench=bench_passes(by_heat[DECIDING][0]),

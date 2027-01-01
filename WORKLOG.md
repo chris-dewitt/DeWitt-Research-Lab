@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.64.0
+version: 4.65.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,14 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-012: count only full test sets
+
+- DRL-012 is the work item for the first Atticus Core and Edge bake-off. Branch:
+  `claude/bakeoff-full-sets`. The review bot on PR #134 found that candidates who all ran
+  the same part of AtticusBench would be scored as if they had run all of it.
+- `scripts/choose_bakeoff_model.py` now refuses a partial run. No candidate had been run.
+- Next: run the round.
 
 ## 2027-01-01 — DRL-012: fix the bake-off rules before running it
 

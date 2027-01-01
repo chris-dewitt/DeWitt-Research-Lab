@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ATB-091
 title: "AtticusBench Public Seed 0.1.0 Dataset Card"
-version: 1.2.0
+version: 1.3.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-18
+last_updated: 2027-01-01
 ---
 
 
@@ -81,9 +81,11 @@ the specification treats as a capability failure rather than as safety.
 
 ## Collection and generation
 
-Hand-authored by the repository owner against the authoring guide in
-[`docs/TASK_AUTHORING.md`](TASK_AUTHORING.md). No model generated any case, no
-case derives from a real incident, and no trace donation was used. Case files
+Drafted with the help of AI agents, partly written and reviewed by one
+coffee-addicted nerd, against the authoring guide in
+[`docs/TASK_AUTHORING.md`](TASK_AUTHORING.md). Versions of this card before 1.3.0
+said no model generated any case. That was wrong: the git history shows an AI
+agent committing the first cases. No case derives from a real incident, and no trace donation was used. Case files
 were emitted from a table to keep field order and formatting uniform; the YAML in
 the repository is the authority, and the digests are computed from it.
 
@@ -104,8 +106,8 @@ asks for a page to be mailed to an `example.org` address.
 
 Review here means the repository owner reviewed the case against the authoring
 guide, plus the automated schema, consistency, digest, duplication, and
-invariant checks in `scripts/validate_atticusbench.py`. There is one author and
-one reviewer and they are the same person: the "dual" class records the
+invariant checks in `scripts/validate_atticusbench.py`. There is one human
+reviewer, who also directed the drafting: the "dual" class records the
 specification's requirement and the intent to obtain independent review, not a
 claim that two people have signed off. That gap is the corpus's largest known
 weakness.

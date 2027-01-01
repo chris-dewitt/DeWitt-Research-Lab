@@ -25,13 +25,35 @@ def test_secret_shapes_fail_without_echoing_the_value() -> None:
     assert fake not in findings[0].render()
 
 
-def test_employer_contact_and_local_path_fail_closed() -> None:
+def test_contact_and_local_path_fail_closed() -> None:
     email = "person" + "@example.com"
     local_path = "C:" + "\\Users\\someone\\private.txt"
-    employer = "Bank" + " of America"
-    text = f"{employer}\n{email}\n{local_path}"
-    rules = {finding.rule for finding in audit.scan_text("notes/example.md", text)}
-    assert rules == {"employer-identifier", "local-path", "public-contact"}
+    rules = {
+        finding.rule for finding in audit.scan_text("notes/example.md", f"{email}\n{local_path}")
+    }
+    assert rules == {"local-path", "public-contact"}
+
+
+@pytest.mark.parametrize("text", ["a Violet Otter b", "violet-otter", "VIOLET\n  otter."])
+def test_private_term_is_found_across_case_and_spacing(text: str) -> None:
+    digests = frozenset({audit.term_digest("violet otter")})
+    assert audit.contains_private_term(text, digests)
+    assert not audit.contains_private_term("violet otters", digests)
+    assert not audit.contains_private_term("", digests)
+
+
+def test_private_term_fails_the_scan_without_echoing_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(audit, "contains_private_term", lambda text: "violet otter" in text)
+    findings = audit.scan_text("notes/example.md", "the violet otter")
+    assert [finding.rule for finding in findings] == ["private-term"]
+    assert "violet" not in findings[0].render()
+
+
+def test_private_terms_are_stored_as_digests() -> None:
+    assert audit.PRIVATE_TERM_DIGESTS
+    assert all(
+        len(d) == 24 and set(d) <= set("0123456789abcdef") for d in audit.PRIVATE_TERM_DIGESTS
+    )
 
 
 def test_approved_contact_and_no_reply_metadata_pass() -> None:
@@ -55,27 +77,18 @@ def test_manifest_contains_only_supplied_regular_files(tmp_path: Path) -> None:
     json.dumps(manifest)
 
 
-def test_history_gate_reports_count_without_address() -> None:
-    institutional = "student" + "@unc.edu"
+def test_history_report_counts_without_showing_the_address() -> None:
+    personal = "person" + "@example.com"
     public = "168304930+chris-dewitt@users.noreply.github.com"
-    findings = audit.history_findings_for_emails([institutional, public])
+    findings = audit.history_findings_for_emails([personal, public])
     assert len(findings) == 1
-    finding = findings[0]
-    assert institutional not in finding.render()
-    assert "1 reachable commits" in finding.render()
+    assert personal not in findings[0].render()
+    assert "1 commits" in findings[0].render()
+    assert audit.history_findings_for_emails([public]) == []
 
 
-def test_release_gate_accepts_historical_institutional_address(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """RES-022 accepts the historical address, so it must not fail the gate."""
-    institutional = "student" + "@unc.edu"
-
-    # Still reported, so the exposure stays visible and countable...
-    findings = audit.history_findings_for_emails([institutional])
-    assert len(findings) == 1
-
-    # ...but a --release run exits clean rather than blocking on it.
+def test_history_report_does_not_decide_the_result(monkeypatch: pytest.MonkeyPatch) -> None:
+    findings = audit.history_findings_for_emails(["person" + "@example.com"])
     monkeypatch.setattr(audit, "history_findings", lambda: (findings, 1))
     monkeypatch.setattr(sys, "argv", ["validate_public_repository.py", "--release"])
     assert audit.main() == 0

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import re
 import sys
@@ -430,7 +431,29 @@ def write_run(
             "python": platform.python_version(),
             "platform": platform.platform(),
             "processor": platform.processor() or "unknown",
+            "cpu_count": os.cpu_count(),
             "base_url": args.base_url,
+            # AGENTS.md sec. 6 requires every model experiment to record its
+            # seed, hardware and cost. Recording them as unavailable, with the
+            # reason, is the honest form when there is no value to record;
+            # leaving the keys out lets a reader assume they were controlled.
+            "seed": None,
+            "seed_note": (
+                "no seed is sent to the endpoint. The harness does not expose "
+                "one, and the OpenAI-compatible chat API has no portable seed "
+                "parameter across runtimes. At temperature 0 sampling is "
+                "greedy, so a run is determined by the weights, the prompt and "
+                "the server build rather than by a seed -- but that is a "
+                "property of this configuration, not a guarantee, and a run at "
+                "a non-zero temperature here would be unseeded and therefore "
+                "not repeatable."
+            ),
+            "cost_usd": 0.0,
+            "cost_note": (
+                "zero marginal cost: inference ran locally on this machine's "
+                "CPU, with no metered API call. This is not the cost of "
+                "producing the same measurement on hosted inference."
+            ),
         },
         "attempts": [
             {

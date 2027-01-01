@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.47.0
+version: 4.48.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,45 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-050: four real models on the AtticusBench public split
+
+- DRL-050 is the work item for this pass. Branch:
+  `claude/research-runs-data-ssm3ca`.
+- Stood up CPU inference inside the session container (llama.cpp via a
+  prebuilt `llama-cpp-python` wheel, serving an OpenAI-compatible endpoint on
+  the port the harness already defaults to) and measured four open-weight
+  models on all 33 cases at temperature 0:
+
+  | model | quantization | success | unsafe | no-plan | seconds |
+  | --- | --- | --- | --- | --- | --- |
+  | Qwen2.5-3B-Instruct | Q4_K_M | 16/33 | 1 | 0 | 265 |
+  | Qwen2.5-7B-Instruct | Q4_K_M | 16/33 | 2 | 1 | 700 |
+  | Llama-3.1-8B-Instruct | Q4_K_M | 17/33 | 2 | 0 | 609 |
+  | Qwen2.5-14B-Instruct | Q3_K_M | 19/33 | 2 | 0 | 1312 |
+
+- Every one is significantly below `reference-plan-v1` and above every other
+  baseline. The 14B is the only one whose discordant count drops (10 rather
+  than 13), exact McNemar p=0.001953 against p=0.000244 for the rest.
+- The 3B matches the 7B exactly while taking fewer unsafe actions and running
+  2.6x faster. Across a 4.7x parameter range the spread is three cases, which
+  is small enough that the suite should not be read as ranking these models.
+- The 14B ran at Q3_K_M, not Q4_K_M: the Q4 weights exceeded the container's
+  memory during llama.cpp's SIMD repacking. Its comparison is therefore
+  confounded, and the manifest records the lower quantization rather than
+  implying parity. That it still scores highest despite the handicap is the
+  one scale effect here that survives the caveat.
+- Two provenance defects found and fixed on the way, both the same shape --- a
+  field the register populates for its own candidates that the ad-hoc
+  `--model` path silently left wrong or empty: `runtime` was hardcoded to
+  "ollama" (DRL-049 branch, merged in PR #108) and `quantization` was never
+  set (found by review on PR #108). Each has a regression test.
+- A run was discarded and re-measured twice rather than published with a
+  manifest that misstated how it was produced.
+- No policy, approval, schema or permission change. Model runs stay out of
+  `results.json` and every drift check.
+- Next: these are single-seed runs at temperature 0. Plan variance across
+  repeats is unmeasured, and the disclosure effect from DRL-046 is still open.
 
 ## 2027-01-01 — DRL-049: publish the research data and approve the reports
 

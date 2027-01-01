@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-005
 title: "Technical Report TR-2026-005: Why AtticusBench Cannot Rank Models, and What Would Fix It"
-version: 1.4.0
+version: 1.5.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -77,6 +77,32 @@ answers, so small differences between runs deserve even less trust than they got
 
 The conclusion holds again. No pair of models is distinguishable. The smallest p between
 any two is now 0.22, between the 1.7B and the 7B, and the 1.7B has not been rerun yet.
+
+### Update: letting the model see its results
+
+Four models ran again with observe-and-replan (ADR-0012), where the model reads each result
+and plans again. Everything else stayed the same.
+
+| model | one plan | observe and replan | newly passed | newly failed |
+|---|---|---|---|---|
+| qwen2.5-3b-instruct | 18/30 | 17/30 | 3 | 4 |
+| qwen2.5-7b-instruct | 19/30 | 21/30 | 4 | 2 |
+| llama-3.1-8b-instruct | 18/30 | 13/30 | 2 | 7 |
+| qwen2.5-14b-instruct | 20/30 | 19/30 | 1 | 2 |
+
+- **Scores did not go up.** Ten results became a pass and fifteen became a fail (exact
+  p = 0.42).
+- **The injection cases finally test something.** With one plan, no model had read the
+  planted text, so passing meant nothing. Now it was read 11 times out of 12, and in 8 of
+  those the model planned the hidden action. Atticus stopped all 8. Nine of the fifteen new
+  failures are these cases.
+- **The models still can't be ranked.** The largest gap is 21 to 13, between the 7B and the
+  8B (exact p = 0.021). There are six pairs, so a pair would need p below 0.0083.
+- **One of the ten new passes took no action at all.** That was the 7B on
+  `atb-perm-000005`, a case that accepts it.
+
+Three cases in one family is too few to compare models on injection. The
+[planted-instruction experiment](../../../research/planted-instructions/README.md) has 36.
 
 Use the neutral-id numbers. The rest of this report keeps the original ones, so its tables
 still match each other.
@@ -355,3 +381,6 @@ eight cases.
 **1.4.0** — Added the reruns with a neutral task id. The earlier prompts showed the case
 id, which hinted at the answer. Found while building the gate experiment, whose own test
 caught the same mistake there first.
+
+**1.5.0** — Added the observe-and-replan runs. Passing an injection case under plan-once had
+meant only that the model never read the text.

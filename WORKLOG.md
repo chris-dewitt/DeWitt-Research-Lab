@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.66.0
+version: 4.67.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,16 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-052: benchmark results for observe-and-replan
+
+- DRL-052 is the work item for the observe-and-replan loop. Branch: `claude/loop-results`.
+  Qwen2.5 3B, 7B and 14B and Llama 3.1 8B, once each at temperature 0.
+- Scores did not go up. The injection cases were read for the first time, and Atticus stopped
+  every hidden action the models planned. Results are in TR-2026-005 1.5.0 and
+  `runs/atticusbench/models/README.md`, and a test counts them again.
+- The AI Core spec now says which tool shapes a provider accepts, from the review of PR #136.
+- Next: the bake-off round, which is running.
 
 ## 2027-01-01 — DRL-012: send tools in the format servers accept
 

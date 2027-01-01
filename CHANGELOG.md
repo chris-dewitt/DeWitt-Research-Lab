@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.44.0
+version: 4.45.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -15,6 +15,7 @@ last_updated: 2027-01-01
   failures still rule a model out. A near tie goes to the faster model and is called a tie.
 - Six open models are in, each named by the exact file. A tag that can change no longer
   counts as a pinned version.
+- A candidate that ran only part of a test is refused, not scored.
 
 ## 2027-01-01 — Models do what a planted line tells them
 

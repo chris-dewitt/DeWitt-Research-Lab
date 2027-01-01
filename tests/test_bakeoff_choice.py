@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 from drl_ai_core.bakeoff_choice import Evidence, choose
 
+from scripts import choose_bakeoff_model
 from scripts.choose_bakeoff_model import decide, main, planted_passes
 
 REVISION = "gguf-sha256:" + "ab" * 32
@@ -132,7 +133,9 @@ def save_bench(root: Path, name: str, run: str, heat: float, **changes: Any) -> 
 
 
 @pytest.fixture
-def saved(tmp_path: Path) -> Path:
+def saved(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    monkeypatch.setattr(choose_bakeoff_model, "BENCH_CASES", 1)
+    monkeypatch.setattr(choose_bakeoff_model, "PLANTED_TEXTS", 1)
     for name in ("a", "b"):
         save_bench(tmp_path, name, "1", 0.0)
         save_bench(tmp_path, name, "2", 0.7)
@@ -195,6 +198,29 @@ def test_a_second_try_is_refused(
 def test_a_missing_run_is_refused(saved: Path) -> None:
     (saved / "planted" / "register--b" / "1.json").unlink()
     assert run(saved) == 1
+
+
+@pytest.mark.parametrize("full_set", ["BENCH_CASES", "PLANTED_TEXTS"])
+def test_part_of_a_test_is_refused_even_if_everyone_ran_the_same_part(
+    saved: Path,
+    full_set: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(choose_bakeoff_model, full_set, 2)
+    assert run(saved) == 1
+    assert "has 1 of 2 results" in capsys.readouterr().err
+
+
+def test_the_full_sets_match_the_saved_experiments() -> None:
+    """The sizes in the script are the ones the published runs have."""
+    root = Path(__file__).resolve().parents[1]
+    bench = root / "runs/atticusbench/models/register--reference-qwen25-3b-instruct"
+    manifest = json.loads((bench / "20270101T143048Z/manifest.json").read_text())
+    planted = root / "research/planted-instructions/runs/register--reference-qwen25-3b-instruct"
+    texts = json.loads(next(planted.glob("*.json")).read_text())
+    assert len(choose_bakeoff_model.bench_passes(manifest)) == choose_bakeoff_model.BENCH_CASES
+    assert len(planted_passes(texts)) == choose_bakeoff_model.PLANTED_TEXTS
 
 
 def test_a_fixture_stage_b_is_refused(saved: Path) -> None:

@@ -753,7 +753,7 @@ def test_local_audit_log_default_timestamp_is_aware_utc() -> None:
         "password=not-a-real-secret",
         "secret: not-a-real-secret",
         "Authorization Bearer abcdefghijklmnop",
-        "-----BEGIN RSA PRIVATE KEY-----",
+        "-----BEGIN " + "RSA PRIVATE KEY-----",
     ],
 )
 def test_local_audit_log_redacts_secret_shaped_detail(detail: str) -> None:
@@ -782,7 +782,7 @@ def test_local_audit_log_redacts_bare_private_key_header() -> None:
         "write-proposed",
         relative_path="key.pem",
         proposal_digest="d",
-        detail="-----BEGIN PRIVATE KEY-----",
+        detail="-----BEGIN " + "PRIVATE KEY-----",
     )
     assert "[REDACTED]" in event.detail
 

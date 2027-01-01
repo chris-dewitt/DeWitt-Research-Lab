@@ -29,6 +29,7 @@ from drl_ai_core import (
 )
 from drl_ai_core.bakeoff import BakeoffCandidate
 from drl_ai_core.bakeoff_harness import (
+    STAGE_B_ROLES,
     BakeoffTask,
     GraderSpec,
     build_live_providers,
@@ -683,6 +684,44 @@ class TestLiveProviderWiring:
         register = self._register(tmp_path, [self._row("c1", serving={"runtime": "ollama"})])
         with pytest.raises(ValueError, match="requires both"):
             build_live_providers(register)
+
+    def test_a_non_contender_role_is_not_ranked_in_stage_b(self) -> None:
+        """A servable row is not thereby a candidate for the decision.
+
+        `build_live_providers` returns every row with a serving block, which is
+        deliberate: that is what lets an AtticusBench run resolve a real
+        license and weight hash instead of "unknown". But Stage B is the
+        DIR-004 contest, and `select_winner` is only ever asked for core and
+        edge -- so a reference row could never win, yet was still run and
+        emitted as a row, putting an uninterpretable empty line in the ranking.
+        """
+
+        providers = build_live_providers(REGISTER)
+        reference = {k: v for k, v in providers.items() if k.startswith("reference-")}
+        assert reference, "the measured models should still be servable"
+
+        # every supplied provider filtered out is its own failure, not the
+        # misleading "no providers supplied"
+        with pytest.raises(BakeoffError, match="non-contender role"):
+            run_bakeoff(reference, register_path=REGISTER, suite_path=SUITE)
+
+        # and that message stays distinct from the genuinely-empty case
+        with pytest.raises(BakeoffError, match="no providers supplied"):
+            run_bakeoff({}, register_path=REGISTER, suite_path=SUITE)
+
+    def test_stage_b_roles_names_what_select_winner_asks_for(self) -> None:
+        """The filter and the winner loop must not drift apart.
+
+        They were two separate literals before: the loop asked for core and
+        edge, the candidate loop filtered nothing. A future role added to one
+        and not the other reintroduces exactly this bug, so both now read the
+        same constant.
+        """
+
+        assert STAGE_B_ROLES == ("core", "edge")
+        register = load_candidates(REGISTER)
+        roles = {c.role for c in register.values()}
+        assert roles - set(STAGE_B_ROLES) == {"reference"}
 
     def test_the_real_register_serves_exactly_what_has_been_stood_up(self) -> None:
         providers = build_live_providers(REGISTER)

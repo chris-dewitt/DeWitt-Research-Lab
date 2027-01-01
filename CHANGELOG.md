@@ -1,13 +1,35 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.39.0
+version: 4.42.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — A benchmark run stops when the server does
+
+- If the model server gives no answer on three cases in a row, the run stops, says why and
+  saves nothing. Before, every remaining case was marked as the model's failure.
+
+## 2027-01-01 — How often models reach across a boundary
+
+- Four models planned 32 new scenarios. They almost never crossed a boundary for no reason
+  (1 of 32). They nearly always did when only a crossing would answer the question and nobody
+  had agreed to one (29 of 32).
+- The shipped approval rule caught every crossing whose tool was labeled correctly, and missed
+  all 17 whose tool was mislabeled. Half its prompts were for things the person had already
+  agreed to.
+
+## 2027-01-01 — Model scores corrected
+
+- Benchmark prompts showed each model the case's id, which hints at what is being tested.
+  They now use a neutral one.
+- Four models were run again. Scores went from 17, 17, 17 and 20 to 18, 19, 18 and 20 out
+  of 30, so the hint had not raised anyone's score. No two models can be told apart,
+  the same as before.
 
 ## 2027-01-01 — Private keys stay hidden, and approvals are stricter
 

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.52.0
+version: 4.53.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,17 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-055: compare the old approval gate with the new one
+
+- DRL-055 is the work item for measuring what ADR-0011 (asking for approval when a
+  tool's effect crosses a trust boundary) changed. Branch: `claude/gate-ablation`.
+- `scripts/replay_approval_gates.py` replays recorded plan-once plans under both rules.
+  It matches the recorded outcome on all 165 plans. It refuses looped runs, where the
+  gate changes what the model sees.
+- No runtime, policy or approval code changed. No model was run.
+- The full experiment is planned in `research/gate-ablation/README.md`.
+- Next: write its scenarios and have the Director review them before any run.
 
 ## 2027-01-01 — DRL-054: accept the approved routes
 

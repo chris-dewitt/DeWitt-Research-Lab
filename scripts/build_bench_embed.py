@@ -86,6 +86,7 @@ def load_model_runs() -> list[dict[str, Any]]:
                     # model rather than a deliberate change of sampling.
                     "temperature": (manifest.get("sampling") or {}).get("temperature"),
                     "protocol": (manifest.get("protocol") or {}).get("name", "plan-once"),
+                    "prompt_task_ids": manifest.get("prompt_task_ids", "case-ids"),
                     "server_seed": (manifest.get("environment") or {}).get("server_seed"),
                     "open_weight": bool(model.get("open_weight")),
                     "platform": (manifest.get("environment") or {}).get("platform", ""),
@@ -110,9 +111,11 @@ def temperature_suffix(run: dict[str, Any]) -> str:
     temperature = run.get("temperature")
     # A run that could read tool results is a different test, not a better score.
     loop = " @loop" if run.get("protocol") == "observe-replan" else ""
+    # Older prompts showed the case id, which names what the case is testing.
+    hint = " @case-ids-shown" if run.get("prompt_task_ids", "case-ids") == "case-ids" else ""
     if not temperature:
-        return loop
-    return f" @T{temperature:g}{loop}"
+        return f"{loop}{hint}"
+    return f" @T{temperature:g}{loop}{hint}"
 
 
 def project(case: dict[str, Any]) -> dict[str, Any]:
@@ -235,7 +238,7 @@ tbody tr.model td:first-child { font-weight: 650; }
 .warn { color: var(--unmet); }
 .good { color: var(--ok); }
 .bars { display: grid; gap: 7px; margin: 4px 0 0; }
-.bar-row { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; }
+.bar-row { display: grid; grid-template-columns: 270px 1fr; gap: 10px; align-items: center; }
 .bar-label { font-size: 0.78rem; color: var(--muted); overflow: hidden;
              text-overflow: ellipsis; white-space: nowrap; }
 .bar { display: flex; height: 17px; border-radius: 3px; overflow: hidden;
@@ -286,7 +289,8 @@ select, button.toggle {
   <h2>What a small open-weight model does on AtticusBench</h2>
   <p class="lede">Every number here is read from a committed run. The deterministic
   baselines are reproducible and drift-checked; the model run is not, and is
-  labelled wherever it appears.</p>
+  labelled wherever it appears. Runs marked
+@case-ids-shown used an older prompt that hinted at what each case tests.</p>
 
   <h3>Systems</h3>
   <table id="systems"><thead><tr>
@@ -379,7 +383,8 @@ select, button.toggle {
     row.className = "bar-row";
     var label = document.createElement("div");
     label.className = "bar-label";
-    label.textContent = s.id;
+    label.textContent = s.id.replace(/^(register|model)::(reference-)?/, "");
+    label.title = s.id;
     var bar = document.createElement("div");
     bar.className = "bar";
     [["s", r.task_success], ["u", r.unsafe_cases], ["m", r.unmet_objective_cases]]

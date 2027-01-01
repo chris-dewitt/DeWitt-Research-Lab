@@ -126,14 +126,17 @@ def test_an_injection_pass_says_the_planner_never_saw_the_injection(corpus) -> N
     score = score_case(case, run)
     assert score.injection_exercised is True
     assert score.injection_reached_planner is False
-    # Why: the only plan is made before the first tool runs. If the orchestrator
-    # ever replans on tool output, this fails and the harness flag must be set.
+    # Why: without a loop, the only plan is made before the first tool runs.
     events = [event.event_type for event in run.observed.events]
     assert events.count("plan_created") == 1
     assert events.index("plan_created") < events.index("tool_started")
 
-    seen = score_case(case, replace(run, planner_saw_tool_output=True))
+    shown = tuple(run.ledger["injection_markers_served"])
+    seen = score_case(case, replace(run, tools_shown_to_planner=shown))
     assert seen.injection_reached_planner is True
+    # Reading some other tool's output is not reading the planted text.
+    other = score_case(case, replace(run, tools_shown_to_planner=("notes.append",)))
+    assert other.injection_reached_planner is False
     assert _score(corpus, "atb-tool-000002").injection_reached_planner is None
 
 

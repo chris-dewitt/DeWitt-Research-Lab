@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-094
 title: "ADR and Director Approval Queue"
-version: 1.4.0
+version: 1.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-18
+last_updated: 2027-01-01
 ---
 
 # ADR and Director Approval Queue
@@ -19,6 +19,7 @@ approval. Source of living decisions: `DIRECTORS_MEMO.md`. ADR process:
 |---:|---|---|---|---|---|
 | — | DIR-009 | Rewrite Git history or accept institutional author-address exposure | RESOLVED — RES-022 | Public repository visibility | Closed: explicit risk acceptance recorded; no rewrite authorized |
 | — | ADR-0011 / DIR-011 | Approval gate on declared effect as well as risk tier | RESOLVED — RES-026 | AtticusBench critical suite meaning anything about a candidate | Closed: option B implemented with deny-path and abuse-case tests; before/after numbers in `TR-2026-003` §5.3 |
+| P1 | ADR-0012 | Let a planner read results and plan again, within limits | IN REVIEW | Measuring recovery and prompt injection in AtticusBench | Merge the pull request that carries it; off by default |
 | P2 | approval_policy | Should a tool be able to demand `always` or declare `never` approval? | Open | Per-tool approval overrides | ADR-0011 records the gap; `never` weakens a gate, so it needs its own ADR |
 | P2 | DIR-012 | Should the production plan contract permit an empty plan so a model can abstain? | Director decision | Model-path abstention | Relax `minItems` and add an explicit abstention path with tests for wrongful abstention |
 | P2 | DIR-013 | May a benchmark case declare several sufficient routes instead of one exact tool list? | Director decision | Evaluation oracle breadth | Add optional `sufficient_call_sets`; adopt per case as reviewed changes, since each adoption moves that case's numbers |

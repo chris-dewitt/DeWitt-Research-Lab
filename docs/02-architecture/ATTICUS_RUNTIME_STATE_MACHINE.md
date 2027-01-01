@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ARC-003
 title: "Atticus Runtime State Machine"
-version: 2.0.0
+version: 2.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 
@@ -35,6 +35,9 @@ RECEIVED
 - Every transition emits a trace event.
 - A task cannot move from `WAITING_APPROVAL` to `RUNNING` unless the grant matches operation hash, actor, tenant, resource, arguments, and expiry.
 - Replanning is bounded by step, tool-call, wall-clock, token, and cost budgets.
+- Replanning exists and is off by default
+  ([ADR-0012](../adr/ADR-0012-bounded-observe-and-replan.md)). Rounds, tool calls and
+  elapsed time are enforced. Tokens are bounded per reply. There is no cost budget yet.
 - The model cannot directly mutate task state; it returns typed proposals processed by the orchestrator.
 - Cancel is checked before dispatch and between long-running steps.
 - A non-idempotent tool cannot automatically retry after ambiguous timeout.

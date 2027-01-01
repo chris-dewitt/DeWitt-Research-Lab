@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.6.0
+version: 1.7.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-28
+last_updated: 2027-01-01
 ---
 
 
@@ -161,6 +161,18 @@ different question and was never reached. On the 2026-09-20 Qwen3-1.7B run
 every case that finished did so between 11.8 s and 26.0 s, and the other 28
 were abandoned at the then-default ceiling of 30 s. Send the prefix *and* give
 the run a budget it can finish in.
+
+## Letting the model see its results
+
+By default a model writes one plan and never finds out how it went. Add `--loop` and
+it reads what each tool returned, then decides what to do next:
+
+```bash
+uv run python scripts/run_atticusbench_models.py --candidate edge-qwen3-1.7b --loop
+```
+
+Expect it to take a few times longer, because most cases now need several replies.
+Compare looped runs only with other looped runs. They are a different test.
 
 ## What a run produces
 

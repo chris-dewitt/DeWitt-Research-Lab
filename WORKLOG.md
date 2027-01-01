@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.50.0
+version: 4.51.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1202,6 +1202,19 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Eight routes proposed in `datasets/atticusbench/docs/ALTERNATE_ROUTES.md`, each run
   against its fixture. Written before any looped model run. No score changes.
 - Next: on approval, implement in the scorer and the next corpus version.
+
+## 2027-01-01 — DRL-052: let a model see what its tools returned
+
+- DRL-052 is the work item for the observe-and-replan loop, requested by the Director.
+  Branch: `claude/observe-replan-loop`. Decision record: ADR-0012, in review.
+- The orchestrator can run several bounded planning rounds. Policy and approval checks
+  apply to every round. Off by default, and not enabled in the console or local runner,
+  because approving a paused task still restarts it from the beginning.
+- AtticusBench gains `--loop`. Manifests name the protocol, and looped and plan-once
+  scores are never pooled. Committed baselines reproduce unchanged.
+- Found on the way: the shared redactor missed bearer tokens. Fixed here.
+- Next: rerun the four published models with the loop and update TR-2026-005, the
+  report on what this benchmark can tell apart.
 
 ## 2027-01-01 — DRL-051: say who wrote the benchmark
 

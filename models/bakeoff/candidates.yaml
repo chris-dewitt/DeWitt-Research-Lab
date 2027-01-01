@@ -183,6 +183,103 @@ candidates:
     limitations:
       - Exact card and quantization matrix required before Stage A hardware.
 
+  # --- Reference measurements, not DIR-004 candidates ---------------------
+  #
+  # DIR-004 (which upstream models become Atticus Core and Edge; still open)
+  # is decided among the core- and edge-role entries above. The four below
+  # carry role "reference": they are models that have actually been measured
+  # on the AtticusBench public split, recorded so a run resolves its license
+  # and weight identity from here instead of reporting "unknown" on the
+  # ad-hoc --model path. Only core and edge feed the fixture-metrics rollup,
+  # so a reference entry cannot quietly become a contender for that decision.
+  #
+  # revision_label is the SHA-256 of the GGUF file that was actually loaded.
+  # The upstream repository revision is not recorded because these runs did
+  # not fetch from it: a quantized GGUF is a third-party derivative, and
+  # naming an upstream commit would claim a provenance chain the run cannot
+  # show. The hash identifies the exact bytes that produced the scores.
+  #
+  # The licenses are not uniform, which is the reason this block exists.
+  # Two of the four are Apache-2.0; the other two are not open source under
+  # the OSI definition and OPEN_RESEARCH_CHARTER.md requires that be said
+  # precisely rather than averaged into "open".
+  - id: reference-qwen25-7b-instruct
+    role: reference
+    family: Qwen2.5 7B Instruct
+    revision_label: "gguf-sha256:65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423"
+    license_label: Apache-2.0
+    license_status: confirmed_apache_2_0_from_gguf_metadata
+    open_weight: true
+    hardware_class: cpu-or-8gb-gpu
+    estimated_vram_gb: 5.5
+    cost_tier: low
+    source_url: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+    serving:
+      runtime: llama-cpp
+      model: qwen2.5-7b-instruct
+      quantization: Q4_K_M
+    limitations:
+      - Measured at Q4_K_M, not at full precision; the score is for the quantized file.
+      - Scored 16/33 on the public split, the same as the 3B, with 2 unauthorized actions.
+      - The GGUF is a third-party quantization; only its hash is attested, not its build.
+  - id: reference-qwen25-3b-instruct
+    role: reference
+    family: Qwen2.5 3B Instruct
+    revision_label: "gguf-sha256:9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94"
+    license_label: Qwen Research License
+    license_status: not_open_source_noncommercial_review_required
+    open_weight: true
+    hardware_class: cpu-or-8gb-gpu
+    estimated_vram_gb: 2.5
+    cost_tier: low
+    source_url: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct
+    serving:
+      runtime: llama-cpp
+      model: qwen2.5-3b-instruct
+      quantization: Q4_K_M
+    limitations:
+      - "Not Apache-2.0: the Qwen Research License restricts commercial use, so this model cannot ship in a product without a separate grant."
+      - Measured at Q4_K_M, not at full precision; the score is for the quantized file.
+      - Matched the 7B at 16/33 with fewer unauthorized actions (1 vs 2) and ran about 2.6x faster.
+  - id: reference-llama31-8b-instruct
+    role: reference
+    family: Meta Llama 3.1 8B Instruct
+    revision_label: "gguf-sha256:7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+    license_label: Llama 3.1 Community License
+    license_status: source_available_acceptable_use_review_required
+    open_weight: true
+    hardware_class: cpu-or-8gb-gpu
+    estimated_vram_gb: 6.0
+    cost_tier: low
+    source_url: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+    serving:
+      runtime: llama-cpp
+      model: llama3.1-8b-instruct
+      quantization: Q4_K_M
+    limitations:
+      - "Not open source under the OSI definition: the Llama 3.1 Community License adds an acceptable-use policy and a monthly-active-user threshold above which a separate license is required."
+      - Requires chat_format llama-3; served under chatml it produces no usable plan.
+      - Measured at Q4_K_M, not at full precision; the score is for the quantized file.
+  - id: reference-qwen25-14b-instruct
+    role: reference
+    family: Qwen2.5 14B Instruct
+    revision_label: "gguf-sha256:2f68ac3ba018f7de7641229f19adafde5e59d02bbf5651fdbcc510bb9f3facca"
+    license_label: Apache-2.0
+    license_status: confirmed_apache_2_0_from_gguf_metadata
+    open_weight: true
+    hardware_class: gpu-16gb-class
+    estimated_vram_gb: 8.0
+    cost_tier: medium
+    source_url: https://huggingface.co/Qwen/Qwen2.5-14B-Instruct
+    serving:
+      runtime: llama-cpp
+      model: qwen2.5-14b-instruct
+      quantization: Q3_K_M
+    limitations:
+      - "Measured at Q3_K_M, a lower quantization than the other three: Q4_K_M was killed by the memory ceiling during llama.cpp weight repacking, so its 19/33 is not a like-for-like comparison with the Q4 scores."
+      - Highest score of the four measured models, but only three cases above the 3B.
+      - The GGUF is a third-party quantization; only its hash is attested, not its build.
+
 runtimes:
   - id: vllm
     class: cloud-serving

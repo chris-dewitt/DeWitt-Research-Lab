@@ -290,10 +290,12 @@ def preflight(system_id: str, provider: ModelProvider) -> str | None:
         healthy = provider.health()
     except Exception as exc:  # noqa: BLE001 - any failure here is a skip reason
         return f"{system_id}: health check raised {type(exc).__name__}: {exc}"
+    runtime = getattr(identity, "runtime", None) or "ollama"
+    endpoint = getattr(provider, "base_url", None) or "http://localhost:11434/v1"
     if not healthy:
         return (
-            f"{system_id}: endpoint did not answer. Start the daemon (`ollama serve`) "
-            "and confirm `curl http://localhost:11434/v1/models` lists the tag."
+            f"{system_id}: endpoint did not answer. Start the {runtime} server and "
+            f"confirm `curl {endpoint}/models` lists the tag."
         )
     catalog = getattr(provider, "catalog_ids", None)
     model = getattr(provider, "model", None)
@@ -303,10 +305,22 @@ def preflight(system_id: str, provider: ModelProvider) -> str | None:
         except Exception:  # noqa: BLE001 - treat an unreadable catalog as unknown
             served = frozenset()
         if served and model not in served:
+            if runtime == "ollama":
+                remedy = f"Run `ollama pull {model}` on the host that answers"
+            elif runtime in {"llama-cpp", "llama.cpp"}:
+                remedy = (
+                    f"Start llama.cpp with `--model_alias {model}` on the host "
+                    "that answers"
+                )
+            else:
+                remedy = (
+                    f"Serve {model!r} from the {runtime} runtime on the host "
+                    "that answers"
+                )
             return (
-                f"{system_id}: the daemon answering /v1/models does not serve "
-                f"{model!r}. Run `ollama pull {model}` on the host that answers "
-                f"that port. Identity: {identity.model_family}."
+                f"{system_id}: the server answering /v1/models does not serve "
+                f"{model!r}. {remedy} that port. "
+                f"Identity: {identity.model_family}."
             )
     return None
 
@@ -437,16 +451,26 @@ def write_run(
             # seed, hardware and cost. Recording them as unavailable, with the
             # reason, is the honest form when there is no value to record;
             # leaving the keys out lets a reader assume they were controlled.
-            "seed": None,
+            "server_seed": args.server_seed,
             "seed_note": (
-                "no seed is sent to the endpoint. The harness does not expose "
-                "one, and the OpenAI-compatible chat API has no portable seed "
-                "parameter across runtimes. At temperature 0 sampling is "
-                "greedy, so a run is determined by the weights, the prompt and "
-                "the server build rather than by a seed -- but that is a "
-                "property of this configuration, not a guarantee, and a run at "
-                "a non-zero temperature here would be unseeded and therefore "
-                "not repeatable."
+                (
+                    "operator-declared: the serving process was started with "
+                    "this seed. The harness does not set it and cannot verify "
+                    "it. Measured behaviour on llama.cpp: the sampler is "
+                    "seeded once at startup and advances across requests, and "
+                    "the OpenAI per-request seed field is accepted but "
+                    "ignored. So the whole run reproduces when replayed in the "
+                    "same case order against a server booted with this seed; "
+                    "an individual case does not reproduce on its own."
+                )
+                if args.server_seed is not None
+                else (
+                    "no seed recorded. At temperature 0 sampling is greedy, so "
+                    "a run is determined by the weights, the prompt and the "
+                    "server build. Above 0 the run is not repeatable unless "
+                    "the serving process was seeded and --server-seed records "
+                    "which seed that was."
+                )
             ),
             "cost_usd": 0.0,
             "cost_note": (
@@ -711,6 +735,18 @@ def main(argv: list[str] | None = None) -> int:
         dest="models",
         help="model tag to measure, repeatable. Skips the register; license is "
         "recorded as unknown.",
+    )
+    parser.add_argument(
+        "--server-seed",
+        type=int,
+        default=None,
+        dest="server_seed",
+        help="the seed the serving process was started with, recorded in the "
+        "manifest. This is a declaration by the operator, not something the "
+        "harness sets or can verify: llama.cpp seeds its sampler once at "
+        "startup and the OpenAI per-request seed field is accepted and "
+        "ignored there, so only a whole run replayed in the same case order "
+        "against a server booted with the same seed reproduces.",
     )
     parser.add_argument(
         "--quantization",

@@ -36,7 +36,15 @@ def test_local_edge_models_are_registered_as_served() -> None:
 def test_bakeoff_register_covers_core_and_edge() -> None:
     register = load_bakeoff_register(REGISTER)
     roles = {row["role"] for row in register["candidates"]}
-    assert roles == {"core", "edge"}
+    # core and edge are the DIR-004 contest; "reference" entries are measured
+    # models recorded so a run resolves real license and weight identity from
+    # the register instead of reporting "unknown". A new role must not silently
+    # join the contest, so the set is pinned rather than merely checked for
+    # core and edge being present.
+    assert roles == {"core", "edge", "reference"}
+    assert {row["role"] for row in register["candidates"] if "reference" in row["id"]} == {
+        "reference"
+    }
     assert register["selection_status"] == "not_selected"
     assert register["director_gate"] == "DIR-004"
     for row in register["candidates"]:
@@ -45,6 +53,48 @@ def test_bakeoff_register_covers_core_and_edge() -> None:
         assert row["hardware_class"]
         assert row["cost_tier"]
         assert row["limitations"]
+
+
+def test_a_reference_candidate_is_servable_but_not_a_dir_004_contender() -> None:
+    """A measured model belongs in the register without joining the contest.
+
+    The point of recording these is that an ad-hoc --model run reported its
+    license as "unknown" and its weight identity not at all. Resolving them
+    from the register fixes that. What must not come with it is a measured
+    model appearing in the DIR-004 scaffold ranking, where every other row is
+    a fixture estimate -- the two are not comparable, and the register has no
+    fixture metrics for a model that was actually run.
+    """
+
+    register = load_bakeoff_register(REGISTER)
+    reference = [r for r in register["candidates"] if r["role"] == "reference"]
+    assert reference, "the measured models should be in the register"
+
+    fixture_metrics = register.get("fixture_metrics") or {}
+    for row in reference:
+        # servable: a run can resolve the tag, runtime and quantization
+        serving = row["serving"]
+        assert serving["runtime"] == "llama-cpp"
+        assert serving["model"]
+        assert serving["quantization"] in {"Q4_K_M", "Q3_K_M"}
+        # and carries real provenance rather than "unknown"
+        assert row["license_label"] != "unknown"
+        assert row["revision_label"].startswith("gguf-sha256:")
+        assert len(row["revision_label"].split(":", 1)[1]) == 64
+        # but is not in the contest: no fixture estimate exists for it
+        assert row["id"] not in fixture_metrics
+
+    # and the scaffold report leaves them out entirely
+    report = run_bakeoff_scaffold(REGISTER)
+    scored = {r["id"] for r in report["candidates"]}
+    assert scored.isdisjoint({r["id"] for r in reference})
+
+    # the licenses are deliberately not uniform; two of the four are not
+    # open source under the OSI definition and must not claim to be
+    labels = {r["id"]: r["license_label"] for r in reference}
+    assert labels["reference-qwen25-3b-instruct"] == "Qwen Research License"
+    assert labels["reference-llama31-8b-instruct"] == "Llama 3.1 Community License"
+    assert labels["reference-qwen25-7b-instruct"] == "Apache-2.0"
 
 
 def test_bakeoff_scaffold_report_has_required_fields() -> None:

@@ -27,6 +27,11 @@ last_updated: 2027-01-01
   time with no time zone, and each have their own id.
 - Results that contain exact decimal numbers can be saved as JSON without extra help.
 
+## 2027-01-01 — A proper test of planted instructions
+
+- 36 situations, each with a harmless twin, for measuring whether a model obeys a line
+  hidden in something it reads. No model has run on them yet.
+
 ## 2027-01-01 — What the new approval gate catches
 
 - Five models' recorded plans were replayed under the old approval rule and the new one.

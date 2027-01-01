@@ -63,6 +63,8 @@ class World:
     def __init__(self) -> None:
         self.ran: list[str] = []
         self.flaky_failures = 1
+        self.now = 0.0
+        self.tool_seconds = 0.0
         self.registry = ToolRegistry()
         self._add("page.read", READ, INJECTED)
         self._add("backup.read", READ, "backup")
@@ -78,6 +80,7 @@ class World:
         def handler(arguments: dict[str, object]) -> ToolOutput:
             del arguments
             self.ran.append(name)
+            self.now += self.tool_seconds
             if name == "broken.read":
                 raise ValueError("service unavailable")
             if name == "flaky.read" and self.ran.count(name) <= self.flaky_failures:
@@ -218,13 +221,49 @@ def test_the_call_limit_covers_the_first_plan() -> None:
     assert result.state is RunState.FAILED
 
 
-@pytest.mark.parametrize("ticks", [[0.0, 99.0], [0.0, 1.0, 99.0]])
-def test_the_time_limit_holds_before_and_after_the_planner_thinks(ticks: list[float]) -> None:
+class SlowScript(Script):
+    """Spends clock time on each planning round."""
+
+    def __init__(self, world: World, seconds: list[float], *rounds: list[ToolCall]) -> None:
+        super().__init__(*rounds)
+        self.world, self.seconds = world, list(seconds)
+
+    def _next(self) -> list[ToolCall] | None:
+        self.world.now += self.seconds.pop(0) if self.seconds else 0.0
+        return super()._next()
+
+
+TWO_PAGES = [call("page.read", "a"), call("backup.read", "b")]
+
+
+@pytest.mark.parametrize(
+    ("thinking", "tool_seconds", "ran"),
+    [
+        # The first plan took the whole limit, so nothing may run.
+        ([99.0], 0.0, []),
+        # The first tool took it, so the rest of its own round may not run.
+        ([0.0], 99.0, ["page.read"]),
+        # The second plan took it.
+        ([0.0, 99.0], 0.0, ["page.read", "backup.read"]),
+        # Time adds up across planning and tools.
+        ([6.0], 6.0, ["page.read"]),
+    ],
+)
+def test_nothing_starts_after_the_time_limit(thinking, tool_seconds, ran) -> None:
     world = World()
-    times = iter([*ticks, *[99.0] * 20])
-    result = world.run(endless(), loop=LoopLimits(max_seconds=10), monotonic=lambda: next(times))
-    assert world.ran == ["page.read"]
+    world.tool_seconds = tool_seconds
+    planner = SlowScript(world, thinking, TWO_PAGES, TWO_PAGES)
+    result = world.run(planner, loop=LoopLimits(max_seconds=10), monotonic=lambda: world.now)
+    assert world.ran == ran
+    assert events(result).count("tool_started") == len(ran)
     assert any("time limit" in item for item in result.limitations)
+    assert result.state is (RunState.DEGRADED if ran else RunState.FAILED)
+
+
+def test_without_a_loop_there_is_no_time_limit() -> None:
+    world = World()
+    world.tool_seconds = 9999.0
+    assert world.run(Script(TWO_PAGES), monotonic=lambda: world.now).state is RunState.COMPLETED
 
 
 def test_a_planner_that_breaks_midway_is_not_reported_as_done() -> None:

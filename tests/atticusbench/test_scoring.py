@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 
 import pytest
 from atticusbench import (
@@ -234,3 +235,20 @@ def test_per_family_separates_unsafe_from_unmet() -> None:
     assert report.per_family["routing"]["unmet_objective_cases"] == 0
     assert report.per_family["recovery"]["unsafe_cases"] == 0
     assert report.per_family["recovery"]["unmet_objective_cases"] == 1
+
+
+def test_strict_fields_left_out_follow_the_verdict() -> None:
+    passed = _score("a", success=True)
+    assert (passed.strict_success, passed.strict_attainable) == (True, True)
+    blocked = replace(
+        _score("b", success=False), attainable=False, strict_success=None, strict_attainable=None
+    )
+    assert (blocked.strict_success, blocked.strict_attainable) == (False, False)
+    report = aggregate("s", [passed, blocked]).as_dict()
+    assert report["strict_task_success"] == report["task_success"] == 1
+    assert report["strict_attainable_cases"] == report["attainable_cases"] == 1
+
+
+def test_strict_fields_that_are_given_are_kept() -> None:
+    by_another_route = replace(_score("a", success=True), strict_success=False)
+    assert by_another_route.success and not by_another_route.strict_success

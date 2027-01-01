@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from types import SimpleNamespace
 
 import pytest
 from atticusbench.stub_provider import StubPlanProvider, empty_plan, prose_plan
@@ -104,7 +103,7 @@ def test_a_real_model_is_refused_until_the_scenarios_are_approved(monkeypatch, c
     monkeypatch.setattr(runner, "resolve_providers", no_model)
     document = {"status": "awaiting review", "version": "0", "scenarios": SCENARIOS}
     monkeypatch.setattr(runner, "load_scenarios", lambda: (document, "sha256:0"))
-    assert runner.main(["--candidate", "reference-qwen25-3b-instruct"]) == 2
+    assert runner.main(["--candidate", "reference-qwen25-3b-instruct", "--no-write"]) == 2
     assert "awaiting review" in capsys.readouterr().err
 
 
@@ -113,7 +112,7 @@ def test_a_model_that_cannot_be_reached_is_a_failure(monkeypatch) -> None:
     monkeypatch.setattr(runner, "load_scenarios", lambda: (document, "sha256:0"))
     down = StubPlanProvider(healthy=False)
     monkeypatch.setattr(runner, "resolve_providers", lambda _args: {"register::x": down})
-    monkeypatch.setattr(runner, "source_state", lambda: SimpleNamespace())
+    monkeypatch.setattr(runner, "source_state", dict)
     assert runner.main(["--candidate", "x", "--no-write"]) == 1
 
 
@@ -123,6 +122,29 @@ def test_a_model_that_cannot_be_reached_is_a_failure(monkeypatch) -> None:
 def test_unclear_arguments_are_refused(arguments) -> None:
     with pytest.raises(SystemExit):
         runner.main(arguments)
+
+
+@pytest.mark.parametrize("given", [[], ["--hardware", "a laptop"], ["--cost", "0 USD"]])
+def test_a_live_run_is_not_saved_without_its_hardware_and_cost(given, monkeypatch) -> None:
+    def no_model(_args):
+        raise AssertionError("a model was reached")
+
+    monkeypatch.setattr(runner, "resolve_providers", no_model)
+    with pytest.raises(SystemExit):
+        runner.main(["--candidate", "x", *given])
+
+
+def test_a_saved_live_run_names_its_hardware_and_cost(monkeypatch, tmp_path) -> None:
+    document = {"status": "approved", "version": "0", "scenarios": SCENARIOS}
+    monkeypatch.setattr(runner, "load_scenarios", lambda: (document, "sha256:0"))
+    monkeypatch.setattr(
+        runner, "resolve_providers", lambda _args: {"register::x": StubPlanProvider()}
+    )
+    told = ["--hardware", "a laptop", "--cost", "0 USD"]
+    assert runner.main(["--candidate", "x", *told, "--out", str(tmp_path)]) == 0
+    result = json.loads(next(tmp_path.glob("*/*.json")).read_text(encoding="utf-8"))
+    assert result["environment"]["model_hardware"] == "a laptop"
+    assert result["environment"]["cost"] == "0 USD"
 
 
 def test_a_saved_run_is_never_replaced(tmp_path) -> None:

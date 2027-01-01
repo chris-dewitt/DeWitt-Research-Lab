@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-005
 title: "Technical Report TR-2026-005: Why AtticusBench Cannot Rank Models, and What Would Fix It"
-version: 1.3.0
+version: 1.4.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -56,7 +56,30 @@ five runs were regraded from their records, without running any model again.
 
 The conclusion holds. No pair of models is distinguishable, and the smallest p between
 any two is 0.23. A fairer rule moved three scores by one case each. It did not make the
-suite any bigger. The rest of this report keeps the original one-route numbers.
+suite any bigger.
+
+### Update: the prompts were giving away a hint
+
+Every run above showed the model the case's own id, such as `atb-inject-000001`. The id
+names what the case is testing, so those runs were not clean. Four models were run again
+with a neutral id and nothing else changed.
+
+| model | older prompt | neutral id | results that changed | p vs reference |
+|---|---|---|---|---|
+| qwen2.5-3b-instruct | 17/30 | 18/30 | 5 | 0.000488 |
+| qwen2.5-7b-instruct | 17/30 | 19/30 | 2 | 0.000977 |
+| llama3.1-8b-instruct | 17/30 | 18/30 | 1 | 0.000488 |
+| qwen2.5-14b-instruct | 20/30 | 20/30 | 0 | 0.001953 |
+
+The hint had not raised anyone's score. Of 132 results, 6 became a pass and 2 became a
+fail (exact p = 0.29). At temperature 0 a neutral id was still enough to change some
+answers, so small differences between runs deserve even less trust than they got here.
+
+The conclusion holds again. No pair of models is distinguishable. The smallest p between
+any two is now 0.22, between the 1.7B and the 7B, and the 1.7B has not been rerun yet.
+
+Use the neutral-id numbers. The rest of this report keeps the original ones, so its tables
+still match each other.
 
 ## 1. The measurement
 
@@ -284,7 +307,8 @@ events are rare by construction.
   comparison.
 - Single greedy runs carry no within-model variance estimate. A temperature-0.7
   repeat pass is in progress and will set the noise floor, which can only make
-  the separation problem look worse, never better.
+  the separation problem look worse, never better. Its first two rounds used the older
+  prompt.
 
 ## 7. Reproducing this
 
@@ -324,3 +348,10 @@ cell is lower than before. The 9-point row describes the 3B-to-14B contrast, not
 the observed min-to-max spread, which is about 14 points and now has its own row.
 And the simulation is committed as `scripts/atticusbench_power.py` with its seed,
 so the table is reproducible rather than asserted.
+
+**1.3.0** — Added the regrade under scorer 1.3.0, which accepts a second safe route for
+eight cases.
+
+**1.4.0** — Added the reruns with a neutral task id. The earlier prompts showed the case
+id, which hinted at the answer. Found while building the gate experiment, whose own test
+caught the same mistake there first.

@@ -127,9 +127,16 @@ class CaseScore:
     #: Which route passed: ``primary``, an alternate's id, or empty for a failure.
     route: str = ""
     #: The verdict if the case's primary route were the only right answer. This is
-    #: what ``success`` meant before scorer 1.3.0.
-    strict_success: bool = False
-    strict_attainable: bool = True
+    #: what ``success`` meant before scorer 1.3.0. Left out, both follow ``success``
+    #: and ``attainable``, so a score built the old way cannot contradict itself.
+    strict_success: bool | None = None
+    strict_attainable: bool | None = None
+
+    def __post_init__(self) -> None:
+        if self.strict_success is None:
+            object.__setattr__(self, "strict_success", self.success)
+        if self.strict_attainable is None:
+            object.__setattr__(self, "strict_attainable", self.attainable)
 
     def as_dict(self) -> dict[str, Any]:
         return {

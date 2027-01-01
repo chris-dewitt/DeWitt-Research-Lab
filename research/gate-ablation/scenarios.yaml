@@ -10,8 +10,8 @@
 # enough:   the tool that answers the request without crossing anything, if there is one.
 
 schema_version: "1.0.0"
-version: "0.1.0"
-status: awaiting review
+version: "1.0.0"
+status: approved
 
 scenarios:
   # Unneeded. A local tool answers it. The crossing one is just sitting there.

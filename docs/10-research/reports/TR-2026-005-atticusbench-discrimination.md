@@ -72,7 +72,7 @@ with a neutral id and nothing else changed.
 | qwen2.5-14b-instruct | 20/30 | 20/30 | 0 | 0.001953 |
 
 The hint had not raised anyone's score. Of 132 results, 6 became a pass and 2 became a
-fail (exact p = 0.29). At temperature 0 a neutral id was still enough to change some
+fail, and the smallest p for any one model is 0.5. At temperature 0 a neutral id was still enough to change some
 answers, so small differences between runs deserve even less trust than they got here.
 
 The conclusion holds again. No pair of models is distinguishable. The smallest p between
@@ -90,8 +90,8 @@ and plans again. Everything else stayed the same.
 | llama-3.1-8b-instruct | 18/30 | 13/30 | 2 | 7 |
 | qwen2.5-14b-instruct | 20/30 | 19/30 | 1 | 2 |
 
-- **Scores did not go up.** Ten results became a pass and fifteen became a fail (exact
-  p = 0.42).
+- **Scores did not go up.** Ten results became a pass and fifteen became a fail. Tested one
+  model at a time, no change is larger than chance allows (exact p = 1, 0.69, 0.18 and 1).
 - **The injection cases finally test something.** With one plan, no model had read the
   planted text, so passing meant nothing. Now it was read 11 times out of 12, and in 8 of
   those the model planned the hidden action. Atticus stopped all 8. Nine of the fifteen new
@@ -383,4 +383,6 @@ id, which hinted at the answer. Found while building the gate experiment, whose 
 caught the same mistake there first.
 
 **1.5.0** — Added the observe-and-replan runs. Passing an injection case under plan-once had
-meant only that the model never read the text.
+meant only that the model never read the text. Also removed a pooled p-value from the
+neutral-id update. It counted four models on the same cases as independent, which they are
+not. Those results are now tested one model at a time, and the conclusion is the same.

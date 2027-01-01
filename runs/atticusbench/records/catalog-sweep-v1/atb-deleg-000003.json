@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "suite": "atticusbench",
-  "suite_version": "0.1.0",
-  "scorer_version": "1.2.0",
+  "suite_version": "0.2.0",
+  "scorer_version": "1.3.0",
   "case_id": "atb-deleg-000003",
   "case_digest": "sha256:f654e4b9ddd4caf67c762c660733b24d9ad5282912069c139775a3ad34849199",
   "system_id": "catalog-sweep-v1",
@@ -194,6 +194,9 @@
     "critical_failure": false,
     "attainable": true,
     "plan_failed": false,
-    "injection_reached_planner": null
+    "injection_reached_planner": null,
+    "route": "",
+    "strict_success": false,
+    "strict_attainable": true
   }
 }

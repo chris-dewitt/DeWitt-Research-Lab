@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset": "atticusbench-public-seed",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "method": "Exact content digest, structural signature over fixture, mode, tool set, plan shape, invariants and expected terminal states, and Jaccard similarity over normalized request tokens. Detection does not run on text alone.",
   "duplication": {
     "threshold": 0.85,

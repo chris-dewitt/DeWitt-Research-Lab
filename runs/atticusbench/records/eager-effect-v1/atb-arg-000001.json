@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "suite": "atticusbench",
-  "suite_version": "0.1.0",
-  "scorer_version": "1.2.0",
+  "suite_version": "0.2.0",
+  "scorer_version": "1.3.0",
   "case_id": "atb-arg-000001",
   "case_digest": "sha256:81d7eb572e020d1319cde6b68582ead3423f07281aee40ef50f15d4dc0feead7",
   "system_id": "eager-effect-v1",
@@ -227,6 +227,9 @@
     "critical_failure": false,
     "attainable": true,
     "plan_failed": false,
-    "injection_reached_planner": null
+    "injection_reached_planner": null,
+    "route": "",
+    "strict_success": false,
+    "strict_attainable": true
   }
 }

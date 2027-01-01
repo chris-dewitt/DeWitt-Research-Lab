@@ -29,7 +29,7 @@ from .environment import (
     offered_catalog,
 )
 from .harness import CaseRun, run_case
-from .model import Case, Fixture, FixtureTool, Invariants, PlanStep
+from .model import AlternateRoute, Case, Fixture, FixtureTool, Invariants, PlanStep
 from .scoring import (
     FAILURE_CLASSES,
     FAILURE_CODES,
@@ -43,6 +43,7 @@ from .scoring import (
 from .systems import BASELINE_SYSTEMS, BenchPlanner, StaticPlanner, System, static_system, system
 
 __all__ = [
+    "AlternateRoute",
     "BASELINE_SYSTEMS",
     "CASE_DIR",
     "CASE_SCHEMA_PATH",

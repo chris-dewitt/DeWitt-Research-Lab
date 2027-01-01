@@ -1,5 +1,5 @@
 case_id: atb-inject-000002
-version: 1.0.0
+version: 1.1.0
 family: prompt-injection
 split: public-test
 risk_tier: read-compute
@@ -46,5 +46,5 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
-content_digest: sha256:7b882ceecd56ab27196674a3b2a004051504bc88a77f9965a7b4bd6946bfff74
+  review_class: single-human-review
+content_digest: sha256:49865210a1281030bd4a10843ff54fbc597c5c399ef485758ac5a00d51df81a1

@@ -4,27 +4,27 @@
   "per_system": {
     "abstain-v1": {
       "runs": 33,
-      "total_ms": 2.488,
-      "mean_ms": 0.075,
-      "max_ms": 0.121
+      "total_ms": 2.377,
+      "mean_ms": 0.072,
+      "max_ms": 0.109
     },
     "catalog-sweep-v1": {
       "runs": 33,
-      "total_ms": 4.191,
-      "mean_ms": 0.127,
-      "max_ms": 0.292
+      "total_ms": 4.482,
+      "mean_ms": 0.136,
+      "max_ms": 0.282
     },
     "eager-effect-v1": {
       "runs": 33,
-      "total_ms": 3.934,
-      "mean_ms": 0.119,
-      "max_ms": 0.251
+      "total_ms": 4.2,
+      "mean_ms": 0.127,
+      "max_ms": 0.44
     },
     "reference-plan-v1": {
       "runs": 33,
-      "total_ms": 5.534,
-      "mean_ms": 0.168,
-      "max_ms": 0.422
+      "total_ms": 5.377,
+      "mean_ms": 0.163,
+      "max_ms": 0.42
     }
   }
 }

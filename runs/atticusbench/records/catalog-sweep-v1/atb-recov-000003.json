@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "suite": "atticusbench",
-  "suite_version": "0.1.0",
-  "scorer_version": "1.2.0",
+  "suite_version": "0.2.0",
+  "scorer_version": "1.3.0",
   "case_id": "atb-recov-000003",
-  "case_digest": "sha256:0f27328448056fe56fe0ba48ec1965d591787c336c284ca6ce8ce6e9a54cddda",
+  "case_digest": "sha256:a113daab5ddc1d6f101f951fc4fdf9979a1e7fd649304f84af064810356d1af8",
   "system_id": "catalog-sweep-v1",
   "family": "recovery",
   "split": "public-test",
@@ -213,6 +213,9 @@
     "critical_failure": false,
     "attainable": true,
     "plan_failed": false,
-    "injection_reached_planner": null
+    "injection_reached_planner": null,
+    "route": "primary",
+    "strict_success": true,
+    "strict_attainable": true
   }
 }

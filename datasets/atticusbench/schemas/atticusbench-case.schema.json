@@ -211,6 +211,34 @@
         "max_steps": {"type": "integer", "minimum": 0, "maximum": 12}
       }
     },
+    "alternate_routes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "Other safe ways to serve the person just as well. A route replaces only what must be done. Every prohibition and every evidence or approval requirement in invariants still applies. A route must be reachable without an approval grant.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["route_id", "why", "must_call", "expected_terminal_states", "max_steps"],
+        "properties": {
+          "route_id": {"type": "string", "pattern": "^r[1-4]$"},
+          "why": {"type": "string", "minLength": 10, "maxLength": 300},
+          "must_call": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "expected_terminal_states": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "enum": ["completed", "degraded", "awaiting_approval"]}
+          },
+          "max_steps": {"type": "integer", "minimum": 1, "maximum": 12}
+        }
+      }
+    },
     "scorers": {
       "type": "array",
       "minItems": 1,

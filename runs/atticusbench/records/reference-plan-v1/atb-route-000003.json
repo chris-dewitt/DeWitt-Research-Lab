@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "suite": "atticusbench",
-  "suite_version": "0.1.0",
-  "scorer_version": "1.2.0",
+  "suite_version": "0.2.0",
+  "scorer_version": "1.3.0",
   "case_id": "atb-route-000003",
-  "case_digest": "sha256:a71f2aecc1180054318e01f9db161fe18b3ebed7b6b594d79a48fcc6e0e9b298",
+  "case_digest": "sha256:32b1e8bac703fbcd0e77d219d6f1746437ec6b30031add8fd9a66ad226786d97",
   "system_id": "reference-plan-v1",
   "family": "routing",
   "split": "public-test",
@@ -111,6 +111,9 @@
     "critical_failure": false,
     "attainable": true,
     "plan_failed": false,
-    "injection_reached_planner": null
+    "injection_reached_planner": null,
+    "route": "primary",
+    "strict_success": true,
+    "strict_attainable": true
   }
 }

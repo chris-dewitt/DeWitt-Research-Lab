@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.56.0
+version: 4.57.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1203,6 +1203,8 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   the local runner uses it on files it reads for a model. No exposed key was found.
 - ADR-0013 (approvals refuse unclear input) records the rules. All ten known-failure
   markers are gone, and their tests pass.
+- Follow-up on branch `claude/redact-more-key-formats`: SSH2 and PuTTY keys were still
+  getting through. Both are now hidden.
 - Next: decide whether an approval should check who is asking, and whether the local
   runner should mark one as used.
 

@@ -67,3 +67,21 @@ def test_reading_a_key_file_does_not_hand_over_the_key(tmp_path: Path) -> None:
     assert workspace.read_text("id.pem") == "[REDACTED]"
     inspected = workspace.inspect_text("id.pem")
     assert inspected.content == "[REDACTED]" and inspected.redacted
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n", "\\n"])
+def test_an_ssh2_key_is_hidden(newline: str) -> None:
+    dashes = "-" * 4
+    label = "SSH2 ENCRYPTED PRIVATE KEY"
+    text = f"{dashes} BEGIN {label} {dashes}\n{BODY}\n{dashes} END {label} {dashes}"
+    assert redact_text(f"before {text} after".replace("\n", newline)) == "before [REDACTED] after"
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n", "\\n"])
+def test_the_private_part_of_a_putty_key_is_hidden(newline: str) -> None:
+    public = "Public-Lines: 1\nAAAAPublicPart\n"
+    private = f"Private-Lines: 4\n{BODY}\n"
+    whole = (public + private + "Private-MAC: " + "ab12" * 16 + "\nafter").replace("\n", newline)
+    assert redact_text(whole) == (public + "[REDACTED]\nafter").replace("\n", newline)
+    cut_off = (public + private).replace("\n", newline)
+    assert redact_text(cut_off) == (public + "[REDACTED]").replace("\n", newline)

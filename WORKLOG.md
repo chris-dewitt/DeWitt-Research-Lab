@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.59.0
+version: 4.60.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,14 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-070: the newer work on agent permissions
+
+- DRL-070 is the related-work review. This adds the 2025 and 2026 papers on agent permissions
+  and approval. Branch: `claude/permission-related-work`.
+- It narrows the paper. Others have already shown that models overstep. What we can add is the
+  same plans compared under different approval rules.
+- Next: read the cited papers in full before the paper uses them.
 
 ## 2027-01-01 — DRL-060: stop giving models a hint
 

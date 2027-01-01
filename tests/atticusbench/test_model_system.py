@@ -748,3 +748,59 @@ def test_a_run_reports_the_tree_it_started_from(monkeypatch, tmp_path, dirty_bef
         environment = json.loads(path.read_text(encoding="utf-8"))["environment"]
         assert environment["code_commit"] == "abc123"
         assert environment["working_tree_dirty"] is dirty_before
+
+
+def test_an_ad_hoc_run_records_the_runtime_that_actually_served_it() -> None:
+    """--base-url accepts any OpenAI-compatible server, not only Ollama.
+
+    llama.cpp, vLLM and a hosted router all speak the same protocol, so a
+    manifest that always says "ollama" states something the run cannot
+    support. The runtime the caller names must reach both the disclosure and
+    the revision label.
+    """
+
+    import scripts.run_atticusbench_models as runner
+
+    default = runner.ad_hoc_provider(
+        "some-tag", "http://127.0.0.1:11434/v1", stall_timeout=30.0
+    )
+    disclosed = default.identity.disclosure()
+    assert disclosed["runtime"] == "ollama"
+    assert disclosed["revision"] == "ollama:some-tag"
+
+    served = runner.ad_hoc_provider(
+        "some-tag", "http://127.0.0.1:8000/v1", stall_timeout=30.0, runtime="llama.cpp"
+    )
+    disclosed = served.identity.disclosure()
+    assert disclosed["runtime"] == "llama.cpp"
+    assert disclosed["revision"] == "llama.cpp:some-tag"
+
+    # an unregistered tag still carries no license evidence, whatever served it
+    assert disclosed["license_label"] == "unknown"
+
+
+def test_an_ad_hoc_run_records_the_quantization_when_the_caller_knows_it() -> None:
+    """A Q4 weight file is not the model its name suggests.
+
+    The register records quantization for its own candidates because a score
+    from a quantized file is not a score for the full-precision model. An
+    ad-hoc tag must be able to say the same. The endpoint cannot be asked, so
+    unknown stays unknown unless the caller states it -- it is never guessed
+    from the tag.
+    """
+
+    import scripts.run_atticusbench_models as runner
+
+    unstated = runner.ad_hoc_provider(
+        "some-tag", "http://127.0.0.1:8000/v1", stall_timeout=30.0
+    )
+    assert unstated.identity.disclosure()["quantization"] is None
+
+    stated = runner.ad_hoc_provider(
+        "some-tag",
+        "http://127.0.0.1:8000/v1",
+        stall_timeout=30.0,
+        runtime="llama.cpp",
+        quantization="Q4_K_M",
+    )
+    assert stated.identity.disclosure()["quantization"] == "Q4_K_M"

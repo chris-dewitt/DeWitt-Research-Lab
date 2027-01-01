@@ -1,10 +1,10 @@
 ---
 document_id: DRL-RES-003
 title: "Publication and Replication Pipeline"
-version: 2.4.0
+version: 2.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-25
+last_updated: 2027-01-01
 ---
 
 
@@ -24,7 +24,9 @@ A public paper package includes document source/PDF or web version, citation met
 | ID | Title | Status | Maturity | Path |
 |---|---|---|---|---|
 | TR-2026-001 | Local Integrated Evidence-to-Scenario Workflow | APPROVED FOUNDATION | prototype | `docs/10-research/reports/TR-2026-001-integrated-workflow.md` |
-| TR-2026-002 | Evidence-Gated Model Selection | DRAFT | prototype | `docs/10-research/reports/TR-2026-002-evidence-gated-model-selection.md` |
+| TR-2026-002 | Evidence-Gated Model Selection | APPROVED FOUNDATION | prototype | `docs/10-research/reports/TR-2026-002-evidence-gated-model-selection.md` |
+| TR-2026-003 | An Executable AtticusBench Seed and Four Deterministic Baselines | APPROVED FOUNDATION | prototype | `docs/10-research/reports/TR-2026-003-atticusbench-public-seed-baselines.md` |
+| TR-2026-004 | Belief Parameter Recovery Sweep | APPROVED FOUNDATION | prototype | `docs/10-research/reports/TR-2026-004-belief-parameter-recovery-sweep.md` |
 
 Every report under `docs/10-research/reports/` belongs in this table, whatever
 its status. A working paper that is written but unlisted is invisible to the

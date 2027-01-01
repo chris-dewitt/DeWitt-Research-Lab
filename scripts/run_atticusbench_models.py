@@ -161,20 +161,40 @@ def source_state() -> dict[str, Any]:
     return {"code_commit": repo_commit(), "working_tree_dirty": working_tree_is_dirty()}
 
 
-def ad_hoc_provider(tag: str, base_url: str, *, stall_timeout: float) -> ModelProvider:
-    """Build a provider for a model tag that the register does not describe."""
+def ad_hoc_provider(
+    tag: str,
+    base_url: str,
+    *,
+    stall_timeout: float,
+    runtime: str = "ollama",
+    quantization: str | None = None,
+) -> ModelProvider:
+    """Build a provider for a model tag that the register does not describe.
+
+    `--base-url` accepts any OpenAI-compatible server, so the runtime is not
+    always Ollama: llama.cpp, vLLM and a hosted router all speak the same
+    protocol. Recording "ollama" for all of them puts a false claim in the
+    manifest, so the caller states which runtime actually served the tag.
+
+    Quantization is stated the same way, and for the same reason the register
+    records it for its own candidates: a weight file quantized to Q4 is not the
+    model its name suggests, and a score from one is not a score for the other.
+    The endpoint cannot be asked, so it defaults to None -- unknown, stated as
+    unknown -- rather than to a guess from the tag.
+    """
 
     return HttpOpenAICompatibleProvider(
         model=tag,
         base_url=base_url,
         provider_id=f"adhoc::{tag}",
         model_family=f"unregistered:{tag}",
-        revision=f"ollama:{tag}",
+        revision=f"{runtime}:{tag}",
         # An unregistered tag carries no license evidence. Saying "unknown" is
         # the only honest label, and the evidence gate reads this field.
         license_label="unknown",
         open_weight=True,
-        runtime="ollama",
+        runtime=runtime,
+        quantization=quantization,
         stream=True,
         stall_timeout=stall_timeout,
     )
@@ -228,7 +248,11 @@ def resolve_providers(args: argparse.Namespace) -> dict[str, ModelProvider]:
             if warning:
                 print(f"WARNING: {warning}")
             providers[f"model::{tag}"] = ad_hoc_provider(
-                tag, args.base_url, stall_timeout=args.stall_timeout
+                tag,
+                args.base_url,
+                stall_timeout=args.stall_timeout,
+                runtime=args.runtime,
+                quantization=args.quantization,
             )
         return providers
 
@@ -662,8 +686,24 @@ def main(argv: list[str] | None = None) -> int:
         "--model",
         action="append",
         dest="models",
-        help="Ollama tag to measure, repeatable. Skips the register; license is "
+        help="model tag to measure, repeatable. Skips the register; license is "
         "recorded as unknown.",
+    )
+    parser.add_argument(
+        "--quantization",
+        default=None,
+        help="the quantization of the weights actually loaded, such as Q4_K_M, "
+        "recorded in the manifest. The endpoint cannot be asked and the tag is "
+        "not evidence, so this is left unknown unless stated. Applies to "
+        "--model tags only; register candidates declare their own.",
+    )
+    parser.add_argument(
+        "--runtime",
+        default="ollama",
+        help="the server actually behind --base-url, recorded in the manifest "
+        "and in the revision label. Any OpenAI-compatible server works, so this "
+        "is not always ollama: use llama.cpp, vllm, and so on. Applies to "
+        "--model tags only; register candidates carry their own runtime.",
     )
     parser.add_argument(
         "--stub",

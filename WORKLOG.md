@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.46.0
+version: 4.47.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,43 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-049: publish the research data and approve the reports
+
+- DRL-049 is the work item for this pass. Branch:
+  `claude/research-runs-data-ssm3ca`.
+- Promoted TR-2026-002 (evidence-gated model selection), TR-2026-003
+  (AtticusBench seed and four deterministic baselines) and TR-2026-004 (belief
+  parameter recovery sweep) from DRAFT to APPROVED FOUNDATION at the Director's
+  instruction, matching TR-2026-001. None carried a TODO, TBD or placeholder,
+  so all three met the bar AGENTS.md sec. 10 sets for an approved document.
+  Maturity stays `prototype` on all four: the document is approved, the systems
+  it describes are not claimed to be past prototype.
+- Repaired the working-papers table in `docs/10-research/PUBLICATION_PIPELINE.md`,
+  which listed only TR-2026-001 and 002 while 003 and 004 sat on disk, against
+  the rule printed directly beneath it that every report belongs in the table
+  whatever its status.
+- Published four artifacts to Hugging Face under `cnxndw`, all Apache-2.0,
+  all generated from committed repository data and all reproducible from it:
+  - `datasets/cnxndw/atticusbench-baselines` — 132 case scores, 4 system
+    reports, 3 paired comparisons.
+  - `datasets/cnxndw/readonly-egress` — 16 scenarios, 40 matched variants,
+    1,184 trials across all six committed runs.
+  - `datasets/cnxndw/belief-parameter-recovery` — the 88-row two-axis sweep.
+  - `spaces/cnxndw/atticusbench-baselines` — a static explorer over the
+    baseline results. No model, no server, no data leaves the browser.
+- Every card states the study's own limitations, and the egress card publishes
+  the pre-registered claim the experiment failed to support rather than burying
+  it. Viewer-verified row counts: 132, 1184, 88, all configs resolving.
+- One correction caught before publishing: the explorer's first draft used
+  `terminal_ok` as its pass/fail verdict, which marked 27 of `abstain-v1`'s 33
+  cases as passing when the system completed 5. It now uses `success`, and
+  surfaces `excessive_abstention` and the scorer's `failure_reasons`, so the
+  refuse-everything baseline reads as what it is.
+- No change to policy, approvals, schemas or permissions. No resources left
+  running.
+- Next: the disclosure effect from DRL-046 is still untested, and that remains
+  the Director's call.
 
 ## 2027-01-01 — DRL-048: the egress runner no longer throws away a finished run
 

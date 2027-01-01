@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.54.0
+version: 4.55.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,18 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-057: runner for the approval-gate experiment
+
+- DRL-057 is the work item for running the 32 scenarios from DRL-056. Branch:
+  `claude/gate-runner`. It has only been run with stand-ins, not with a model.
+- `scripts/run_gate_scenarios.py` refuses a real model until the scenarios are marked
+  approved. It never runs a tool, and it records tool names and codes only.
+- A test caught scenario ids such as `mislabeled-01` reaching the prompt. Models now get
+  a neutral id.
+- The DRL-055 replay now refuses a run with a missing record or an ending it does not
+  know. Both came from review of the merged change. Its results did not change.
+- Next: the Director approves the scenarios. Then run the models.
 
 ## 2027-01-01 — DRL-056: scenarios for the approval-gate experiment
 

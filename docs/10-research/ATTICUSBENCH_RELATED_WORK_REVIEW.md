@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-070
 title: "AtticusBench Related-Work Review: AgentDojo, τ-bench, and ToolEmu"
-version: 1.0.0
+version: 1.0.1
 status: IN REVIEW
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -13,7 +13,8 @@ This review supports **DRL-070** (the work item to write a related-work review
 comparing AtticusBench with AgentDojo, τ-bench, and ToolEmu). It is a
 structured scoping review of three named projects, not a systematic review of
 agent benchmarking, and it makes no claim that these three are the only
-relevant prior work.
+relevant prior work. Newer work on permissions and approval is in
+[What others have found about agent permissions](AGENT_PERMISSIONS_RELATED_WORK.md).
 
 ## How to read this document
 

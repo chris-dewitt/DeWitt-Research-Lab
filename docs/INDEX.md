@@ -1,7 +1,7 @@
 ---
 document_id: DRL-DOC-002
 title: "Controlled Documentation Index"
-version: 3.8.3
+version: 3.8.4
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -65,6 +65,8 @@ Some older seed documents may remain under unnumbered domain paths for history. 
   that narrowed the program; still `IN REVIEW` pending independent G1.
 - `10-research/CFI_CANDIDATE_DATA_RIGHTS_REGISTER.md` — opening CFI-003 record
   of candidate human datasets. No data acquired; G2 remains closed.
+- `10-research/AGENT_PERMISSIONS_RELATED_WORK.md` — what others have found about agent
+  permissions, and what is left for this project to add
 - `10-research/TR-2026-002_NOVELTY_SCAN.md` — preliminary novelty scan for the
   evidence-gate report.
 - `10-research/CFI_REVALIDATION_2026-08-23.md` — first revalidation pass against

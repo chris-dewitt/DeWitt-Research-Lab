@@ -1,10 +1,10 @@
 ---
 document_id: DRL-TR-2026-004
 title: "Technical Report TR-2026-004: Which Belief Parameters Recover, and Which Are Bounded by the Interval"
-version: 1.0.0
-status: DRAFT
+version: 1.1.0
+status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-18
+last_updated: 2027-01-01
 citation_key: dewitt2026tr004
 maturity: prototype
 ---

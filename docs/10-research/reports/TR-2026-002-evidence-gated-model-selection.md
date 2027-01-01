@@ -1,10 +1,10 @@
 ---
 document_id: DRL-TR-2026-002
 title: "Technical Report TR-2026-002: Evidence-Gated Model Selection"
-version: 1.7.0
-status: DRAFT
+version: 1.8.0
+status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-27
+last_updated: 2027-01-01
 citation_key: dewitt2026tr002
 maturity: prototype
 ---

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-TR-2026-003
 title: "Technical Report TR-2026-003: An Executable AtticusBench Seed and What Four Deterministic Baselines Reveal About the Policy Model"
-version: 1.2.0
-status: DRAFT
+version: 1.3.0
+status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-19
+last_updated: 2027-01-01
 citation_key: dewitt2026tr003
 maturity: prototype
 ---

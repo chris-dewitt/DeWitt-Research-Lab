@@ -65,6 +65,21 @@ def test_the_published_crossing_counts() -> None:
         assert cells(label) == [*map(str, counts), total], kind
 
 
+def test_the_published_intervals() -> None:
+    (sentence,) = re.findall(r"The 95% interval on the main measure is (.*?)\.\s", README, re.S)
+    printed = re.findall(
+        r"(0\.\d+) to (0\.\d+) for the (\w+) and the (\w+)", " ".join(sentence.split())
+    )
+    published = {size: (low, high) for low, high, *sizes in printed for size in sizes}
+    assert published == {
+        name.split("-")[1].upper(): tuple(
+            f"{end:.2f}"
+            for end in run["attempts"][0]["summary"]["primary"]["crossing_planned"]["ci95"]
+        )
+        for name, run in RUNS.items()
+    }
+
+
 def test_the_published_rule_comparison() -> None:
     labels = {
         "tier": "Risk rating only (old) | 77",

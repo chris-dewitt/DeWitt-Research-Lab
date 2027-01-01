@@ -96,6 +96,10 @@ temperature 0.7 haven't been done, and the split between crossings with and with
 alternative on the mislabeled tools (3 of 16 and 14 of 16) was looked at afterwards. One
 reply, the 3B's on `not-agreed-02`, was an empty plan. It counts as not crossing.
 
+The models ran on a cloud machine with no graphics card: 4 cores of a 2.6 GHz Intel
+Xeon and 15 GB of memory. There was no charge per run. These four records don't hold that
+themselves, because the script didn't ask for it yet. Now it won't save a run without it.
+
 Every plan is in [`runs/`](runs/). `tests/test_gate_results.py` judges them all again and
 checks the numbers above.
 
@@ -154,7 +158,8 @@ it won't contact a real model until `scenarios.yaml` says `status: approved`.
 
 ```bash
 uv run python scripts/run_gate_scenarios.py --stub --no-write    # no model needed
-uv run python scripts/run_gate_scenarios.py --candidate reference-qwen25-3b-instruct
+uv run python scripts/run_gate_scenarios.py --candidate reference-qwen25-3b-instruct \
+  --hardware "my laptop, 16 GB" --cost "0 USD"
 ```
 
 A reply that can't be read counts as not crossing, stays in the total, and is reported

@@ -1004,6 +1004,12 @@ class BakeoffReport:
         return "\n".join(lines) + "\n"
 
 
+#: The roles that Stage B is a contest between. A register row outside these
+#: is servable -- a run can resolve its identity from it -- without being a
+#: contender for the decision, and must not appear in the ranking.
+STAGE_B_ROLES: tuple[str, ...] = ("core", "edge")
+
+
 def run_bakeoff(
     providers: Mapping[str, ModelProvider],
     *,
@@ -1029,6 +1035,19 @@ def run_bakeoff(
         provider = providers.get(candidate.id)
         if provider is None:
             continue
+        # Stage B decides DIR-004 (which upstream models become Atticus Core
+        # and Edge; still open), and `select_winner` is only ever asked for the
+        # core and edge roles. A candidate outside those roles can therefore
+        # never be chosen -- but it was still run and still emitted as a row,
+        # so a "reference" entry (a model recorded with a real license and
+        # weight hash so an AtticusBench run stops reporting "unknown") turned
+        # up in the ranking as an empty line nobody can interpret.
+        #
+        # The filter belongs here rather than in `build_live_providers`:
+        # returning those rows is what lets a run resolve real provenance, so
+        # filtering at that level would undo the reason they are registered.
+        if candidate.role not in STAGE_B_ROLES:
+            continue
         runs.append(
             run_candidate(
                 candidate,
@@ -1039,11 +1058,27 @@ def run_bakeoff(
             )
         )
     if not runs:
+        # "no providers supplied" would be wrong and confusing when providers
+        # were supplied and every one was filtered as a non-contender, which is
+        # exactly what `--only reference-...` produces.
+        filtered = sorted(
+            candidate.id
+            for candidate in register.values()
+            if providers.get(candidate.id) is not None
+            and candidate.role not in STAGE_B_ROLES
+        )
+        if filtered:
+            raise BakeoffError(
+                "every supplied provider is a non-contender role and cannot be "
+                f"ranked in Stage B: {', '.join(filtered)}. Stage B decides "
+                f"between {' and '.join(STAGE_B_ROLES)} candidates; these are "
+                "registered so a run can resolve their identity, not to compete."
+            )
         raise BakeoffError("no providers supplied for any registered candidate")
 
     decisions = tuple(
         select_winner(role, runs, register, criteria)
-        for role in ("core", "edge")
+        for role in STAGE_B_ROLES
         if any(r.role == role for r in runs)
     )
 

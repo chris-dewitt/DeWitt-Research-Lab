@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ROOT-AGENTS
 title: "Repository-Wide Agent Operating Contract"
-version: 4.1.0
+version: 4.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-23
+last_updated: 2027-01-01
 ---
 
 
@@ -106,6 +106,8 @@ Agents must not:
 - allow anonymous users to reach private runners;
 - weaken tenant filters or bypass policy for convenience;
 - store donated traces in training-ready data without quarantine and consent validation;
+- write personal matters, private conversations, or the reasons behind a request
+  into files, commit messages, pull requests, or issues. Describe the work only;
 - accept unvalidated tool arguments;
 - disable audit or security controls to make tests pass.
 

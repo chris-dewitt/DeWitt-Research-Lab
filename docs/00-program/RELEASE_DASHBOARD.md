@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-095
 title: "Release Dashboard and Weekly Program Review"
-version: 1.2.0
+version: 1.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2027-01-01
 ---
 
 # Release Dashboard and Weekly Program Review

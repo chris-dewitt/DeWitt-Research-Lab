@@ -1,7 +1,7 @@
 ---
 document_id: DRL-OPS-007
 title: "Local Model Runbook"
-version: 1.4.0
+version: 1.5.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -37,6 +37,8 @@ Those two listings must name the same tags. If they do not, stop and fix the hos
 ## Start it
 
 Serve an OpenAI-compatible endpoint. Ollama, vLLM, LM Studio, and `llama-server` all expose the same `/v1/chat/completions` shape, so the runtime is configuration rather than code.
+
+Workstation default is **Qwen3 1.7B** and **SmolLM3-3B**.
 
 | Role in the register | Pull tag | Size (approx.) | Notes |
 |---|---|---|---|

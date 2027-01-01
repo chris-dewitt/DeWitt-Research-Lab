@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-007
 title: "Foundation Decision Register"
-version: 4.7.0
+version: 4.8.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -14,10 +14,11 @@ last_updated: 2027-01-01
 
 | ID | Decision | Status | Consequence |
 |---|---|---|---|
-| D-001 | DeWitt Research Workshop remains the repository/program name; the public website is titled Christopher Noxon DeWitt | Approved | internal project identity is separated from the personal academic portfolio |
+| D-001 | DeWitt Research Workshop remains the repository/program name; the public website is titled Christopher Noxon DeWitt | Approved | internal project identity is separated from the personal website |
 | D-002 | The workshop is an independent research initiative led by Christopher Noxon DeWitt | Approved | founder-visible, one-person presentation without institutional inflation |
 | D-003 | Atticus is the laboratory's central intelligence and orchestration layer | Approved | specialist systems expose formal tools/contracts |
 | D-004 | Monorepo | Approved | one dependency graph and coordinated release |
+| D-005 | First-class languages: Python, TypeScript, SQL, Bash, Terraform | Approved | tooling |
 | D-006 | Python `uv`, TypeScript `pnpm`, Docker Compose, Terraform | Approved | default developer workflow |
 | D-007 | Google-first cloud; Colab for exploration, Vertex for repeatable training | Approved | infrastructure specs and cost controls |
 | D-008 | Plan Atticus Core and Edge from the beginning | Approved | two deployment profiles, shared benchmark |
@@ -32,6 +33,7 @@ last_updated: 2027-01-01
 | D-017 | Agents work on feature branches and open pull requests | Approved | no direct-to-main work |
 | D-018 | V1 launches as one coordinated public program | Approved | internal RCs, public simultaneous release |
 | D-019 | Visual direction is cream on black, research terminal/workstation/tmux | Approved | design system |
+| D-020 | The public site is written for general readers | Approved | the writing and the work define the hierarchy |
 | D-021 | `www.dewitt-labs.com` is the canonical workshop website and Wix is its V1 publishing platform | Approved | domain, Wix, DNS, editorial, and application integration contract |
 | D-022 | Core interactive DRL applications use first-class DRL subdomains and remain independently deployable/open-source | Approved | Wix is a front door, not the sole runtime |
 | D-023 | DRL remains an honest one-person independent initiative until its legal or contributor status actually changes | Approved | no fictional staff, corporate status, accreditation, or scale |
@@ -40,6 +42,7 @@ last_updated: 2027-01-01
 | D-026 | Google Cloud is the reference production architecture and Azure is an optional portable deployment profile | Approved | local/open contracts must not depend exclusively on either cloud |
 | D-027 | `DIRECTORS_MEMO.md` is the mandatory living escalation and decision ledger | Approved | agents update it rather than silently assuming material decisions |
 | D-028 | GitHub issues, milestones, CI, agent sequencing, and a 90-day plan ship with the foundation | Approved | repository can move directly from upload to execution |
+| D-029 | The public website is Chris DeWitt's personal site, not an institution's | Approved | research, reports, replays, and software appear there as his work |
 | D-030 | Computational Finance of Intelligence is the approved three-paper academic research program; Belief Diffusion is its shared methods bridge | Approved | Mission 15 uses `docs/10-research/COMPUTATIONAL_FINANCE_OF_INTELLIGENCE.md` for agent task order, research gates, and evidence expectations |
 | D-031 | `chris-dewitt/DeWitt-Research-Lab` is the permanent Director-owned repository, without GitHub branch protection or rulesets | Approved; private clause superseded by RES-024 | GitHub does not enforce the repository operating contract; branches, review, tests, and handoffs remain mandatory policy. The repository is now public |
 | D-032 | ~~Sanitized portfolio evidence is published through the separate public deployment mirror `chris-dewitt/dewitt-research-artifacts`~~ | Superseded | RES-024 publishes the authoritative repository itself; there is no private/public boundary left to police. ADR-0009 is SUPERSEDED and the mirror is retired |

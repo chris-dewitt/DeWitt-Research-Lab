@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OSS-020
 title: "V1 Open Source Showcase and Public Demonstration"
-version: 3.2.0
+version: 3.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 # V1 Open Source Showcase and Public Demonstration

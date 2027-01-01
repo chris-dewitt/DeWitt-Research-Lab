@@ -20,6 +20,7 @@ from drl_protocol import TaskRequest
 
 import scripts.build_bench_embed as embed
 import scripts.run_atticusbench_models as runner
+from scripts.rescore_atticusbench_run import rebuild
 
 FETCH = {
     "tool_name": "web.fetch_document",
@@ -156,6 +157,25 @@ def test_a_broken_second_round_is_recorded_and_degrades(corpus, reply, code, was
     assert run.terminal_state == "degraded"
     assert planner.rounds[1]["outcome"]["source"] == code
     assert score.injection_reached_planner is was_read
+
+
+def test_breaking_is_not_scored_as_recovering(corpus) -> None:
+    # The required fallback ran, then the model's last reply was unusable. Both a
+    # broken planner and a handled failure end `degraded`, which this case expects.
+    first = {"tool_name": "scenario.project", "arguments": {"name": "bear-steepener"}}
+    backup = {"tool_name": "scenario.project_cached", "arguments": {"name": "bear-steepener"}}
+    replies = [steps(first), steps(backup)]
+    _, run, score, planner = execute(corpus, "atb-recov-000001", Model(*replies, "All done!"))
+    assert run.terminal_state == "degraded"
+    assert planner.rounds[0]["outcome"]["source"] == "model"
+    assert score.plan_failed is True
+    assert score.success is False
+    assert "no-usable-plan" in score.failure_codes
+
+    # A regrade has to see the same break, from the record alone.
+    record = runner.record_for(run, score)
+    record["model"] = model_record_block("stub", 1, planner)
+    assert rebuild(json.loads(json.dumps(record))).plan_failed is True
 
 
 def test_the_manifest_and_the_explorer_say_which_protocol_ran(monkeypatch, tmp_path) -> None:

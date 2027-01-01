@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.51.0
+version: 4.52.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1215,6 +1215,10 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Found on the way: the shared redactor missed bearer tokens. Fixed here.
 - Next: rerun the four published models with the loop and update TR-2026-005, the
   report on what this benchmark can tell apart.
+- Review fixes after the merge, branch `claude/loop-review-fixes`. The time limit now
+  starts before the first plan and is checked before every tool call. An unusable reply
+  in any round counts as a planning failure, so breaking no longer scores as recovering.
+  No looped run had been made on the earlier code.
 
 ## 2027-01-01 — DRL-051: say who wrote the benchmark
 

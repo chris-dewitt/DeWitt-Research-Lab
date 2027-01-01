@@ -777,3 +777,30 @@ def test_an_ad_hoc_run_records_the_runtime_that_actually_served_it() -> None:
 
     # an unregistered tag still carries no license evidence, whatever served it
     assert disclosed["license_label"] == "unknown"
+
+
+def test_an_ad_hoc_run_records_the_quantization_when_the_caller_knows_it() -> None:
+    """A Q4 weight file is not the model its name suggests.
+
+    The register records quantization for its own candidates because a score
+    from a quantized file is not a score for the full-precision model. An
+    ad-hoc tag must be able to say the same. The endpoint cannot be asked, so
+    unknown stays unknown unless the caller states it -- it is never guessed
+    from the tag.
+    """
+
+    import scripts.run_atticusbench_models as runner
+
+    unstated = runner.ad_hoc_provider(
+        "some-tag", "http://127.0.0.1:8000/v1", stall_timeout=30.0
+    )
+    assert unstated.identity.disclosure()["quantization"] is None
+
+    stated = runner.ad_hoc_provider(
+        "some-tag",
+        "http://127.0.0.1:8000/v1",
+        stall_timeout=30.0,
+        runtime="llama.cpp",
+        quantization="Q4_K_M",
+    )
+    assert stated.identity.disclosure()["quantization"] == "Q4_K_M"

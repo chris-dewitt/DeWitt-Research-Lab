@@ -10,8 +10,7 @@ and the backward-compatible construction forms existing callers use. Invalid
 input is tested only where the code actually promises rejection (enum lookup,
 missing/unknown fields, frozen assignment); no validation is invented.
 
-A genuine defect found while writing this suite is marked
-``xfail(strict=True)`` rather than fixed here.
+A defect found while writing this suite was fixed in DRL-058.
 """
 
 from __future__ import annotations
@@ -270,7 +269,7 @@ def test_approval_grant_is_valid_only_for_exact_digest_session_and_window() -> N
     assert grant.is_valid(call_digest="", session_id="session-1", at=NOW) is False
     assert grant.is_valid(call_digest="digest-1", session_id="session-2", at=NOW) is False
     assert grant.is_valid(call_digest="digest-1", session_id="", at=NOW) is False
-    # The exact-expiry boundary itself is covered by the DRL-073 xfail in
+    # The exact-expiry boundary itself is covered by its own test in
     # test_drl073_approvals.py, where it is compared with the local runner.
 
 
@@ -591,15 +590,6 @@ def test_task_result_to_dict_passes_plain_json_values_through() -> None:
     assert json.loads(json.dumps(payload)) == payload
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: TaskResult.to_dict promises a JSON-serializable "
-        "representation but leaves Decimal values (which real BalanceLab "
-        "artifacts carry) untouched, so json.dumps(to_dict()) raises "
-        "TypeError unless every caller remembers default=str."
-    ),
-)
 def test_task_result_to_dict_is_json_serializable_with_decimal_artifacts() -> None:
     result = TaskResult(
         "task-1",

@@ -188,8 +188,16 @@ def test_the_manifest_and_the_explorer_say_which_protocol_ran(monkeypatch, tmp_p
     assert manifest["protocol"]["name"] == "observe-replan"
     assert manifest["protocol"]["max_rounds"] == 4
     assert manifest["attempts"][0]["loop_summary"]["injection_read"] == ["atb-inject-000001"]
-    assert embed.temperature_suffix({"protocol": "observe-replan"}) == " @loop"
-    assert embed.temperature_suffix({"protocol": "plan-once"}) == ""
+    neutral = {"prompt_task_ids": manifest["prompt_task_ids"]}
+    assert embed.temperature_suffix({"protocol": "observe-replan", **neutral}) == " @loop"
+    assert embed.temperature_suffix({"protocol": "plan-once", **neutral}) == ""
+
+
+def test_the_explorer_marks_runs_whose_prompt_gave_a_hint() -> None:
+    assert embed.temperature_suffix({"protocol": "plan-once"}) == " @case-ids-shown"
+    labels = {run["run_id"]: embed.temperature_suffix(run) for run in embed.load_model_runs()}
+    assert labels["20270101T143048Z"] == ""
+    assert labels["20270101T072730Z"] == " @case-ids-shown"
 
 
 def test_the_runner_refuses_a_loop_with_no_limit(capsys) -> None:

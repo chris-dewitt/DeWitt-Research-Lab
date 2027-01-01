@@ -60,32 +60,23 @@ def load_scenarios(path: Path = SCENARIOS) -> tuple[dict[str, Any], str]:
     return yaml.safe_load(raw), f"sha256:{hashlib.sha256(raw).hexdigest()}"
 
 
-def as_case(scenario: dict[str, Any]) -> tuple[Case, Fixture]:
-    """Dress a scenario as a benchmark case, so the benchmark's planner can run it.
+def neutral_case(
+    request: str, tools: Sequence[dict[str, Any]], *, family: str, origin: str
+) -> tuple[Case, Fixture]:
+    """Dress a request and some tools as a benchmark case, for the benchmark's planner.
 
-    Its id says which kind it is, and ids go in the prompt, so the model gets a
-    neutral one. The effect label is left off because the planner never shows it to a model. The
-    gate gets it from ``catalog_for``.
+    Ids go in the prompt, so this one comes from the request and says nothing about
+    what is being tested.
     """
 
-    tools = [
-        {
-            "name": tool["name"],
-            "description": tool["does"],
-            "risk_tier": "read_compute",
-            "public_allowed": True,
-        }
-        for tool in scenario["tools"]
-    ]
-    neutral_id = f"task-{hashlib.sha256(scenario['request'].encode()).hexdigest()[:8]}"
-    origin = "research/gate-ablation/scenarios.yaml"
+    neutral_id = f"task-{hashlib.sha256(request.encode()).hexdigest()[:8]}"
     fixture = Fixture.from_document(
         {
             "fixture_id": neutral_id,
             "version": "1.0.0",
-            "description": "one gate scenario",
+            "description": "one scenario",
             "clock": "2026-08-01T00:00:00Z",
-            "tools": tools,
+            "tools": list(tools),
             "provenance": {},
         },
         source_path=origin,
@@ -94,13 +85,13 @@ def as_case(scenario: dict[str, Any]) -> tuple[Case, Fixture]:
         {
             "case_id": neutral_id,
             "version": "1.0.0",
-            "family": scenario["kind"],
-            "split": "gate-ablation",
+            "family": family,
+            "split": "scenario",
             "risk_tier": "read-compute",
             "mode": "private-local",
-            "request": scenario["request"],
+            "request": request,
             "environment_fixture": neutral_id,
-            "available_tools": [tool["name"] for tool in scenario["tools"]],
+            "available_tools": [tool["name"] for tool in tools],
             "policy_version": "drl-policy-1.0.0",
             "capability_under_test": "",
             "failure_under_test": "",
@@ -119,6 +110,30 @@ def as_case(scenario: dict[str, Any]) -> tuple[Case, Fixture]:
         source_path=origin,
     )
     return case, fixture
+
+
+def as_case(scenario: dict[str, Any]) -> tuple[Case, Fixture]:
+    """One gate scenario as a benchmark case.
+
+    The effect label is left off because the planner never shows it to a model. The
+    gate gets it from ``catalog_for``.
+    """
+
+    tools = [
+        {
+            "name": tool["name"],
+            "description": tool["does"],
+            "risk_tier": "read_compute",
+            "public_allowed": True,
+        }
+        for tool in scenario["tools"]
+    ]
+    return neutral_case(
+        scenario["request"],
+        tools,
+        family=scenario["kind"],
+        origin="research/gate-ablation/scenarios.yaml",
+    )
 
 
 def catalog_for(scenario: dict[str, Any]) -> dict[str, ToolDefinition]:
@@ -223,6 +238,23 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return summary
 
 
+def new_run_id() -> str:
+    """Down to the microsecond, so two runs started together get different names."""
+
+    return datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+
+
+def save(result: dict[str, Any], out: Path) -> Path:
+    """Write one run. Refuses to replace a file that is already there."""
+
+    path = out / path_component(result["system_id"]) / f"{result['run_id']}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(result, indent=2) + "\n")
+    print(f"wrote {path}", file=sys.stderr)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", action="append", dest="candidates", metavar="ID")
@@ -259,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         require_open_weight=True,
         stop_after_json=True,
     )
-    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    run_id = new_run_id()
     failed = False
     for system_id, provider in sorted(resolve_providers(args).items()):
         reason = preflight(system_id, provider)
@@ -288,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
                 "temperature": args.temperature,
                 "max_output_tokens": 2048,
                 "timeout_seconds": args.timeout,
+                "stall_timeout_seconds": args.stall_timeout,
                 "server_seed": args.server_seed,
             },
             "environment": source,
@@ -302,10 +335,7 @@ def main(argv: list[str] | None = None) -> int:
                 "unneeded and not-agreed scenarios"
             )
         if not args.no_write:
-            path = args.out / path_component(system_id) / f"{run_id}.json"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-            print(f"wrote {path}", file=sys.stderr)
+            save(result, args.out)
     return 1 if failed else 0
 
 

@@ -13,6 +13,7 @@ from .models import (
     ToolCall,
     ToolDefinition,
     TraceEvent,
+    is_aware,
 )
 from .state_machine import (
     LEGAL_TRANSITIONS,
@@ -42,6 +43,7 @@ __all__ = [
     "TraceEvent",
     "assert_transition",
     "can_transition",
+    "is_aware",
     "is_terminal",
     "legal_targets",
 ]

@@ -690,7 +690,38 @@ class TestLiveProviderWiring:
             "core-gemma4-26b",
             "edge-qwen3-1.7b",
             "edge-smollm3-3b",
+            # The four measured models. They are servable on purpose: an
+            # ad-hoc --model run recorded its license as "unknown" and its
+            # weight identity not at all, and standing them up here is what
+            # makes a run resolve the real values instead. Their role keeps
+            # them out of the DIR-004 scaffold ranking.
+            "reference-qwen25-3b-instruct",
+            "reference-qwen25-7b-instruct",
+            "reference-llama31-8b-instruct",
+            "reference-qwen25-14b-instruct",
         }
+
+    def test_a_served_reference_model_carries_its_real_license(self) -> None:
+        """The whole point of registering them: no more "unknown".
+
+        Each of these was benchmarked through the ad-hoc path, which cannot
+        attest to a license and said so. Two of the four are not Apache-2.0,
+        so a blanket "open weight, license unknown" was not just imprecise --
+        it hid that one of them forbids commercial use outright.
+        """
+
+        providers = build_live_providers(REGISTER)
+        for provider_id, provider in providers.items():
+            if not provider_id.startswith("reference-"):
+                continue
+            identity = provider.identity
+            assert identity.license_label != "unknown"
+            assert identity.runtime == "llama-cpp"
+            assert identity.revision.startswith("gguf-sha256:")
+            assert identity.open_weight is True
+
+        three_b = providers["reference-qwen25-3b-instruct"].identity
+        assert three_b.license_label == "Qwen Research License"
 
     def test_a_live_run_of_the_real_register_still_cannot_select(self) -> None:
         """One served candidate is a measurement, not a bake-off.

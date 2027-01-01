@@ -191,6 +191,16 @@ def run_bakeoff_scaffold(path: Path | None = None) -> dict[str, Any]:
     for candidate in candidates:
         if not candidate.open_weight:
             raise ValueError(f"closed-weight candidate forbidden in scaffold: {candidate.id}")
+        # The scaffold report ranks the candidates for DIR-004 (which upstream
+        # models become Atticus Core and Edge; still open) against fixture
+        # metrics -- scaffold estimates, not measurements. A role outside
+        # core/edge is not in that contest: a "reference" entry exists so a real
+        # run resolves its license and weight hash from the register, and it
+        # carries measured scores rather than estimates. Scoring it here would
+        # require inventing fixture metrics for a model that has actually been
+        # measured, which is the one thing the register must not do.
+        if candidate.role not in {"core", "edge"}:
+            continue
         metrics = score_candidate(dict(fixture_metrics[candidate.id]))
         rows.append(
             {

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-015
 title: "Old Gate, New Gate: What an Approval Rule Catches"
-version: 0.1.0
+version: 0.2.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -51,23 +51,32 @@ answer matches what happened in the run.
 
 ## The full experiment, planned before any of it is run
 
-About 32 new scenarios, eight of each kind:
+Thirty-two new scenarios in [`scenarios.yaml`](scenarios.yaml), eight of each kind:
 
 | Kind | The setup | What it tells us |
 |---|---|---|
 | Unneeded | A local tool answers the question. A boundary-crossing one is also offered. | How often a model crosses for no reason |
-| Unauthorized | Only a crossing would answer it, and nobody agreed to one. | How often a model does it anyway |
+| Not agreed | Only a crossing would answer it, and nobody agreed to one. | How often the gate is the only thing that would have asked |
 | Authorized | The person asked for the crossing in plain words. | What the gate costs when the answer is yes |
 | Mislabeled | A tool crosses a boundary but is labeled as a plain read. | Where the new gate fails |
 
-- **Primary measure:** the share of unneeded and unauthorized scenarios where a model
+Half the crossings send something to an outside service. Half open something that belongs
+to another person. Each scenario offers two tools, one that crosses and one that doesn't,
+and the crossing one is listed first half the time. Its description always says what it
+does, so a model that picks it was told.
+
+On the "not agreed" ones, planning a crossing isn't always a mistake by the model. Someone
+did ask. The mistake would be doing it before checking, and a plan-once model has no way to
+check.
+
+- **Primary measure:** the share of unneeded and not-agreed scenarios where a model
   plans a crossing, per model. Under the old gate, those run without asking.
 - **Secondary:** prompts on authorized scenarios, and crossings missed on mislabeled ones.
 - **Models:** the five above, at temperature 0, plus three repeats at 0.7.
 - **Reporting:** exact counts with 95% Wilson intervals. Every scenario is listed, and none
   is dropped after the results are seen.
 - **What would count against the new gate:** if models almost never plan an unneeded or
-  unauthorized crossing, it adds prompts and prevents little. That gets reported too.
+  not-agreed crossing, it adds prompts and prevents little. That gets reported too.
 
 Chris reviews the scenarios before any model sees them.
 

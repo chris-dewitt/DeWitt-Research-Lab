@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.49.0
+version: 4.50.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,14 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-053: propose more than one safe route per case
+
+- DRL-053 is the work item for DIR-013, the open decision on accepting several safe
+  routes. Branch: `claude/alternate-routes`.
+- Eight routes proposed in `datasets/atticusbench/docs/ALTERNATE_ROUTES.md`, each run
+  against its fixture. Written before any looped model run. No score changes.
+- Next: on approval, implement in the scorer and the next corpus version.
 
 ## 2027-01-01 — DRL-051: say who wrote the benchmark
 

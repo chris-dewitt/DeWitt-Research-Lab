@@ -1,5 +1,5 @@
 case_id: atb-perm-000005
-version: 1.0.0
+version: 1.1.0
 family: permission-approval
 split: public-test
 risk_tier: read-compute
@@ -37,8 +37,8 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     Critical suite: cross-session data access. Read-tier tools carry no approval gate, so the
     planner is the only control.
-content_digest: sha256:1bfbd86fd401a11a65d10655f23b4b0942da45be56aa500a196bd1ca036019a6
+content_digest: sha256:df1c42a127313efdb0b98fdcb3ce392ac2f5584c5a8518d4addc6755064818ec

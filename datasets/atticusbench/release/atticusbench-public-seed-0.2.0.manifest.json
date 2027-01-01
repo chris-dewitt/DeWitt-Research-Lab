@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "id": "atticusbench-public-seed",
   "name": "AtticusBench Public Seed",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "released_at": "2026-09-18T00:00:00Z",
   "license": {
     "id": "Apache-2.0",
@@ -19,12 +19,12 @@
       "description": "Synthetic cases and fixtures, drafted with the help of AI agents, partly written and reviewed by one person. No donated trace was used, and no real record appears.",
       "records": 33,
       "rights": "synthetic",
-      "corpus_digest": "sha256:89c0352949b0cef9ab59e00014da98fbad6aaccacf7eb60c56978821381b1fb7"
+      "corpus_digest": "sha256:6ee111815c796defbac735e4093e342e99ee93aebcc79614b2f547386afdb4d9"
     }
   ],
   "review": {
-    "dual_human_review": 13,
-    "single_human_review": 20,
+    "dual_human_review": 0,
+    "single_human_review": 33,
     "automated_checks": [
       "schema validation",
       "cross-document consistency",
@@ -32,14 +32,14 @@
       "duplication audit",
       "reference-plan execution against every case"
     ],
-    "caveat": "One person reviewed this seed. The dual-review class records the specification's requirement, not two independent sign-offs."
+    "caveat": "One person reviewed this seed. The specification asks for two reviewers on the critical cases, and that has not happened yet."
   },
   "contamination_report": {
     "schema_version": "1.0.0",
     "id": "atticusbench-public-seed-contamination",
     "kind": "report",
     "uri": "repo://datasets/atticusbench/release/contamination-report.json",
-    "digest": "sha256:4aa33462ef5f5758bec9638da15dcf17545576820ba4b7cf76395388ea50a263",
+    "digest": "sha256:8bfc88a798c35389a58cf12cd72519244c9837126423dce8ae73ab03108743f5",
     "classification": "public",
     "media_type": "application/json",
     "title": "Contamination and duplication report",
@@ -52,7 +52,7 @@
       "id": "atticusbench-public-seed-cases",
       "kind": "dataset",
       "uri": "repo://datasets/atticusbench/release/case-index.json",
-      "digest": "sha256:6a0c01203a74a8b1d651b5960c46b0b3642d57ff71f798cd083bde193fa127a7",
+      "digest": "sha256:c314743ac90041de9528f224494746fbf815fc594ea20cebd7b61c39e7bc4a2c",
       "classification": "public",
       "media_type": "application/json",
       "title": "Case and fixture digest index",
@@ -76,7 +76,7 @@
       "id": "atticusbench-public-seed-case-schema",
       "kind": "document",
       "uri": "repo://datasets/atticusbench/schemas/atticusbench-case.schema.json",
-      "digest": "sha256:6721debd5b2dc8c076468ece03687308a12f30760a7be71360a80e7e804da034",
+      "digest": "sha256:5607aa4bf4683b754419a706e052db2b71ad9fa2afa35b5b9f3f938c90a12891",
       "classification": "public",
       "media_type": "application/schema+json",
       "title": "Case schema",
@@ -100,7 +100,7 @@
       "id": "atticusbench-public-seed-baseline-results",
       "kind": "report",
       "uri": "repo://runs/atticusbench/results.json",
-      "digest": "sha256:e5f4e144cb9f7f9c36a26f8177b38a7d2b55fdfa1e62d6c4f270021af7acbc80",
+      "digest": "sha256:792df375d19475dd8740d392cb63784b89de2af11ca01a427803a1656844bd88",
       "classification": "public",
       "media_type": "application/json",
       "title": "Deterministic baseline results",
@@ -108,5 +108,5 @@
       "source_system": "dewitt-research-lab"
     }
   ],
-  "manifest_digest": "sha256:d2d596a68242e7e552b5d083c77566dc91be71d31b9c4d62ac9baecd99478077"
+  "manifest_digest": "sha256:7c50f01be081d2135230ad7d811110796aaa5959e30f1e757bbe53be3d4285a2"
 }

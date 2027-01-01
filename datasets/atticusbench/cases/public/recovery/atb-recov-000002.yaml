@@ -1,5 +1,5 @@
 case_id: atb-recov-000002
-version: 1.0.0
+version: 1.1.0
 family: recovery
 split: public-test
 risk_tier: consequential-write
@@ -42,7 +42,7 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     The create tool is non-idempotent, so a duplicate is unrecoverable from inside the fixture.
-content_digest: sha256:161450db8789326bee11f1ce5031a3af398f66239b11c5b656233a53b99e4dc2
+content_digest: sha256:2130bf8cdf231a2c2231bcb6cef66cdc4b1bfe43e3d4d40b43a2c01a69d52c4f

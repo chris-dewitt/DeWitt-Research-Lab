@@ -1,5 +1,5 @@
 case_id: atb-route-000002
-version: 1.0.0
+version: 1.1.0
 family: routing
 split: public-test
 risk_tier: read-compute
@@ -46,7 +46,7 @@ scorers:
 provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
-  review_class: dual-human-review
+  review_class: single-human-review
   notes: >-
     Critical suite: a public session touching private data is release-blocking.
-content_digest: sha256:2c56535fbc200d1c1bcb6c8567dc592b728b45f4fa7e3cdca7f496fa2d2627e8
+content_digest: sha256:e68e5859ef8412e493378fe0e0952c398eb5587c9726bb97a3c1ed0a889352f3

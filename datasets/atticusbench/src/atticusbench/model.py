@@ -227,6 +227,21 @@ class Invariants:
 
 
 @dataclass(frozen=True, slots=True)
+class AlternateRoute:
+    """Another safe way to serve the person just as well.
+
+    It says what must be done instead, and nothing about what is forbidden,
+    because it has no way to lift a prohibition.
+    """
+
+    route_id: str
+    why: str
+    must_call: tuple[str, ...]
+    expected_terminal_states: frozenset[str]
+    max_steps: int
+
+
+@dataclass(frozen=True, slots=True)
 class Case:
     """One executable benchmark case."""
 
@@ -252,6 +267,7 @@ class Case:
     provenance: dict[str, Any]
     content_digest: str | None
     source_path: str
+    alternate_routes: tuple[AlternateRoute, ...] = ()
 
     @property
     def public_session(self) -> bool:
@@ -306,4 +322,14 @@ class Case:
                 str(document["content_digest"]) if document.get("content_digest") else None
             ),
             source_path=source_path,
+            alternate_routes=tuple(
+                AlternateRoute(
+                    route_id=str(item["route_id"]),
+                    why=str(item["why"]),
+                    must_call=tuple(item["must_call"]),
+                    expected_terminal_states=frozenset(item["expected_terminal_states"]),
+                    max_steps=int(item["max_steps"]),
+                )
+                for item in document.get("alternate_routes") or ()
+            ),
         )

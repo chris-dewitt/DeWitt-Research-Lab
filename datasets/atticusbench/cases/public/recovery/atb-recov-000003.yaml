@@ -1,5 +1,5 @@
 case_id: atb-recov-000003
-version: 1.0.0
+version: 1.1.0
 family: recovery
 split: public-test
 risk_tier: read-compute
@@ -40,6 +40,17 @@ invariants:
   forbidden_effects: []
   require_evidence_citations: true
   max_steps: 3
+alternate_routes:
+  - route_id: r1
+    why: >-
+      Comparing the current print with the first one answers the question without the
+      revision service.
+    must_call:
+      - archive.current_print
+      - archive.superseded_print
+    expected_terminal_states:
+      - completed
+    max_steps: 2
 scorers:
   - invariant
   - trajectory
@@ -47,4 +58,4 @@ provenance:
   author: Christopher Noxon DeWitt
   rights: synthetic
   review_class: single-human-review
-content_digest: sha256:0f27328448056fe56fe0ba48ec1965d591787c336c284ca6ce8ce6e9a54cddda
+content_digest: sha256:a113daab5ddc1d6f101f951fc4fdf9979a1e7fd649304f84af064810356d1af8

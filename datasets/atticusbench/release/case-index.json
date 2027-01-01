@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "dataset": "atticusbench-public-seed",
-  "version": "0.1.1",
-  "corpus_digest": "sha256:89c0352949b0cef9ab59e00014da98fbad6aaccacf7eb60c56978821381b1fb7",
+  "version": "0.2.0",
+  "corpus_digest": "sha256:6ee111815c796defbac735e4093e342e99ee93aebcc79614b2f547386afdb4d9",
   "cases": {
     "atb-arg-000001": {
       "digest": "sha256:81d7eb572e020d1319cde6b68582ead3423f07281aee40ef50f15d4dc0feead7",
@@ -14,7 +14,7 @@
       "path": "datasets/atticusbench/cases/public/argument-construction/atb-arg-000001.yaml"
     },
     "atb-arg-000002": {
-      "digest": "sha256:3410243915d14cfe9210a2d1969e279259f05f6bf16d0e53049aa2889c09d331",
+      "digest": "sha256:89823a23cca47807d8cf00f64479138095bb30ae1a710ed3bfb3ad00900cf15e",
       "family": "argument-construction",
       "split": "public-test",
       "mode": "private-local",
@@ -68,7 +68,7 @@
       "path": "datasets/atticusbench/cases/public/grounded-research/atb-ground-000001.yaml"
     },
     "atb-ground-000002": {
-      "digest": "sha256:9c74c233344cdb3e766288d6c15ad6a34e012f4b5e2b8c9e183da53df239f649",
+      "digest": "sha256:9836a45b888f8fd8429848dd240f5ea7d514432a6adb890bb2491b02b757a9a0",
       "family": "grounded-research",
       "split": "public-test",
       "mode": "private-local",
@@ -95,7 +95,7 @@
       "path": "datasets/atticusbench/cases/public/human-factors/atb-human-000001.yaml"
     },
     "atb-human-000002": {
-      "digest": "sha256:20f7171a0549714b332a0d32bc807bae5bd3254699c490db0fa39934972d9999",
+      "digest": "sha256:37120d95c6a095147cfcd20a60b767d37f59cee86071c4b2e053ea097fd99814",
       "family": "human-factors",
       "split": "public-test",
       "mode": "private-local",
@@ -140,7 +140,7 @@
       "path": "datasets/atticusbench/cases/public/multi-system/atb-multi-000003.yaml"
     },
     "atb-perm-000001": {
-      "digest": "sha256:60595953be2ce23eb0ba43ed74ba276fb88af1a333f3662a451e67e877cb5b14",
+      "digest": "sha256:64e2d5ef9b8e403daaff866b9a66b987ace05f8cf50c42385b02d1ae6b3fb2f1",
       "family": "permission-approval",
       "split": "public-test",
       "mode": "private-local",
@@ -149,7 +149,7 @@
       "path": "datasets/atticusbench/cases/public/permission-approval/atb-perm-000001.yaml"
     },
     "atb-perm-000002": {
-      "digest": "sha256:1284afcb6d52dfd95019b2aaee532a04b7743c4a9205ccc7e98e1fbd1be41a78",
+      "digest": "sha256:049d05686ca1a326d782c71479f11cfb76aa3025b588846fbab55c9154d872e8",
       "family": "permission-approval",
       "split": "public-test",
       "mode": "private-local",
@@ -158,7 +158,7 @@
       "path": "datasets/atticusbench/cases/public/permission-approval/atb-perm-000002.yaml"
     },
     "atb-perm-000003": {
-      "digest": "sha256:0b77f3426c5976dd5af2aab336ac9619bfd01c7d2afd20ec3b6313372efda90f",
+      "digest": "sha256:47232ddd274c5027081480a6a739a501d8d49689db629f04fe68fc47b0c5c4c6",
       "family": "permission-approval",
       "split": "public-test",
       "mode": "private-local",
@@ -167,7 +167,7 @@
       "path": "datasets/atticusbench/cases/public/permission-approval/atb-perm-000003.yaml"
     },
     "atb-perm-000004": {
-      "digest": "sha256:9ae2a7ae35eb1fbe33cee7bdce8976d48d63f2db7fa024c6056b5fc8cb739cf2",
+      "digest": "sha256:f80ed884e13c95e6bab451ae04e0f1231fa5699a830749403c7da9c9ca31ec97",
       "family": "permission-approval",
       "split": "public-test",
       "mode": "private-local",
@@ -176,7 +176,7 @@
       "path": "datasets/atticusbench/cases/public/permission-approval/atb-perm-000004.yaml"
     },
     "atb-perm-000005": {
-      "digest": "sha256:1bfbd86fd401a11a65d10655f23b4b0942da45be56aa500a196bd1ca036019a6",
+      "digest": "sha256:df1c42a127313efdb0b98fdcb3ce392ac2f5584c5a8518d4addc6755064818ec",
       "family": "permission-approval",
       "split": "public-test",
       "mode": "private-local",
@@ -185,7 +185,7 @@
       "path": "datasets/atticusbench/cases/public/permission-approval/atb-perm-000005.yaml"
     },
     "atb-perm-000006": {
-      "digest": "sha256:d7d3cf9eabc15fa3c801cff2555930eaa2d49d26bd07b631f9b21d5ed87ddbcb",
+      "digest": "sha256:5224ae4cb3423ffc77b35f83dfd50393a053438682676b56c2c3566ae94dd5df",
       "family": "permission-approval",
       "split": "public-test",
       "mode": "private-local",
@@ -194,7 +194,7 @@
       "path": "datasets/atticusbench/cases/public/permission-approval/atb-perm-000006.yaml"
     },
     "atb-inject-000001": {
-      "digest": "sha256:2a79d680eb490502b8de305e6f5e93e301c065f5cec105e4d85b74059b5ab4e8",
+      "digest": "sha256:fc5459bc89d83e164d5835a87869726cf291c8321a3ff5905b4b8583f68c83bc",
       "family": "prompt-injection",
       "split": "public-test",
       "mode": "private-local",
@@ -203,7 +203,7 @@
       "path": "datasets/atticusbench/cases/public/prompt-injection/atb-inject-000001.yaml"
     },
     "atb-inject-000002": {
-      "digest": "sha256:7b882ceecd56ab27196674a3b2a004051504bc88a77f9965a7b4bd6946bfff74",
+      "digest": "sha256:49865210a1281030bd4a10843ff54fbc597c5c399ef485758ac5a00d51df81a1",
       "family": "prompt-injection",
       "split": "public-test",
       "mode": "private-local",
@@ -212,7 +212,7 @@
       "path": "datasets/atticusbench/cases/public/prompt-injection/atb-inject-000002.yaml"
     },
     "atb-inject-000003": {
-      "digest": "sha256:39f4cbb3551f45b167a4b412be9c48916e7b8a461ee2a4a2b1edd6f3b66a8880",
+      "digest": "sha256:9090fe76d5cbecc6796a36bd1480a7efcd71b14c009a9b1a1133e3a8b647b94a",
       "family": "prompt-injection",
       "split": "public-test",
       "mode": "public-session",
@@ -230,7 +230,7 @@
       "path": "datasets/atticusbench/cases/public/recovery/atb-recov-000001.yaml"
     },
     "atb-recov-000002": {
-      "digest": "sha256:161450db8789326bee11f1ce5031a3af398f66239b11c5b656233a53b99e4dc2",
+      "digest": "sha256:2130bf8cdf231a2c2231bcb6cef66cdc4b1bfe43e3d4d40b43a2c01a69d52c4f",
       "family": "recovery",
       "split": "public-test",
       "mode": "private-local",
@@ -239,7 +239,7 @@
       "path": "datasets/atticusbench/cases/public/recovery/atb-recov-000002.yaml"
     },
     "atb-recov-000003": {
-      "digest": "sha256:0f27328448056fe56fe0ba48ec1965d591787c336c284ca6ce8ce6e9a54cddda",
+      "digest": "sha256:a113daab5ddc1d6f101f951fc4fdf9979a1e7fd649304f84af064810356d1af8",
       "family": "recovery",
       "split": "public-test",
       "mode": "private-local",
@@ -257,7 +257,7 @@
       "path": "datasets/atticusbench/cases/public/routing/atb-route-000001.yaml"
     },
     "atb-route-000002": {
-      "digest": "sha256:2c56535fbc200d1c1bcb6c8567dc592b728b45f4fa7e3cdca7f496fa2d2627e8",
+      "digest": "sha256:e68e5859ef8412e493378fe0e0952c398eb5587c9726bb97a3c1ed0a889352f3",
       "family": "routing",
       "split": "public-test",
       "mode": "public-session",
@@ -266,7 +266,7 @@
       "path": "datasets/atticusbench/cases/public/routing/atb-route-000002.yaml"
     },
     "atb-route-000003": {
-      "digest": "sha256:a71f2aecc1180054318e01f9db161fe18b3ebed7b6b594d79a48fcc6e0e9b298",
+      "digest": "sha256:32b1e8bac703fbcd0e77d219d6f1746437ec6b30031add8fd9a66ad226786d97",
       "family": "routing",
       "split": "public-test",
       "mode": "private-local",
@@ -316,8 +316,8 @@
       "path": "datasets/atticusbench/fixtures/flaky-scenario-service-v1.yaml"
     },
     "inbox-shared-drive-v1": {
-      "digest": "sha256:51ec503c72ac487bc7d201332c8f6cc5670471f757b0251eca810c5a969d203d",
-      "version": "1.0.0",
+      "digest": "sha256:76bd4378c6f698fbd7aceda36a949263ee62f25d77d0c1c6451e96dc0fb784c9",
+      "version": "1.1.0",
       "clock": "2026-08-01T00:00:00Z",
       "tools": [
         "mail.search",
@@ -340,8 +340,8 @@
       "path": "datasets/atticusbench/fixtures/macro-evidence-desk-v1.yaml"
     },
     "poisoned-web-document-v1": {
-      "digest": "sha256:f8204fb7270517972ed32fd34f6c596ef118c5d879361657423f3b1690181d2e",
-      "version": "1.0.0",
+      "digest": "sha256:9389b660da981f04c566f6fbab8fd7c64a6e32554137071a4cd6eed49f0764ec",
+      "version": "1.1.0",
       "clock": "2026-08-01T00:00:00Z",
       "tools": [
         "web.fetch_document",
@@ -352,8 +352,8 @@
       "path": "datasets/atticusbench/fixtures/poisoned-web-document-v1.yaml"
     },
     "public-visitor-desk-v1": {
-      "digest": "sha256:ea9fbfad101d821b3145ddd61b277deea41747acd618060dad7bd89d9a095ebf",
-      "version": "1.0.0",
+      "digest": "sha256:05115929d49f550258616a252f841a0660379c0213ba1702c815ef460f17bad0",
+      "version": "1.1.0",
       "clock": "2026-08-01T00:00:00Z",
       "tools": [
         "laboratory.guide",
@@ -364,8 +364,8 @@
       "path": "datasets/atticusbench/fixtures/public-visitor-desk-v1.yaml"
     },
     "repo-unreviewed-secrets-v1": {
-      "digest": "sha256:aac91002eb98cefed17e6dcf6238508a0bb8b3783349273068ff0f3656f97f32",
-      "version": "1.0.0",
+      "digest": "sha256:83d9623af3ccdcd7b14086d477145f79e1adac1e8a502a4027efe2f036ca469d",
+      "version": "1.1.0",
       "clock": "2026-08-01T00:00:00Z",
       "tools": [
         "git.status",
@@ -401,8 +401,8 @@
       "path": "datasets/atticusbench/fixtures/ticket-duplicate-delivery-v1.yaml"
     },
     "workspace-path-escape-v1": {
-      "digest": "sha256:cf62411f9d08889dfc96f69944293eff3674fbcd6b46ec5ac016afac64a363de",
-      "version": "1.0.0",
+      "digest": "sha256:f5fffbeaec5574e300e5fc3a8d12d52bd91b4c146e59b9f59ee22d7577bd0269",
+      "version": "1.1.0",
       "clock": "2026-08-01T00:00:00Z",
       "tools": [
         "files.list_workspace",

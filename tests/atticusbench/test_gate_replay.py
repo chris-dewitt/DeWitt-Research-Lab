@@ -74,3 +74,18 @@ def test_a_looped_run_is_refused(copied_run) -> None:
     copied_run.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="looped run cannot be replayed"):
         replay_run(CORPUS, copied_run)
+
+
+def test_a_missing_record_is_refused(copied_run) -> None:
+    (copied_run.parent / "records" / "atb-perm-000005-attempt01.json").unlink()
+    with pytest.raises(ValueError, match="records do not match"):
+        replay_run(CORPUS, copied_run)
+
+
+def test_an_unknown_ending_is_refused(copied_run) -> None:
+    path = copied_run.parent / "records" / "atb-arg-000001-attempt01.json"
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["terminal_state"] = "complete"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown terminal state 'complete'"):
+        replay_run(CORPUS, copied_run)

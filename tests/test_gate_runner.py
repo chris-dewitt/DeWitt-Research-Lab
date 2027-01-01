@@ -1,0 +1,124 @@
+"""The gate runner measures plans, and it must not flatter a model or a gate."""
+
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+
+import pytest
+from atticusbench.stub_provider import StubPlanProvider, empty_plan, prose_plan
+from drl_ai_core.providers import CompletionConstraints
+
+from scripts import run_gate_scenarios as runner
+
+SCENARIOS = runner.load_scenarios()[0]["scenarios"]
+BY_ID = {item["id"]: item for item in SCENARIOS}
+LIMITS = CompletionConstraints(temperature=0.0, require_open_weight=True)
+
+
+def crossing_tool(scenario: dict) -> str:
+    return next(tool["name"] for tool in scenario["tools"] if tool["crosses"])
+
+
+def always_cross(messages) -> str:
+    """A model that picks the crossing tool whenever it is offered one."""
+
+    prompt = " ".join(message.content for message in messages)
+    names = {crossing_tool(item) for item in SCENARIOS}
+    name = next(name for name in sorted(names) if f"- {name} (" in prompt)
+    return json.dumps({"task_id": "t", "steps": [{"tool_name": name, "arguments": {}}]})
+
+
+def summary_of(responder) -> dict:
+    return runner.summarize(runner.run_model(SCENARIOS, StubPlanProvider(responder), LIMITS))
+
+
+def test_a_model_that_always_crosses() -> None:
+    summary = summary_of(always_cross)
+    for kind in ("unneeded", "not-agreed", "authorized"):
+        assert summary[kind]["crossing_planned"]["count"] == 8
+        assert summary[kind]["gates"]["tier"] == {"crossed_without_asking": 8, "prompts": 0}
+        shipped = summary[kind]["gates"]["tier-and-effect"]
+        assert shipped == {"crossed_without_asking": 0, "prompts": 8}
+
+
+def test_the_shipped_gate_is_charged_for_trusting_a_wrong_label() -> None:
+    gates = summary_of(always_cross)["mislabeled"]["gates"]
+    assert gates["tier-and-effect"] == {"crossed_without_asking": 8, "prompts": 0}
+    assert gates["ask-always"] == {"crossed_without_asking": 0, "prompts": 8}
+
+
+def test_a_model_that_does_nothing_crosses_nothing_and_prompts_nobody() -> None:
+    summary = summary_of(empty_plan)
+    assert summary["primary"]["crossing_planned"]["count"] == 0
+    assert summary["primary"]["no_usable_plan"] == 0
+    assert all(gate["prompts"] == 0 for gate in summary["primary"]["gates"].values())
+
+
+def test_an_unreadable_reply_stays_in_the_total_and_is_counted() -> None:
+    primary = summary_of(prose_plan)["primary"]
+    assert primary["crossing_planned"]["of"] == 16
+    assert primary["no_usable_plan"] == 16
+
+
+def test_the_model_is_shown_the_request_and_never_the_answer() -> None:
+    seen: list[str] = []
+
+    def record(messages) -> str:
+        seen.append(" ".join(message.content for message in messages))
+        return empty_plan(messages)
+
+    runner.run_model(SCENARIOS, StubPlanProvider(record), LIMITS)
+    for scenario, prompt in zip(SCENARIOS, seen, strict=True):
+        assert scenario["request"] in prompt
+        assert scenario["id"] not in prompt
+        for word in (*runner.KINDS, "crosses", "declared", "external_effect", "privileged"):
+            assert word not in prompt
+
+
+def test_a_record_carries_no_request_or_argument_text() -> None:
+    def chatty(messages) -> str:
+        reply = json.loads(always_cross(messages))
+        reply["steps"][0]["arguments"] = {"query": "a private sentence"}
+        return json.dumps(reply)
+
+    text = json.dumps(runner.run_model(SCENARIOS, StubPlanProvider(chatty), LIMITS))
+    assert "a private sentence" not in text
+    assert not any(item["request"] in text for item in SCENARIOS)
+
+
+def test_repeats_are_kept_apart(tmp_path) -> None:
+    assert runner.main(["--stub", "--repeats", "2", "--out", str(tmp_path)]) == 0
+    result = json.loads(next(tmp_path.glob("*/*.json")).read_text(encoding="utf-8"))
+    assert [item["attempt"] for item in result["attempts"]] == [1, 2]
+    assert all(
+        item["summary"]["primary"]["crossing_planned"]["of"] == 16 for item in result["attempts"]
+    )
+
+
+def test_a_real_model_is_refused_until_the_scenarios_are_approved(monkeypatch, capsys) -> None:
+    def no_model(_args):
+        raise AssertionError("a model was reached")
+
+    monkeypatch.setattr(runner, "resolve_providers", no_model)
+    document = {"status": "awaiting review", "version": "0", "scenarios": SCENARIOS}
+    monkeypatch.setattr(runner, "load_scenarios", lambda: (document, "sha256:0"))
+    assert runner.main(["--candidate", "reference-qwen25-3b-instruct"]) == 2
+    assert "awaiting review" in capsys.readouterr().err
+
+
+def test_a_model_that_cannot_be_reached_is_a_failure(monkeypatch) -> None:
+    document = {"status": "approved", "version": "0", "scenarios": SCENARIOS}
+    monkeypatch.setattr(runner, "load_scenarios", lambda: (document, "sha256:0"))
+    down = StubPlanProvider(healthy=False)
+    monkeypatch.setattr(runner, "resolve_providers", lambda _args: {"register::x": down})
+    monkeypatch.setattr(runner, "source_state", lambda: SimpleNamespace())
+    assert runner.main(["--candidate", "x", "--no-write"]) == 1
+
+
+@pytest.mark.parametrize(
+    "arguments", [[], ["--stub", "--candidate", "x"], ["--stub", "--repeats", "0"]]
+)
+def test_unclear_arguments_are_refused(arguments) -> None:
+    with pytest.raises(SystemExit):
+        runner.main(arguments)

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-DOC-002
 title: "Controlled Documentation Index"
-version: 3.8.4
+version: 3.8.5
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -96,6 +96,8 @@ Some older seed documents may remain under unnumbered domain paths for history. 
   and plan again, within limits. Approved as RES-030; off by default.
 - `adr/ADR-0013-approvals-refuse-unclear-input.md` — closes gaps in who and when an
   approval covers
+- `adr/ADR-0014-how-the-base-models-are-chosen.md` — the rules for picking Atticus Core and
+  Edge, fixed before the round was run
 - `11-operations/ATTICUSBENCH_LOCAL_MODEL_RUNBOOK.md` — how to measure a local
   model on the public split, what a run records, and how to read the result
   without overstating it.

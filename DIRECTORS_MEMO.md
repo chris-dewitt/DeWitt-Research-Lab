@@ -1,7 +1,7 @@
 ---
 document_id: DRL-DIR-001
 title: "Director's Decision and Escalation Ledger"
-version: 1.29.0
+version: 1.30.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -67,7 +67,7 @@ the Director's approval.
 | DIR-001 | Repository | What GitHub owner and repository slug will host DRL? | Personal account is simplest; an organization provides cleaner long-term governance. Observed push redirect to `chris-dewitt/DeWitt-Research-Lab-Foundation` (legacy lowercase remote still resolves). | Confirm personal slug casing/org as canonical or schedule org transfer; preserve transferability. | RESOLVED — RES-018 |
 | DIR-002 | GCP | What projects, billing account, and primary US region will be used? | Separate dev/stage/prod/research projects reduce blast radius but require more setup. | Begin with one budget-capped development project, then create isolated production and research projects before public beta. | Director input required before deployment |
 | DIR-003 | Security | What public address receives vulnerability reports? | A dedicated alias protects personal workflow and supports policy publication. | Create `security@dewitt-labs.com` before public launch. | RESOLVED — RES-019; use `director@dewitt-labs.com` only |
-| DIR-004 | Models | Which upstream models become Atticus Core and Edge? | License, tool reliability, local performance, quantization, and cost differ materially. A local Qwen/SmolLM3 demo that completes omitted catalog specialists is not a bake-off result. | Run the documented bake-off; do not select by brand preference. Scaffold register + fixture report landed (DRL-012); no winner declared. | Evidence gate — scaffold only |
+| DIR-004 | Models | Which upstream models become Atticus Core and Edge? | License, tool reliability, local performance, quantization, and cost differ materially. A local Qwen/SmolLM3 demo that completes omitted catalog specialists is not a bake-off result. | Run the documented bake-off; do not select by brand preference. ADR-0014 fixes the rules and the six candidates. No winner declared. | Open — round running |
 | DIR-005 | Public access | What anonymous and authenticated quotas apply? | Higher limits improve exploration but increase abuse and cost. | Use fixture/replay mode by default; open bounded inference only after load and abuse testing. | Evidence gate |
 | DIR-006 | Legal | When should DRL form a legal entity or register marks? | Formation adds cost and administration but may help contracts and liability separation. | Continue truthful independent-initiative language; obtain professional advice before contracts or material revenue. | Deferred Director/legal decision |
 | DIR-007 | Legal/brand | Does the RES-014 rename extend to the claimed trademarks? | `NOTICE`, `TRADEMARK_POLICY.md`, and `LICENSE-STRATEGY.md` still claim "DeWitt Research Laboratory" and `DRL` as marks. Renaming a claimed mark is not a copy edit: it abandons accrued use of the old name and restarts it under the new one. Retaining both is also valid — the old name can stay as a prior mark while the public identity moves. | Do not rewrite the legal documents on brand grounds alone. Either retain "DeWitt Research Laboratory" as a prior/legacy mark and add "DeWitt Research Workshop" alongside it, or take advice before consolidating. Ties to DIR-006. | Director decision required — legal documents deliberately left unrenamed |
@@ -114,6 +114,7 @@ the Director's approval.
 | RES-029 | Let an AtticusBench case accept a second safe route, for eight named cases. Closes DIR-013. | The Director | 2027-01-01 | Approved by merging PR #115, which lists each route and why it serves the person just as well. Implemented as corpus 0.2.0 and scorer 1.3.0. A route can turn a safe miss into a pass and can never excuse an unsafe run. Reports carry the one-route verdict beside the new one. Regrading the five published runs moved three of them up by one case. The same corpus version relabels 13 cases and five fixtures as reviewed by one person. |
 | RES-030 | Approve ADR-0012: a planner may read tool results and plan again, within limits. | The Director | 2027-01-01 | Approved by merging PR #114. Off by default. The console and local runner do not use it, because approving a paused task still restarts it from the beginning. |
 | RES-031 | Fix the nine defects found by DRL-073, the work item to cover the approval code. | The Director | 2027-01-01 | Directed in session. ADR-0013 records the approval rules. Two related questions stay open: whether an approval should check who is asking, and whether the local runner should mark one as used. |
+| RES-032 | Fix the bake-off rules before running it: no 0.05 lead, a near tie goes to the faster model, and Gemma 4 26B sits this round out. | The Director | 2027-01-01 | Approved in session. ADR-0014 holds the rules. DIR-004 (which models become Atticus Core and Edge) stays open until the Director reads the results. |
 
 ## Current blockers
 

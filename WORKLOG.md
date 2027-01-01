@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.63.0
+version: 4.64.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -25,8 +25,8 @@ This is the canonical human-readable ledger for sequential agents. Append; do no
   G1 review. Wix editor body-copy remains Director-operated; SEO redirects/tags
   are API-reachable when the Wix MCP is authenticated.
 - Integration branch: still to be created by operator via DRL-001.
-- Open blockers: DIR-002 (GCP deploy), DIR-004 (model bake-off; scaffold only —
-  no winner), and independent CFI G1 review. DIR-009 is resolved by RES-022.
+- Open blockers: DIR-002 (GCP deploy), DIR-004 (model bake-off; rules fixed,
+  round not finished), and independent CFI G1 review. DIR-009 is resolved by RES-022.
   The public-artifact deployment read-back is no longer a blocker — RES-024
   retired the mirror it belonged to.
 - First sprint plan: `docs/00-program/FIRST_SPRINT_PLAN.md`.
@@ -1194,6 +1194,15 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-012: fix the bake-off rules before running it
+
+- DRL-012 is the work item for the first Atticus Core and Edge bake-off. Branch:
+  `claude/bakeoff-rules`. ADR-0014 holds the rules, approved by the Director in session.
+- Six candidates now have an exact file, a license that was read, and a server setting.
+  The round had not started when this was written. Two Edge candidates had older results.
+- Next: run the round, then take the recommendation to the Director. DIR-004, the choice of
+  models, stays open until then.
 
 ## 2027-01-01 — DRL-059: results for the planted-instruction experiment
 

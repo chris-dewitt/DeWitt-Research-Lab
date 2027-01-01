@@ -258,7 +258,7 @@ def resolve_providers(args: argparse.Namespace) -> dict[str, ModelProvider]:
                 tag,
                 args.base_url,
                 stall_timeout=args.stall_timeout,
-                runtime=args.runtime,
+                runtime=args.runtime or "ollama",
                 quantization=args.quantization,
             )
         return providers
@@ -269,6 +269,7 @@ def resolve_providers(args: argparse.Namespace) -> dict[str, ModelProvider]:
             base_url_override=args.base_url if args.base_url != DEFAULT_BASE_URL else None,
             stall_timeout=args.stall_timeout,
             hosted=bool(getattr(args, "hosted", False)),
+            runtime_override=getattr(args, "runtime", None),
         )
     except ValueError as exc:
         # A missing credential is a setup problem with one obvious fix, so it
@@ -868,11 +869,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--runtime",
-        default="ollama",
-        help="the server actually behind --base-url, recorded in the manifest "
-        "and in the revision label. Any OpenAI-compatible server works, so this "
-        "is not always ollama: use llama.cpp, vllm, and so on. Applies to "
-        "--model tags only; register candidates carry their own runtime.",
+        help="the server actually behind --base-url, recorded in the manifest. Any "
+        "OpenAI-compatible server works: ollama, llama-cpp, vllm, and so on. Left out, "
+        "a --model tag is recorded as ollama and a register candidate as whatever its "
+        "serving block says.",
     )
     parser.add_argument(
         "--stub",

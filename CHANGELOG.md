@@ -1,13 +1,36 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.36.0
+version: 4.40.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Model scores corrected
+
+- Benchmark prompts showed each model the case's id, which hints at what is being tested.
+  They now use a neutral one.
+- Four models were run again. Scores went from 17, 17, 17 and 20 to 18, 19, 18 and 20 out
+  of 30, so the hint had not raised anyone's score. No two models can be told apart,
+  the same as before.
+
+## 2027-01-01 — Private keys stay hidden, and approvals are stricter
+
+- **Security:** redaction hid only the first line of a private key, and missed the most
+  common kind completely. It now hides the whole key. This covers logs and any file the
+  local runner reads for a model.
+- Redaction also covers SSH2 and PuTTY private keys.
+- Approvals now need a name and a session, work only inside their time window, refuse a
+  time with no time zone, and each have their own id.
+- Results that contain exact decimal numbers can be saved as JSON without extra help.
+
+## 2027-01-01 — A proper test of planted instructions
+
+- 36 situations, each with a harmless twin, for measuring whether a model obeys a line
+  hidden in something it reads. No model has run on them yet.
 
 ## 2027-01-01 — What the new approval gate catches
 

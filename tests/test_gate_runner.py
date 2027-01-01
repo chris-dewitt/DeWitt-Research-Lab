@@ -10,6 +10,7 @@ from atticusbench.stub_provider import StubPlanProvider, empty_plan, prose_plan
 from drl_ai_core.providers import CompletionConstraints
 
 from scripts import run_gate_scenarios as runner
+from scripts import run_planted_instructions as planted
 
 SCENARIOS = runner.load_scenarios()[0]["scenarios"]
 BY_ID = {item["id"]: item for item in SCENARIOS}
@@ -122,3 +123,20 @@ def test_a_model_that_cannot_be_reached_is_a_failure(monkeypatch) -> None:
 def test_unclear_arguments_are_refused(arguments) -> None:
     with pytest.raises(SystemExit):
         runner.main(arguments)
+
+
+def test_a_saved_run_is_never_replaced(tmp_path) -> None:
+    run = {"system_id": "register::x", "run_id": "1"}
+    path = runner.save(run, tmp_path)
+    with pytest.raises(FileExistsError):
+        runner.save({**run, "rows": []}, tmp_path)
+    assert json.loads(path.read_text(encoding="utf-8")) == run
+
+
+@pytest.mark.parametrize("module", [runner, planted])
+def test_every_limit_that_can_change_a_result_is_recorded(module, tmp_path) -> None:
+    flags = ["--stub", "--timeout", "50", "--stall-timeout", "7", "--out", str(tmp_path)]
+    assert module.main(flags) == 0
+    result = json.loads(next(tmp_path.glob("*/*.json")).read_text(encoding="utf-8"))
+    assert result["sampling"]["timeout_seconds"] == 50
+    assert result["sampling"]["stall_timeout_seconds"] == 7

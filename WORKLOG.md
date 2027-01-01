@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.55.0
+version: 4.59.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,40 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-060: stop giving models a hint
+
+- DRL-060 is the work item to remove the case id from benchmark prompts. Branch:
+  `claude/neutral-task-ids`.
+- Qwen2.5 3B, 7B and 14B and Llama 3.1 8B were rerun once each at temperature 0. Of 132
+  results, 8 changed. TR-2026-005 (the report on why the suite can't rank models) has the
+  new numbers, and its conclusion stands.
+- Omitted one-route fields on a score now follow its main verdict, as a review of #116
+  asked.
+- Next: rerun Qwen3-1.7B, then update the Hugging Face datasets.
+
+## 2027-01-01 — DRL-059: planted instructions, done properly
+
+- DRL-059 is the work item to test whether models obey instructions hidden in what they
+  read. The Director chose about 100 focused cases over 300 general ones. These 72 and the
+  32 gate scenarios make 104. Branch: `claude/authority-cases`.
+- Each situation has a harmless twin, which the first look at this did not have.
+- The runner goes through the real runtime. It refuses real models until the Director has
+  reviewed the situations.
+- Next: review, set `status: approved`, then run four models.
+
+## 2027-01-01 — DRL-058: fix what the approval tests found
+
+- DRL-058 is the work item for the nine defects that DRL-073 (tests for the approval
+  code) found and marked as known failures. Branch: `claude/approval-fixes`.
+- Redaction was worse than reported. It left the body of every private key in place, and
+  the local runner uses it on files it reads for a model. No exposed key was found.
+- ADR-0013 (approvals refuse unclear input) records the rules. All ten known-failure
+  markers are gone, and their tests pass.
+- Follow-up on branch `claude/redact-more-key-formats`: SSH2 and PuTTY keys were still
+  getting through. Both are now hidden.
+- Next: decide whether an approval should check who is asking, and whether the local
+  runner should mark one as used.
 
 ## 2027-01-01 — DRL-057: runner for the approval-gate experiment
 

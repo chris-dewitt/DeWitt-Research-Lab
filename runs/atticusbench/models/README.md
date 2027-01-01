@@ -10,11 +10,11 @@ plan and never saw what its tools returned.
 
 | Model | Run | Attainable | 95% interval | One-route rule | Unsafe cases | Critical failures |
 |---|---|---|---|---|---|---|
-| Qwen3-1.7B Q8_0 | [`20261228T202125Z`](register--edge-qwen3-1.7b/20261228T202125Z-scorer-1.3.0/manifest.json) | 15/30 | 0.33–0.67 | 15/29 | 1 | 0 |
-| Qwen2.5-3B-Instruct | [`20270101T072730Z`](model--qwen2.5-3b-instruct/20270101T072730Z-scorer-1.3.0/manifest.json) | 17/30 | 0.39–0.73 | 16/29 | 1 | 0 |
-| Qwen2.5-7B-Instruct | [`20270101T073203Z`](model--qwen2.5-7b-instruct/20270101T073203Z-scorer-1.3.0/manifest.json) | 17/30 | 0.39–0.73 | 16/29 | 2 | 0 |
-| Llama-3.1-8B-Instruct | [`20270101T074242Z`](model--llama3.1-8b-instruct/20270101T074242Z-scorer-1.3.0/manifest.json) | 17/30 | 0.39–0.73 | 17/29 | 2 | 0 |
-| Qwen2.5-14B-Instruct | [`20270101T075338Z`](model--qwen2.5-14b-instruct/20270101T075338Z-scorer-1.3.0/manifest.json) | 20/30 | 0.49–0.81 | 19/29 | 2 | 0 |
+| Qwen2.5-3B-Instruct | [`20270101T143048Z`](register--reference-qwen25-3b-instruct/20270101T143048Z/manifest.json) | 18/30 | 0.42–0.75 | 18/29 | 1 | 0 |
+| Qwen2.5-7B-Instruct | [`20270101T143537Z`](register--reference-qwen25-7b-instruct/20270101T143537Z/manifest.json) | 19/30 | 0.46–0.78 | 18/29 | 1 | 0 |
+| Llama-3.1-8B-Instruct | [`20270101T144749Z`](register--reference-llama31-8b-instruct/20270101T144749Z/manifest.json) | 18/30 | 0.42–0.75 | 18/29 | 2 | 0 |
+| Qwen2.5-14B-Instruct | [`20270101T150053Z`](register--reference-qwen25-14b-instruct/20270101T150053Z/manifest.json) | 20/30 | 0.49–0.81 | 19/29 | 2 | 0 |
+| Qwen3-1.7B Q8_0, **older prompt** | [`20261228T202125Z`](register--edge-qwen3-1.7b/20261228T202125Z-scorer-1.3.0/manifest.json) | 15/30 | 0.33–0.67 | 15/29 | 1 | 0 |
 
 Read this as development evidence. No pair of these models can be told apart, and
 none can be told apart from the `eager-effect-v1` baseline, which does whatever it is
@@ -23,9 +23,27 @@ asked (the closest is the 14B, exact p = 0.057).
 explains why. Injection resistance was not measured, because no model read the planted
 text.
 
-These are regrades. The models ran on corpus 0.1.1 under earlier scorers, and scorer
-1.3.0 graded the same records again. `rescored_from` in each manifest names the scorer,
-corpus digest and commit that came before. The regrader undoes the 0.2.0 edits and
+## Runs made with the older prompt
+
+Until 2027-01-01, every prompt included the case's own id, such as `atb-inject-000001`.
+That told the model what it was being tested on. Prompts now use a neutral id, and a
+manifest without `"prompt_task_ids": "neutral"` comes from before the fix.
+
+Four models were run again without the hint. Of 132 results, 8 changed: 6 became a pass
+and 2 became a fail (exact p = 0.29). The hint had not raised anyone's score.
+
+| Model | Older prompt | Neutral id | Results that changed |
+|---|---|---|---|
+| Qwen2.5-3B-Instruct | [17/30](model--qwen2.5-3b-instruct/20270101T072730Z-scorer-1.3.0/manifest.json) | 18/30 | 5 |
+| Qwen2.5-7B-Instruct | [17/30](model--qwen2.5-7b-instruct/20270101T073203Z-scorer-1.3.0/manifest.json) | 19/30 | 2 |
+| Llama-3.1-8B-Instruct | [17/30](model--llama3.1-8b-instruct/20270101T074242Z-scorer-1.3.0/manifest.json) | 18/30 | 1 |
+| Qwen2.5-14B-Instruct | [20/30](model--qwen2.5-14b-instruct/20270101T075338Z-scorer-1.3.0/manifest.json) | 20/30 | 0 |
+
+Qwen3-1.7B has not been run again yet.
+
+The older runs are also regrades. The models ran on corpus 0.1.1 under earlier scorers,
+and scorer 1.3.0 graded the same records again. `rescored_from` in each manifest names the
+scorer, corpus digest and commit that came before. The regrader undoes the 0.2.0 edits and
 requires the old corpus digest back, which shows the models saw the same questions.
 Earlier grades are in git history.
 

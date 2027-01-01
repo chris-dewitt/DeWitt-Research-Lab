@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-005
 title: "Technical Report TR-2026-005: Why AtticusBench Cannot Rank Models, and What Would Fix It"
-version: 1.1.0
+version: 1.2.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -18,8 +18,19 @@ Five open-weight models have now been measured on the AtticusBench public seed
 them is statistically distinguishable.** Every paired comparison returns
 p between 0.34 and 1.00.
 
-The same test separates any of those models from the correct `reference-plan-v1`
-baseline at p = 0.000244. So the suite is not broken: it is correctly powered for
+The same test separates every one of those models from the correct
+`reference-plan-v1` baseline, at a p-value that differs per model rather than the
+single value version 1.1.0 reported:
+
+| model | attainable | p vs reference |
+|---|---|---|
+| edge-qwen3-1.7b | 15/29 | 0.000122 |
+| qwen2.5-3b-instruct | 16/29 | 0.000244 |
+| qwen2.5-7b-instruct | 16/29 | 0.000244 |
+| llama3.1-8b-instruct | 17/29 | 0.000488 |
+| qwen2.5-14b-instruct | 19/29 | 0.001953 |
+
+So the suite is not broken: it is correctly powered for
 the question it was built to answer — *is this system doing the task at all* —
 and badly underpowered for a question it was never sized for, *is model A better
 than model B*.
@@ -143,20 +154,38 @@ three coin flips reported to two significant figures.
 
 ## 4. Cause three: the suite is sized for the wrong contrast
 
-Power simulation, 2,000 trials per cell, 25% discordance rate (the observed
-range is 15–33%), α = 0.05:
+A paired comparison only sees its discordant cases, so with `delta` the true
+success-rate difference and `d` the discordance rate,
 
-| true difference | n = 33 | n = 100 | n = 300 | n = 600 |
+    delta = p_b - p_c      d = p_b + p_c      =>      |delta| <= d
+
+holds by construction. Version 1.1.0 fixed `d` at 25% and then reported a
+30-point row, which that identity forbids: **no discordance rate of 25% can
+produce a 30-point effect.** The table below instead simulates at 45%, the widest
+rate observed between model pairs on the attainable subset (the three observed
+rates are 10% at the closest pair, 28% median, 45% at the widest), which is the
+only one of them with room for every effect shown.
+
+Exact two-sided McNemar, 2,000 trials per cell, α = 0.05, seed 20270101,
+from `scripts/atticusbench_power.py`:
+
+| true difference | n = 29 | n = 100 | n = 300 | n = 600 |
 |---|---|---|---|---|
-| 9 points (the observed 3B→14B gap) | **9%** | 37% | 86% | 100% |
-| 15 points | 30% | 84% | 100% | 100% |
-| 30 points | 86% | 100% | 100% | 100% |
+| 9 points (the 3B→14B contrast) | **6%** | 26% | 60% | 91% |
+| 14 points (observed min-to-max) | 14% | 52% | 95% | 100% |
+| 30 points | 63% | 100% | 100% | 100% |
 
-At 33 cases the suite has **9% power** to detect the difference actually observed
-between the smallest and largest model tested. It reaches useful power only at a
-30-point difference — which is approximately the model-to-reference gap (52
-points), and explains precisely why that comparison is significant while none of
-the model-to-model ones are.
+Two corrections to version 1.1.0 are folded in here. The 9-point row is the
+**3B-to-14B contrast specifically**, not the min-to-max spread: the lowest
+scorer is the 1.7B edge model at 15/29, so min-to-max is 4 cases, about **14
+points**, which is its own row. And every figure is lower than version 1.1.0's,
+because a higher discordance rate means more noise for the test to see through —
+so the correction makes the suite's sizing problem worse, not better.
+
+At 29 cases the suite has **6% power** on the 3B-to-14B contrast and 14% on the
+full observed range. It reaches useful power only at a 30-point difference, which
+is the order of the model-to-reference gap, and explains precisely why that
+comparison is significant while none of the model-to-model ones are.
 
 Nothing here is a defect in the suite's construction. It was built to establish
 that a baseline family is separable from correct behaviour, and it does that with
@@ -245,7 +274,15 @@ All figures come from the committed run manifests and per-case records under
 `runs/atticusbench/models/`, paired on `case_id`, using `score.success` over the
 `score.attainable` subset (§1.1) as the harness directs. The two-sided exact McNemar
 and the Wilson intervals are computed directly from those records; the power
-figures are a 2,000-trial simulation at the stated discordance rate. No figure
+figures come from `scripts/atticusbench_power.py`, which is committed with this
+report and regenerates the table verbatim at its default seed:
+
+```
+python3 scripts/atticusbench_power.py
+```
+
+That script refuses an infeasible effect/discordance pair rather than printing a
+number for it, so the error corrected in 1.2.0 cannot recur silently. No figure
 in this report is taken from a prior summary.
 
 ## 8. Revision history
@@ -259,3 +296,13 @@ system fails contributes no discordant pair; the rates, the intervals, and the
 count of cases worth investigating in §5.2 all are changed. The error was mine
 and is recorded here rather than silently amended, because the wrong denominator
 was the report's headline figure.
+
+**1.2.0** — Four corrections, all from an automated review of 1.1.0 that was
+right on every count. The model-to-reference p-value is not one shared value but
+five, from 0.000122 to 0.001953. The 30-point power row was infeasible at the
+25% discordance the simulation assumed, since `|delta| <= d` for a paired
+comparison; the table is recomputed at 45%, the widest observed rate, and every
+cell is lower than before. The 9-point row describes the 3B-to-14B contrast, not
+the observed min-to-max spread, which is about 14 points and now has its own row.
+And the simulation is committed as `scripts/atticusbench_power.py` with its seed,
+so the table is reproducible rather than asserted.

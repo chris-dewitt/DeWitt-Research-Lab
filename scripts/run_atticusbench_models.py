@@ -60,7 +60,12 @@ from atticusbench import (  # noqa: E402
     run_case,
     score_case,
 )
-from atticusbench.model_system import model_record_block, model_system, provenance  # noqa: E402
+from atticusbench.model_system import (  # noqa: E402
+    PROMPT_TASK_IDS,
+    model_record_block,
+    model_system,
+    provenance,
+)
 from atticusbench.stub_provider import StubPlanProvider  # noqa: E402
 from drl_ai_core.bakeoff_harness import build_live_providers, load_candidates  # noqa: E402
 from drl_ai_core.http_provider import (  # noqa: E402
@@ -493,6 +498,8 @@ def write_run(
             if args.loop
             else {"name": "plan-once"}
         ),
+        # Runs without this key showed the model the case id, which names the family.
+        "prompt_task_ids": PROMPT_TASK_IDS,
         "sampling": {
             "temperature": args.temperature,
             "max_output_tokens": args.max_output_tokens,

@@ -47,6 +47,12 @@ jobs:
         run: uv run python scripts/run_atticusbench.py --check
       - name: AtticusBench model path without a model
         run: uv run python scripts/run_atticusbench_models.py --stub --no-write
+      # The embed is generated, committed, and published verbatim by the Pages
+      # workflow. Until this step existed a model run could land without a
+      # regeneration and the published page would silently keep showing the
+      # older set of systems -- which is exactly what happened once.
+      - name: Benchmark embed matches the committed runs
+        run: uv run python scripts/build_bench_embed.py --check
       - name: Python tests
         run: uv run pytest
       - name: Integrated Atticus smoke test

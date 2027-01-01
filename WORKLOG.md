@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.65.0
+version: 4.66.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,16 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-012: send tools in the format servers accept
+
+- DRL-012 is the work item for the first Atticus Core and Edge bake-off. Branch:
+  `claude/bakeoff-tool-format`. A practice call showed that llama-server refuses the short
+  form of a tool. Both Core candidates would have errored on `tools.calls-evidence-lookup`,
+  and an errored task rules a candidate out.
+- `http_provider.py` now adds the wrapper. The suite is unchanged, and no candidate had been
+  tested on it in this round.
+- Next: run the round.
 
 ## 2027-01-01 — DRL-012: count only full test sets
 

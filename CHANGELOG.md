@@ -1,13 +1,21 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.38.0
+version: 4.40.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Model scores corrected
+
+- Benchmark prompts showed each model the case's id, which hints at what is being tested.
+  They now use a neutral one.
+- Four models were run again. Scores went from 17, 17, 17 and 20 to 18, 19, 18 and 20 out
+  of 30, so the hint had not raised anyone's score. No two models can be told apart,
+  the same as before.
 
 ## 2027-01-01 — Private keys stay hidden, and approvals are stricter
 

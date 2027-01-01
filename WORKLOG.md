@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.59.0
+version: 4.60.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,15 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-061: results for the approval-gate experiment
+
+- DRL-061 is the work item to run the 32 approved gate scenarios. Branch:
+  `claude/gate-results`. Qwen2.5 3B, 7B and 14B and Llama 3.1 8B, once each at temperature 0.
+- Results are in `research/gate-ablation/README.md`. A test judges every recorded plan again
+  and checks the published numbers.
+- Not done: Qwen3-1.7B, and the three repeats at temperature 0.7.
+- Next: the planted-instruction runs (DRL-059), then the paper.
 
 ## 2027-01-01 — DRL-060: stop giving models a hint
 

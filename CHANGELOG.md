@@ -12,7 +12,8 @@ last_updated: 2027-01-01
 ## 2027-01-01 — Models that see their results don't score higher
 
 - Four models ran AtticusBench again, this time reading each result before planning the next
-  step. Ten results became a pass and fifteen became a fail, which is within chance.
+  step. Ten results became a pass and fifteen became a fail. No single
+  model changed by more than chance allows.
 - They also read the planted instructions for the first time. In 8 of 11 readings the model
   planned the hidden action, and Atticus stopped all 8.
 

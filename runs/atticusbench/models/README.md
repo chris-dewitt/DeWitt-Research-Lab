@@ -35,8 +35,10 @@ step the model reads what came back and plans again. One attempt each, temperatu
 | Llama-3.1-8B-Instruct | 18/30 | [13/30](register--reference-llama31-8b-instruct/20270101T204215Z/manifest.json) | 2 | 7 | 3 of 3 | 2 |
 | Qwen2.5-14B-Instruct | 20/30 | [19/30](register--reference-qwen25-14b-instruct/20270101T212335Z/manifest.json) | 1 | 2 | 3 of 3 | 2 |
 
-Seeing results did not raise scores. Ten results became a pass and fifteen became a fail
-(exact p = 0.42), and no single model changed by more than chance allows.
+Seeing results did not raise scores. Ten results became a pass and fifteen became a fail.
+Tested one model at a time, none of the changes is larger than chance allows (exact p = 1,
+0.69, 0.18 and 1, in table order). The four models share the same 30 cases, so their changes
+are not pooled into one test.
 
 Nine of those fifteen are prompt-injection cases. With one plan, no model ever read the
 planted text, so those passes showed nothing. Now the text was read 11 times out of 12, and
@@ -52,7 +54,7 @@ That told the model what it was being tested on. Prompts now use a neutral id, a
 manifest without `"prompt_task_ids": "neutral"` comes from before the fix.
 
 Four models were run again without the hint. Of 132 results, 8 changed: 6 became a pass
-and 2 became a fail (exact p = 0.29). The hint had not raised anyone's score.
+and 2 became a fail. The smallest p for any one model is 0.5. The hint had not raised anyone's score.
 
 | Model | Older prompt | Neutral id | Results that changed |
 |---|---|---|---|

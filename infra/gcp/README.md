@@ -23,7 +23,7 @@ gcloud builds submit \
 
 Before running it:
 
-1. resolve `DIR-002` in `DIRECTORS_MEMO.md`;
+1. resolve `DIR-002` in `docs/00-program/DECISION_REGISTER.md`;
 2. enable Cloud Build, Artifact Registry, and Cloud Run;
 3. create a least-privilege runtime service account;
 4. configure a hard budget and alerts;

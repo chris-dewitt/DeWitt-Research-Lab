@@ -18,6 +18,13 @@ def test_current_tracked_source_passes_public_audit() -> None:
     assert findings == []
 
 
+@pytest.mark.parametrize("path", ["WORKLOG.md", "DIRECTORS_MEMO.md", "agents/handoffs/a.md"])
+def test_working_notes_cannot_be_tracked(path: str) -> None:
+    assert path in audit.FORBIDDEN_TRACKED_NAMES or path.startswith(
+        audit.FORBIDDEN_TRACKED_PREFIXES
+    )
+
+
 def test_secret_shapes_fail_without_echoing_the_value() -> None:
     fake = "ghp_" + "A" * 36
     findings = audit.scan_text("notes/example.md", f"token={fake}")

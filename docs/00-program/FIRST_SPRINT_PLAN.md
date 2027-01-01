@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-093
 title: "First Sprint Execution Plan — M1 Bootstrap"
-version: 1.0.0
+version: 1.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-27
+last_updated: 2027-01-01
 ---
 
 # First Sprint Execution Plan — M1 Bootstrap
@@ -27,7 +27,7 @@ Mission 01 / foundation maintainers as noted per issue
 2. Issues DRL-001–030 filed from `.github/ISSUE_BODIES/` (or equivalent register).
 3. `integration/v1` exists; `main` protected; CI required.
 4. Clean-clone bootstrap + `make demo` transcript attached to DRL-004.
-5. Director's Memo weekly review cadence active (DRL-003).
+5. Decision review cadence active (DRL-003).
 6. First Failure Museum entry filed from real friction (DRL-006).
 7. No production credentials introduced.
 
@@ -37,7 +37,7 @@ Mission 01 / foundation maintainers as noted per issue
 |---:|---|---|---:|---|
 | 1 | DRL-001 | Initialize repository and protected branches | 00 | all remote work |
 | 2 | DRL-002 | Enable Actions and repository security features | 00/01 | merge safety |
-| 3 | DRL-003 | Activate Director's Memo review | 00 | material decisions |
+| 3 | DRL-003 | Activate decision review | 00 | material decisions |
 | 4 | DRL-004 | Prove clean-clone bootstrap and demo | 01 | contributor trust |
 | 5 | DRL-005 | Expand protocol and state-machine contract tests | 02 | Atticus expansion |
 | 6 | DRL-006 | Publish first real failure record | 00/15 | honesty culture |
@@ -96,7 +96,7 @@ test.
 | DIR-003 | RESOLVED by RES-019: publish `director@dewitt-labs.com` as the only public contact |
 | DIR-002 | Not required to *code*; required before any `terraform apply` |
 
-Do not invent resolutions. Update `DIRECTORS_MEMO.md` when the Director decides.
+Do not invent resolutions. Update `docs/00-program/DECISION_REGISTER.md` when the Director decides.
 
 ## Out of scope for this sprint
 

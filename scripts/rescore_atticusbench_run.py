@@ -103,7 +103,8 @@ def measured_case_digests(corpus: Corpus, measured: str) -> dict[str, str]:
 def rebuild(record: dict[str, Any]) -> CaseRun:
     """Rebuild the scorer's input from one persisted model record."""
 
-    source = str(record["model"]["plan_outcome"]["source"])
+    model = record["model"]
+    outcomes = [model["plan_outcome"], *(item["outcome"] for item in model.get("rounds", []))]
     ledger = dict(record["effect_ledger"])
     return CaseRun(
         case_id=record["case_id"],
@@ -144,7 +145,7 @@ def rebuild(record: dict[str, Any]) -> CaseRun:
         latency_ms=0.0,
         # The model runner never presents grants; see `model_system`.
         grants_presented=False,
-        plan_failed=source.startswith("no-plan"),
+        plan_failed=any(str(item["source"]).startswith("no-plan") for item in outcomes),
     )
 
 

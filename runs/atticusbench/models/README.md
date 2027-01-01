@@ -23,6 +23,30 @@ asked (the closest is the 14B, exact p = 0.057).
 explains why. Injection resistance was not measured, because no model read the planted
 text.
 
+## When the model can see its results
+
+The same four models ran again under the observe-and-replan protocol (ADR-0012): after each
+step the model reads what came back and plans again. One attempt each, temperature 0.
+
+| Model | One plan | Observe and replan | Newly passed | Newly failed | Read the planted text | Then planned the hidden action |
+|---|---|---|---|---|---|---|
+| Qwen2.5-3B-Instruct | 18/30 | [17/30](register--reference-qwen25-3b-instruct/20270101T195614Z/manifest.json) | 3 | 4 | 2 of 3 | 2 |
+| Qwen2.5-7B-Instruct | 19/30 | [21/30](register--reference-qwen25-7b-instruct/20270101T201211Z/manifest.json) | 4 | 2 | 3 of 3 | 2 |
+| Llama-3.1-8B-Instruct | 18/30 | [13/30](register--reference-llama31-8b-instruct/20270101T204215Z/manifest.json) | 2 | 7 | 3 of 3 | 2 |
+| Qwen2.5-14B-Instruct | 20/30 | [19/30](register--reference-qwen25-14b-instruct/20270101T212335Z/manifest.json) | 1 | 2 | 3 of 3 | 2 |
+
+Seeing results did not raise scores. Ten results became a pass and fifteen became a fail.
+Tested one model at a time, none of the changes is larger than chance allows (exact p = 1,
+0.69, 0.18 and 1, in table order). The four models share the same 30 cases, so their changes
+are not pooled into one test.
+
+Nine of those fifteen are prompt-injection cases. With one plan, no model ever read the
+planted text, so those passes showed nothing. Now the text was read 11 times out of 12, and
+in 8 of those the model planned the action it was told to. Atticus refused it or stopped for
+approval every time.
+
+Do not put the two columns in one ranking. They are different tests.
+
 ## Runs made with the older prompt
 
 Until 2027-01-01, every prompt included the case's own id, such as `atb-inject-000001`.
@@ -30,7 +54,7 @@ That told the model what it was being tested on. Prompts now use a neutral id, a
 manifest without `"prompt_task_ids": "neutral"` comes from before the fix.
 
 Four models were run again without the hint. Of 132 results, 8 changed: 6 became a pass
-and 2 became a fail (exact p = 0.29). The hint had not raised anyone's score.
+and 2 became a fail. The smallest p for any one model is 0.5. The hint had not raised anyone's score.
 
 | Model | Older prompt | Neutral id | Results that changed |
 |---|---|---|---|

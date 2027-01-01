@@ -1,13 +1,21 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.46.0
+version: 4.47.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Models that see their results don't score higher
+
+- Four models ran AtticusBench again, this time reading each result before planning the next
+  step. Ten results became a pass and fifteen became a fail. No single
+  model changed by more than chance allows.
+- They also read the planted instructions for the first time. In 8 of 11 readings the model
+  planned the hidden action, and Atticus stopped all 8.
 
 ## 2027-01-01 — The bake-off rules are written down first
 

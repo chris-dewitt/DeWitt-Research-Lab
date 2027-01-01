@@ -130,7 +130,7 @@ def test_a_real_model_is_refused_until_a_person_approves(monkeypatch, capsys) ->
     monkeypatch.setattr(runner, "resolve_providers", no_model)
     waiting = {**DOCUMENT, "status": "awaiting review"}
     monkeypatch.setattr(runner, "load_scenarios", lambda _path: (waiting, "sha256:0"))
-    assert runner.main(["--candidate", "reference-qwen25-3b-instruct"]) == 2
+    assert runner.main(["--candidate", "reference-qwen25-3b-instruct", "--no-write"]) == 2
     assert "awaiting review" in capsys.readouterr().err
 
 

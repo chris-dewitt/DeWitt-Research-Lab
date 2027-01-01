@@ -1,13 +1,22 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.32.0
+version: 4.33.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Saying who actually wrote the benchmark
+
+- The AtticusBench dataset card and release manifest said no model generated a
+  case. AI agents helped draft them, and one person reviewed them. Both now say so,
+  and the README has a short "Who did what" section.
+- Thirteen cases still carry the `dual-human-review` label although they have had
+  one reviewer. Fixing the label changes every case digest, so it waits for the
+  next corpus version.
 
 ## 2026-12-29 — Matched results: the read-only egress claim does not hold
 

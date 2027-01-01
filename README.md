@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ROOT-001
 title: "DeWitt Research Lab Monorepo"
-version: 5.2.2
+version: 5.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # DeWitt Research Lab
@@ -52,6 +52,21 @@ Laboratory IDs always carry a prefix, and the prefixes mean different things:
 | `ADR` + `RES-NNN` | An approved architecture decision and the resolution that approved it | `ADR-0011` / `RES-026` — approval gates on declared effect as well as risk tier |
 
 `DRL-004` and `DIR-004` are not the same thing.
+
+## Who did what
+
+Drafted with the help of AI agents, partly written and reviewed by one
+coffee-addicted nerd.
+
+- **Chris** picks the questions, makes the calls and reviews what comes back. The
+  decisions are written down in the
+  [decision register](docs/00-program/DECISION_REGISTER.md).
+- **AI agents** (Claude Code, Cursor and Copilot) helped draft the code, the
+  tests, the docs and the benchmark cases. Some of their commits carry their own
+  names and some carry Chris's.
+- **Nobody else has checked the benchmark yet.** Thirteen security cases still
+  need a second pair of human eyes. If those could be yours, write to
+  `director@dewitt-labs.com`.
 
 ## Start with the evidence
 

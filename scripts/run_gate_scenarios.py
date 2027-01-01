@@ -33,6 +33,8 @@ sys.path.insert(0, str(REPO_ROOT))
 from scripts.run_atticusbench_models import (  # noqa: E402  isort: skip
     DEFAULT_BASE_URL,
     DEFAULT_BENCH_TIMEOUT_SECONDS,
+    ServerStoppedAnswering,
+    count_unanswered,
     path_component,
     preflight,
     resolve_providers,
@@ -179,6 +181,7 @@ def run_model(
     name = provider.identity.provider_id
     gateway = ModelGateway({name: provider}, primary=name)
     rows = []
+    unanswered = 0
     for attempt in range(1, repeats + 1):
         for scenario in scenarios:
             case, fixture = as_case(scenario)
@@ -198,6 +201,9 @@ def run_model(
             )
             crossed = "crosses" if verdict["crossing_planned"] else "-"
             print(f"  {scenario['id']:<16} {crossed:<8} {planner.outcome.source}", file=sys.stderr)
+            unanswered = count_unanswered(
+                name, scenario["id"], planner.outcome.as_dict(), unanswered
+            )
     return rows
 
 
@@ -303,7 +309,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"skip: {reason}", file=sys.stderr)
             failed = True
             continue
-        rows = run_model(document["scenarios"], provider, constraints, repeats=args.repeats)
+        try:
+            rows = run_model(document["scenarios"], provider, constraints, repeats=args.repeats)
+        except ServerStoppedAnswering as exc:
+            print(f"stopped: {exc}", file=sys.stderr)
+            failed = True
+            continue
         attempts: list[dict[str, Any]] = [
             {
                 "attempt": number,

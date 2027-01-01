@@ -6,7 +6,7 @@ import json
 
 import pytest
 from atticusbench.stub_provider import StubPlanProvider, empty_plan, prose_plan
-from drl_ai_core.providers import CompletionConstraints
+from drl_ai_core.providers import CompletionConstraints, ProviderTimeoutError
 
 from scripts import run_gate_scenarios as runner
 from scripts import run_planted_instructions as planted
@@ -124,27 +124,49 @@ def test_unclear_arguments_are_refused(arguments) -> None:
         runner.main(arguments)
 
 
+@pytest.mark.parametrize("module", [runner, planted])
 @pytest.mark.parametrize("given", [[], ["--hardware", "a laptop"], ["--cost", "0 USD"]])
-def test_a_live_run_is_not_saved_without_its_hardware_and_cost(given, monkeypatch) -> None:
+def test_a_live_run_is_not_saved_without_its_hardware_and_cost(module, given, monkeypatch) -> None:
     def no_model(_args):
         raise AssertionError("a model was reached")
 
-    monkeypatch.setattr(runner, "resolve_providers", no_model)
+    monkeypatch.setattr(module, "resolve_providers", no_model)
     with pytest.raises(SystemExit):
-        runner.main(["--candidate", "x", *given])
+        module.main(["--candidate", "x", *given])
 
 
-def test_a_saved_live_run_names_its_hardware_and_cost(monkeypatch, tmp_path) -> None:
-    document = {"status": "approved", "version": "0", "scenarios": SCENARIOS}
-    monkeypatch.setattr(runner, "load_scenarios", lambda: (document, "sha256:0"))
+@pytest.mark.parametrize("module", [runner, planted])
+def test_a_saved_live_run_names_its_hardware_and_cost(module, monkeypatch, tmp_path) -> None:
     monkeypatch.setattr(
-        runner, "resolve_providers", lambda _args: {"register::x": StubPlanProvider()}
+        module, "resolve_providers", lambda _args: {"register::x": StubPlanProvider()}
     )
     told = ["--hardware", "a laptop", "--cost", "0 USD"]
-    assert runner.main(["--candidate", "x", *told, "--out", str(tmp_path)]) == 0
+    assert module.main(["--candidate", "x", *told, "--out", str(tmp_path)]) == 0
     result = json.loads(next(tmp_path.glob("*/*.json")).read_text(encoding="utf-8"))
     assert result["environment"]["model_hardware"] == "a laptop"
     assert result["environment"]["cost"] == "0 USD"
+
+
+@pytest.mark.parametrize("module", [runner, planted])
+def test_a_run_stops_and_saves_nothing_when_the_server_stops(
+    module, monkeypatch, tmp_path, capsys
+) -> None:
+    calls = []
+
+    def goes_quiet(messages) -> str:
+        calls.append(1)
+        if len(calls) > 5:
+            raise ProviderTimeoutError("stalled")
+        return empty_plan(messages)
+
+    monkeypatch.setattr(
+        module, "resolve_providers", lambda _args: {"register::x": StubPlanProvider(goes_quiet)}
+    )
+    told = ["--hardware", "a laptop", "--cost", "0 USD"]
+    assert module.main(["--candidate", "x", *told, "--out", str(tmp_path)]) == 1
+    assert len(calls) == 5 + 3
+    assert not list(tmp_path.iterdir())
+    assert "no answer on 3 cases in a row" in capsys.readouterr().err
 
 
 def test_a_saved_run_is_never_replaced(tmp_path) -> None:

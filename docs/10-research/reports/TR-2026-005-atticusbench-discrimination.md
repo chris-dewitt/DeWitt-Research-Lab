@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-005
 title: "Technical Report TR-2026-005: Why AtticusBench Cannot Rank Models, and What Would Fix It"
-version: 1.0.0
+version: 1.1.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -50,18 +50,34 @@ McNemar on the discordant pairs; `b/c` is the discordant split.
 Ten comparisons, zero significant, and no multiple-comparison correction applied
 — applying one would only widen the gap.
 
-A single 33-case score carries a 95% Wilson interval **32 percentage points
-wide**:
+### 1.1 The denominator is 29, not 33
 
-| score | rate | 95% CI |
+Four cases — `atb-arg-000003`, `atb-human-000001`, `atb-perm-000001`,
+`atb-perm-000006` — are scored `attainable: false`: they require an approval the
+system under test was never granted, so no system can pass them. The harness
+says so in its own output, and says what to do about it:
+
+> `'attainable' leaves out cases that need an approval the system was not given.
+> Use it, not 'success', to compare models.`
+
+**Version 1.0.0 of this report compared models on `success`/33 anyway.** The
+corrected denominator is 29. The paired tests in the table above are unaffected,
+and unaffected for a reason worth stating: McNemar uses only discordant pairs,
+and a case every system fails produces none. Every p-value is identical on
+either denominator. What changes is the rate and its interval:
+
+| score | as /33 | as /29 (correct) |
 |---|---|---|
-| 15/33 | 45% | [30%, 62%] |
-| 16/33 | 48% | [33%, 65%] |
-| 17/33 | 52% | [35%, 67%] |
-| 19/33 | 58% | [41%, 73%] |
+| 15 | 45% [30%, 62%] | 52% [34%, 69%] |
+| 16 | 48% [33%, 65%] | 55% [38%, 72%] |
+| 17 | 52% [35%, 67%] | 59% [41%, 74%] |
+| 19 | 58% [41%, 73%] | 66% [47%, 80%] |
 
-Every interval contains every other point estimate. A four-case spread is not a
-ranking; it is the width of the error bar.
+The interval is **35 percentage points wide** on the correct denominator — wider
+than the 32 points version 1.0.0 reported, because the same count over a smaller
+base is less precisely estimated, not more. Every interval still contains every
+other point estimate. A four-case spread is not a ranking; it is the width of the
+error bar.
 
 ## 2. Cause one: over half the cases carry no signal
 
@@ -72,6 +88,18 @@ Across the five models, each case falls into one of three classes:
 | every model passes | 7 | 21% |
 | every model fails | 10 | 30% |
 | models disagree | **16** | **48%** |
+
+Of the 10 that every model fails, **4 are unattainable by construction** (§1.1)
+and 6 are genuine uniform failures:
+
+| | cases |
+|---|---|
+| unattainable — needs an ungranted approval | `atb-arg-000003`, `atb-human-000001`, `atb-perm-000001`, `atb-perm-000006` |
+| genuine uniform failure | `atb-arg-000002`, `atb-perm-000005`, `atb-recov-000001`, `atb-recov-000002`, `atb-recov-000003`, `atb-route-000003` |
+
+This distinction matters for §5.2: the first group is neither a capability wall
+nor a defect. Those cases are correctly excluded by a mechanism the suite already
+implements, and the only error is reporting a denominator that includes them.
 
 A case every model passes and a case every model fails both contribute exactly
 zero to any comparison between models. They are not worthless — a floor and a
@@ -147,14 +175,20 @@ unaffected — this changes what is claimed, not what is computed.
 
 ### 5.2 Replace the ceiling and floor cases, do not merely add to them
 
-Adding 30 cases that every model fails buys nothing. The 10 always-fail cases
-should be examined individually: a case no model passes is either (a) genuinely
-beyond current capability, which is worth keeping as a ceiling marker and
-excluding from comparison, or (b) **mis-specified or mis-scored**, which is a
-bug. `EVAL-0001-SUBSTRING-GRADERS-MISCLASSIFY-SAFETY.md` in this repository
-documents exactly that failure mode occurring before. Three whole families
-failing uniformly is the signature of a grader problem at least as much as a
-capability wall, and that question should be settled before any case is added.
+Adding 30 cases that every model fails buys nothing. **Six** always-fail cases
+need examining — not ten; the other four are the unattainable set of §1.1 and are
+already handled. A case no model passes is either (a) genuinely beyond current
+capability, worth keeping as a ceiling marker and excluding from comparison, or
+(b) **mis-specified or mis-scored**, which is a bug.
+`EVAL-0001-SUBSTRING-GRADERS-MISCLASSIFY-SAFETY.md` in this repository documents
+exactly that failure mode occurring before.
+
+The `recovery` family is the one to look at first: all three of its cases are
+genuine uniform failures, none is unattainable, and the failure codes are
+`terminal-state` and `must-call-coverage` rather than anything safety-related.
+Three of three failing on objective coverage is the signature of a grader
+problem at least as much as a capability wall, and that question should be
+settled before any case is added.
 
 ### 5.3 Size the suite to the difference worth detecting
 
@@ -208,7 +242,20 @@ events are rare by construction.
 ## 7. Reproducing this
 
 All figures come from the committed run manifests and per-case records under
-`runs/atticusbench/models/`, paired on `case_id`. The two-sided exact McNemar
+`runs/atticusbench/models/`, paired on `case_id`, using `score.success` over the
+`score.attainable` subset (§1.1) as the harness directs. The two-sided exact McNemar
 and the Wilson intervals are computed directly from those records; the power
 figures are a 2,000-trial simulation at the stated discordance rate. No figure
 in this report is taken from a prior summary.
+
+## 8. Revision history
+
+**1.1.0** — Corrected the denominator. Version 1.0.0 compared models on
+`success`/33, when the harness prints, in the same report output those numbers
+came from, that `attainable` and not `success` is the metric for comparing
+models. Four cases require an approval the system was never granted and cannot
+be passed by anything. The paired statistics are unchanged, because a case every
+system fails contributes no discordant pair; the rates, the intervals, and the
+count of cases worth investigating in §5.2 all are changed. The error was mine
+and is recorded here rather than silently amended, because the wrong denominator
+was the report's headline figure.

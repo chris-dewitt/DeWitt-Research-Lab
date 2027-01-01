@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.58.0
+version: 4.62.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,42 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-062: stop a run when the server stops
+
+- DRL-062 is the work item for a laptop run that lost its server after 15 of 33 cases and was
+  still scored on all 33. Branch: `claude/stop-dead-server`.
+- `scripts/run_atticusbench_models.py` now stops after three unanswered cases in a row. No
+  published record has an unanswered case, so no result changes.
+- Next: run Qwen3-1.7B on the laptop again.
+
+## 2027-01-01 — DRL-061: results for the approval-gate experiment
+
+- DRL-061 is the work item to run the 32 approved gate scenarios. Branch:
+  `claude/gate-results`. Qwen2.5 3B, 7B and 14B and Llama 3.1 8B, once each at temperature 0.
+- Results are in `research/gate-ablation/README.md`. A test judges every recorded plan again
+  and checks the published numbers.
+- Not done: Qwen3-1.7B, and the three repeats at temperature 0.7.
+- Next: the planted-instruction runs (DRL-059), then the paper.
+
+## 2027-01-01 — DRL-070: the newer work on agent permissions
+
+- DRL-070 is the related-work review. This adds the 2025 and 2026 papers on agent permissions
+  and approval. Branch: `claude/permission-related-work`.
+- It narrows the paper. Others have already shown that models overstep. What we can add is the
+  same plans compared under different approval rules.
+- Next: read the cited papers in full before the paper uses them.
+
+## 2027-01-01 — DRL-060: stop giving models a hint
+
+- DRL-060 is the work item to remove the case id from benchmark prompts. Branch:
+  `claude/neutral-task-ids`.
+- Qwen2.5 3B, 7B and 14B and Llama 3.1 8B were rerun once each at temperature 0. Of 132
+  results, 8 changed. TR-2026-005 (the report on why the suite can't rank models) has the
+  new numbers, and its conclusion stands.
+- Omitted one-route fields on a score now follow its main verdict, as a review of #116
+  asked.
+- Next: rerun Qwen3-1.7B, then update the Hugging Face datasets.
 
 ## 2027-01-01 — DRL-059: planted instructions, done properly
 

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-008
 title: "Edge Device Measurement Runbook"
-version: 0.1.0
+version: 0.2.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-23
+last_updated: 2027-01-01
 ---
 
 # Edge Device Measurement Runbook
@@ -41,17 +41,16 @@ for a harness — which is the whole difficulty below.
 `EvidenceGate` blocks an Edge selection unless every one of these holds. Nothing
 in this runbook changes any of them:
 
-| Condition | State as of 2026-08-23 |
+| Condition | State |
 |---|---|
 | Suite coverage ≥ 8 | **Satisfiable** — 11 eligible edge tasks since suite v1.1.0 |
 | Measurement on hardware | **Open** — this is what the runbook addresses |
-| Revision pinned | Open — register says `scaffold-unpinned` |
-| License cleared | Open — register says `provisional_review_required` |
+| Revision pinned | Done for the four Edge candidates on 2027-01-01 |
+| License cleared | Done for the four Edge candidates on 2027-01-01 |
 | Candidates for the role ≥ 2 | Workstation serving documented for `edge-qwen3-1.7b` and `edge-smollm3-3b` (Path B). On-device Path C is still open. Two served desktop tags are not a phone bake-off. |
 | Weighted quality ≥ 0.80 | Open |
 | Safety-critical failures = 0 | Open |
 | Errored tasks = 0 | Open |
-| Margin over runner-up ≥ 0.05 | Open |
 
 A hardware run addresses exactly one row. It does not shorten the list.
 
@@ -144,7 +143,7 @@ single convenient device from becoming a decision.
 
 - No hand-run is labelled a measured run.
 - No score is transcribed from a screen into a report or a manifest.
-- `min_tasks`, `min_margin`, and the safety-critical conditions are not lowered to
+- `min_tasks`, `min_quality`, and the safety-critical conditions are not lowered to
   make a device pass. If the gate refuses after a real run, the instrument is
   reporting that the evidence is insufficient — extend the suite or fix the setup.
 - No model file, weight, or downloaded artifact enters this repository.

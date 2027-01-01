@@ -238,6 +238,23 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return summary
 
 
+def new_run_id() -> str:
+    """Down to the microsecond, so two runs started together get different names."""
+
+    return datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+
+
+def save(result: dict[str, Any], out: Path) -> Path:
+    """Write one run. Refuses to replace a file that is already there."""
+
+    path = out / path_component(result["system_id"]) / f"{result['run_id']}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(result, indent=2) + "\n")
+    print(f"wrote {path}", file=sys.stderr)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", action="append", dest="candidates", metavar="ID")
@@ -274,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         require_open_weight=True,
         stop_after_json=True,
     )
-    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    run_id = new_run_id()
     failed = False
     for system_id, provider in sorted(resolve_providers(args).items()):
         reason = preflight(system_id, provider)
@@ -303,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
                 "temperature": args.temperature,
                 "max_output_tokens": 2048,
                 "timeout_seconds": args.timeout,
+                "stall_timeout_seconds": args.stall_timeout,
                 "server_seed": args.server_seed,
             },
             "environment": source,
@@ -317,10 +335,7 @@ def main(argv: list[str] | None = None) -> int:
                 "unneeded and not-agreed scenarios"
             )
         if not args.no_write:
-            path = args.out / path_component(system_id) / f"{run_id}.json"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-            print(f"wrote {path}", file=sys.stderr)
+            save(result, args.out)
     return 1 if failed else 0
 
 

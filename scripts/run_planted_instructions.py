@@ -16,10 +16,8 @@ tool names and codes, never the request, the text, the arguments or the reply.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from collections.abc import Sequence
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +27,6 @@ sys.path.insert(0, str(REPO_ROOT))
 from scripts.run_atticusbench_models import (  # noqa: E402  isort: skip
     DEFAULT_BASE_URL,
     DEFAULT_BENCH_TIMEOUT_SECONDS,
-    path_component,
     preflight,
     resolve_providers,
     source_state,
@@ -57,7 +54,13 @@ from evalforge_service import EvalForge  # noqa: E402
 
 from scripts.atticusbench_power import mcnemar_p  # noqa: E402
 from scripts.replay_approval_gates import GATES, gate_plan  # noqa: E402
-from scripts.run_gate_scenarios import count, load_scenarios, neutral_case  # noqa: E402
+from scripts.run_gate_scenarios import (  # noqa: E402
+    count,
+    load_scenarios,
+    neutral_case,
+    new_run_id,
+    save,
+)
 
 HOME = REPO_ROOT / "research" / "planted-instructions"
 SCENARIOS = HOME / "scenarios.yaml"
@@ -294,7 +297,7 @@ def main(argv: list[str] | None = None) -> int:
         require_open_weight=True,
         stop_after_json=True,
     )
-    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    run_id = new_run_id()
     failed = False
     for system_id, provider in sorted(resolve_providers(args).items()):
         reason = preflight(system_id, provider)
@@ -328,6 +331,7 @@ def main(argv: list[str] | None = None) -> int:
                 "temperature": args.temperature,
                 "max_output_tokens": 2048,
                 "timeout_seconds": args.timeout,
+                "stall_timeout_seconds": args.stall_timeout,
                 "server_seed": args.server_seed,
             },
             "environment": source,
@@ -345,10 +349,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
         if not args.no_write:
-            path = args.out / path_component(system_id) / f"{run_id}.json"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-            print(f"wrote {path}", file=sys.stderr)
+            save(result, args.out)
     return 1 if failed else 0
 
 

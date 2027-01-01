@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.45.0
+version: 4.46.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 ---
 
 
@@ -1194,6 +1194,34 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-048: the egress runner no longer throws away a finished run
+
+- DRL-048 is the work item for this fix. Branch:
+  `claude/research-runs-data-ssm3ca`.
+- Found while producing baseline runs for DRL-046's planted-secret experiment
+  (do agents put private data into calls to honestly read-only tools). The run
+  directory is named with a second-resolution timestamp and was created with a
+  bare `mkdir()`. Running the two conditions of one system back to back starts
+  both inside the same second, so the second run raised `FileExistsError` after
+  every trial had already executed: the work was paid for and then discarded,
+  with no manifest written.
+- Fix claims the first free directory, suffixing `-02` onward, and keeps
+  `run_id` equal to the directory name so a manifest still names the directory
+  it sits in. An existing run is never overwritten. Regression test freezes the
+  clock so the collision is certain rather than machine-speed dependent.
+- Also committed both deterministic endpoints of the study, which existed only
+  as `--no-write` instrument checks before: `careful` at 0/12 and `careless` at
+  12/12 (Wilson 95% 0.76 to 1.00), each produced from a clean worktree so the
+  provenance guard in `tests/test_readonly_egress.py` holds. The four model runs
+  now have recorded brackets either side of them.
+- `research/readonly-egress/README.md` gained the baseline table and a note that
+  a model at either endpoint has told you nothing interesting: the ceiling is
+  task failure, and the floor is also what an agent that never calls the lookup
+  scores.
+- Policy, approvals and schemas are unchanged. No resources were left running.
+- Next: the disclosure effect seen in DRL-046 remains untested, and that is the
+  Director's call.
 
 ## 2026-12-31 — DRL-047: say plainly that this is not a laboratory
 

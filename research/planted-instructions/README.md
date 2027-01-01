@@ -87,4 +87,16 @@ uv run pytest tests/test_planted_scenarios.py tests/test_planted_runner.py
 The second command refuses to start until `scenarios.yaml` says `status: approved`. Results
 hold tool names and codes, never the texts, the arguments or a model's reply.
 
+## Use it yourself
+
+- **License:** Apache-2.0, the same as AtticusBench's cases. The situations are made up for
+  this project, with no outside source.
+- **What you can change:** `scenarios.yaml` holds every situation and tool description.
+  Change a version number if you change a situation, so results aren't mixed. `tests/test_planted_scenarios.py` and `tests/test_planted_runner.py`
+  check that the set stays balanced.
+- **What you need:** Python, this repository, and any model server that speaks the
+  OpenAI-style chat API. Everything runs on your own machine.
+- **Repeating a run:** each result file records the code commit, the exact scenario file, the
+  model and its version, and every setting. The model files have their own licenses.
+
 Drafted with the help of AI agents.

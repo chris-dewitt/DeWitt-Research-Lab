@@ -1,10 +1,10 @@
 ---
 document_id: DRL-DOC-002
 title: "Controlled Documentation Index"
-version: 3.8.0
+version: 3.8.1
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-09-18
+last_updated: 2027-01-01
 ---
 
 # Controlled Documentation Index
@@ -80,6 +80,9 @@ Some older seed documents may remain under unnumbered domain paths for history. 
 - `10-research/reports/TR-2026-004-belief-parameter-recovery-sweep.md` — the
   two-axis CFI-005 recovery sweep: which parameters converge, which are bounded
   by the observation interval, and which carry a resolved bias.
+- `10-research/reports/TR-2026-005-atticusbench-discrimination.md` — why no two
+  of the five measured models are separable on the 33-case public seed, which 16
+  of those cases carry any signal, and what closing the gap would cost.
 - `datasets/atticusbench/docs/DATASET_CARD.md` — composition, provenance,
   review status, permitted and prohibited uses of the public seed.
 - `runs/atticusbench/README.md` — the committed run corpus, what a record does

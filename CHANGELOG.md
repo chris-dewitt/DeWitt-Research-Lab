@@ -1,13 +1,20 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.35.0
+version: 4.36.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — What the new approval gate catches
+
+- Five models' recorded plans were replayed under the old approval rule and the new one.
+  Under the old rule, all five would have read a colleague's private session without
+  asking. Under the new rule, none did. It cost two extra prompts per model.
+- A plan for a larger experiment is in `research/gate-ablation/`.
 
 ## 2027-01-01 — AtticusBench 0.2.0: more than one right answer
 

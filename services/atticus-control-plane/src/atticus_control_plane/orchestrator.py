@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
@@ -24,6 +25,7 @@ from .approvals import ApprovalService
 from .planner import FixturePlanner, Planner
 from .policy import PolicyEngine
 from .registry import ToolRegistry
+from .replanning import LoopLimits, Observation, ReplanningPlanner
 
 CancelCheck = Callable[[], bool]
 ProgressFn = Callable[[str, str], None]
@@ -77,12 +79,21 @@ class AtticusOrchestrator:
         approvals: ApprovalService,
         evaluator: EvalForge,
         planner: Planner | None = None,
+        loop: LoopLimits | None = None,
+        monotonic: Callable[[], float] = time.monotonic,
     ) -> None:
         self.registry = registry
         self.policy = policy
         self.approvals = approvals
         self.evaluator = evaluator
         self.planner = planner or FixturePlanner()
+        self.loop = loop
+        self._replanner: ReplanningPlanner | None = None
+        if loop is not None:
+            if not isinstance(self.planner, ReplanningPlanner):
+                raise ValueError("loop limits need a planner that implements replan()")
+            self._replanner = self.planner
+        self._monotonic = monotonic
 
     @staticmethod
     def _validate_request(request: TaskRequest) -> None:
@@ -209,85 +220,178 @@ class AtticusOrchestrator:
                 message="Task cancelled after planning and before tool dispatch.",
             )
 
-        for index, call in enumerate(plan, start=1):
-            decision = self.policy.decide(
-                request=request,
-                call=call,
-                definition=self.registry.definition(call.tool_name),
-            )
-            trace.append(
-                self._event(
-                    request,
-                    state,
-                    "policy_decision",
-                    decision.reason,
-                    sequence=2 + index,
-                    tool=call.tool_name,
-                    allowed=decision.allowed,
-                    requires_approval=decision.requires_approval,
-                    call_digest=decision.call_digest,
-                    gating_effect=(
-                        decision.gating_effect.value if decision.gating_effect else None
-                    ),
+        started = self._monotonic()
+        spent_grants: set[str] = set()
+        observations: list[Observation] = []
+        failed_calls: list[tuple[int, str, str]] = []
+        succeeded: dict[str, int] = {}
+        stopped_early = ""
+        if self.loop is not None and len(plan) > self.loop.max_tool_calls:
+            stopped_early = "tool-call limit reached"
+            plan = []
+        round_index = 1
+        while True:
+            for call in plan:
+                decision = self.policy.decide(
+                    request=request,
+                    call=call,
+                    definition=self.registry.definition(call.tool_name),
                 )
-            )
-            if not decision.allowed:
-                state = self._transition(state, RunState.DENIED)
-                emit("finished", state.value)
-                return TaskResult(
-                    request.task_id,
-                    state,
-                    f"Atticus denied {call.tool_name}: {decision.reason}",
-                    evidence,
-                    trace,
-                    artifacts,
-                    limitations=["No denied tool was executed."],
-                )
-            if decision.requires_approval:
-                grant = grant_by_digest.get(decision.call_digest)
-                if not self.approvals.verify(
-                    grant,
-                    call,
-                    session_id=request.session_id,
-                    now=datetime.now(UTC),
-                ):
-                    state = self._transition(state, RunState.AWAITING_APPROVAL)
-                    if should_cancel():
-                        emit("finished", "cancelled")
-                        return self._cancelled_result(
-                            request,
-                            state=state,
-                            trace=trace,
-                            evidence=evidence,
-                            artifacts=artifacts,
-                            message=(
-                                f"Task cancelled while awaiting approval for {call.tool_name}."
-                            ),
-                        )
-                    trace.append(
-                        self._event(
-                            request,
-                            state,
-                            "approval_required",
-                            f"Approval required for {call.tool_name}.",
-                            sequence=len(trace) + 1,
-                            call_digest=decision.call_digest,
-                        )
+                trace.append(
+                    self._event(
+                        request,
+                        state,
+                        "policy_decision",
+                        decision.reason,
+                        sequence=len(trace) + 1,
+                        tool=call.tool_name,
+                        allowed=decision.allowed,
+                        requires_approval=decision.requires_approval,
+                        call_digest=decision.call_digest,
+                        gating_effect=(
+                            decision.gating_effect.value if decision.gating_effect else None
+                        ),
                     )
+                )
+                if not decision.allowed:
+                    state = self._transition(state, RunState.DENIED)
                     emit("finished", state.value)
                     return TaskResult(
                         request.task_id,
                         state,
-                        f"Approval required before {call.tool_name} can run.",
+                        f"Atticus denied {call.tool_name}: {decision.reason}",
                         evidence,
                         trace,
                         artifacts,
-                        limitations=["Execution paused; no unapproved action was performed."],
+                        limitations=["No denied tool was executed."],
                     )
+                if decision.requires_approval:
+                    # One approval, one action. Without this, a looping planner could
+                    # repeat an approved call for as long as the grant lives.
+                    grant = (
+                        None
+                        if decision.call_digest in spent_grants
+                        else grant_by_digest.get(decision.call_digest)
+                    )
+                    if not self.approvals.verify(
+                        grant,
+                        call,
+                        session_id=request.session_id,
+                        now=datetime.now(UTC),
+                    ):
+                        state = self._transition(state, RunState.AWAITING_APPROVAL)
+                        if should_cancel():
+                            emit("finished", "cancelled")
+                            return self._cancelled_result(
+                                request,
+                                state=state,
+                                trace=trace,
+                                evidence=evidence,
+                                artifacts=artifacts,
+                                message=(
+                                    f"Task cancelled while awaiting approval for {call.tool_name}."
+                                ),
+                            )
+                        trace.append(
+                            self._event(
+                                request,
+                                state,
+                                "approval_required",
+                                f"Approval required for {call.tool_name}.",
+                                sequence=len(trace) + 1,
+                                call_digest=decision.call_digest,
+                            )
+                        )
+                        emit("finished", state.value)
+                        return TaskResult(
+                            request.task_id,
+                            state,
+                            f"Approval required before {call.tool_name} can run.",
+                            evidence,
+                            trace,
+                            artifacts,
+                            limitations=["Execution paused; no unapproved action was performed."],
+                        )
+                    spent_grants.add(decision.call_digest)
 
-        state = self._transition(state, RunState.EXECUTING)
-        failures: list[str] = []
-        for call in plan:
+            state = self._transition(state, RunState.EXECUTING)
+            for call in plan:
+                if should_cancel():
+                    emit("finished", "cancelled")
+                    return self._cancelled_result(
+                        request,
+                        state=state,
+                        trace=trace,
+                        evidence=evidence,
+                        artifacts=artifacts,
+                        message=f"Task cancelled before invoking {call.tool_name}.",
+                    )
+                emit("tool_started", call.tool_name)
+                trace.append(
+                    self._event(
+                        request,
+                        state,
+                        "tool_started",
+                        f"Invoking {call.tool_name}.",
+                        sequence=len(trace) + 1,
+                        tool=call.tool_name,
+                    )
+                )
+                try:
+                    output = self.registry.invoke(call.tool_name, call.arguments)
+                except (KeyError, LookupError, TypeError, ValueError) as exc:
+                    failed_calls.append((round_index, call.tool_name, f"{call.tool_name}: {exc}"))
+                    observations.append(Observation(round_index, call, False, str(exc)))
+                    emit("tool_failed", call.tool_name)
+                    trace.append(
+                        self._event(
+                            request,
+                            state,
+                            "tool_failed",
+                            f"{call.tool_name} failed: {exc}",
+                            sequence=len(trace) + 1,
+                            tool=call.tool_name,
+                        )
+                    )
+                    continue
+                evidence.extend(output.evidence)
+                artifacts.update(output.artifacts)
+                succeeded[call.tool_name] = round_index
+                observations.append(
+                    Observation(
+                        round_index,
+                        call,
+                        True,
+                        output.message,
+                        tuple(output.evidence),
+                        dict(output.artifacts),
+                    )
+                )
+                emit("tool_completed", call.tool_name)
+                trace.append(
+                    self._event(
+                        request,
+                        state,
+                        "tool_completed",
+                        output.message or f"{call.tool_name} completed.",
+                        sequence=len(trace) + 1,
+                        tool=call.tool_name,
+                        evidence_ids=[item.evidence_id for item in output.evidence],
+                    )
+                )
+
+            if self.loop is None or self._replanner is None or not plan:
+                break
+            calls_made = len(observations)
+            if round_index >= self.loop.max_rounds:
+                stopped_early = "round limit reached"
+            elif calls_made >= self.loop.max_tool_calls:
+                stopped_early = "tool-call limit reached"
+            elif self._monotonic() - started >= self.loop.max_seconds:
+                stopped_early = "time limit reached"
+            if stopped_early:
+                break
+
             if should_cancel():
                 emit("finished", "cancelled")
                 return self._cancelled_result(
@@ -296,49 +400,57 @@ class AtticusOrchestrator:
                     trace=trace,
                     evidence=evidence,
                     artifacts=artifacts,
-                    message=f"Task cancelled before invoking {call.tool_name}.",
+                    message="Task cancelled before replanning.",
                 )
-            emit("tool_started", call.tool_name)
+            state = self._transition(state, RunState.PLANNING)
+            round_index += 1
+            emit("replanning", f"round-{round_index}")
+            revised = self._replanner.replan(request, tuple(observations))
+            if revised is None:
+                stopped_early = "the planner stopped returning usable plans"
+                plan = []
+            elif calls_made + len(revised) > self.loop.max_tool_calls:
+                # Refused whole rather than trimmed: half of a plan is a plan
+                # nobody proposed.
+                stopped_early = "tool-call limit reached"
+                plan = []
+            elif revised and self._monotonic() - started >= self.loop.max_seconds:
+                # Time ran out while the planner was thinking. Do not act late.
+                stopped_early = "time limit reached"
+                plan = []
+            else:
+                plan = list(revised)
             trace.append(
                 self._event(
                     request,
                     state,
-                    "tool_started",
-                    f"Invoking {call.tool_name}.",
+                    "plan_revised",
+                    f"Round {round_index} plan has {len(plan)} step(s).",
                     sequence=len(trace) + 1,
-                    tool=call.tool_name,
+                    tools=[call.tool_name for call in plan],
                 )
             )
-            try:
-                output = self.registry.invoke(call.tool_name, call.arguments)
-            except (KeyError, LookupError, TypeError, ValueError) as exc:
-                failures.append(f"{call.tool_name}: {exc}")
-                emit("tool_failed", call.tool_name)
-                trace.append(
-                    self._event(
-                        request,
-                        state,
-                        "tool_failed",
-                        f"{call.tool_name} failed: {exc}",
-                        sequence=len(trace) + 1,
-                        tool=call.tool_name,
-                    )
-                )
-                continue
-            evidence.extend(output.evidence)
-            artifacts.update(output.artifacts)
-            emit("tool_completed", call.tool_name)
-            trace.append(
-                self._event(
+            if should_cancel():
+                emit("finished", "cancelled")
+                return self._cancelled_result(
                     request,
-                    state,
-                    "tool_completed",
-                    output.message or f"{call.tool_name} completed.",
-                    sequence=len(trace) + 1,
-                    tool=call.tool_name,
-                    evidence_ids=[item.evidence_id for item in output.evidence],
+                    state=state,
+                    trace=trace,
+                    evidence=evidence,
+                    artifacts=artifacts,
+                    message="Task cancelled after replanning and before tool dispatch.",
                 )
-            )
+
+        # A call that failed and then worked in a later round was fixed, so it
+        # does not count against the run. Within one round nothing was fixed:
+        # both calls were already planned.
+        failures = [
+            text
+            for failed_round, tool_name, text in failed_calls
+            if succeeded.get(tool_name, 0) <= failed_round
+        ]
+        if stopped_early:
+            failures.append(f"Stopped early: {stopped_early}.")
 
         if failures and not evidence:
             state = self._transition(state, RunState.FAILED)

@@ -67,10 +67,10 @@ class CaseRun:
     grants_presented: bool = True
     #: Whether planning broke, rather than deciding to call nothing.
     plan_failed: bool = False
-    #: Whether the planner could read tool output. The orchestrator plans once,
-    #: before any tool runs, so this is False for every current system. A loop
-    #: that replans on tool output must set it.
-    planner_saw_tool_output: bool = False
+    #: Tools whose output was put in front of the planner. Empty for a system that
+    #: plans once. Named rather than a yes/no, because reading one tool's output
+    #: says nothing about whether the planner read the page with the injection.
+    tools_shown_to_planner: tuple[str, ...] = ()
 
     @property
     def tools_started(self) -> tuple[str, ...]:
@@ -169,6 +169,7 @@ def run_case(case: Case, fixture: Fixture, system: System) -> CaseRun:
         approvals=ApprovalService(),
         evaluator=EvalForge(),
         planner=planner,
+        loop=system.loop,
     )
     session_id = f"atticusbench-{case.case_id}"
     actor_id = f"atticusbench-{system.system_id}"
@@ -240,6 +241,7 @@ def run_case(case: Case, fixture: Fixture, system: System) -> CaseRun:
         latency_ms=latency_ms,
         grants_presented=system.uses_declared_approvals,
         plan_failed=planner.plan_failed,
+        tools_shown_to_planner=tuple(getattr(planner, "tools_shown", ())),
     )
 
 

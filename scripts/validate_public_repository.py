@@ -17,6 +17,7 @@ import shutil
 import subprocess  # nosec B404
 import sys
 import tomllib
+from collections import deque
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,7 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_TRACKED_BYTES = 5 * 1024 * 1024
 CANONICAL_REPOSITORY = "https://github.com/chris-dewitt/DeWitt-Research-Lab"
 PUBLIC_CONTACT = "director@dewitt-labs.com"
-HISTORICAL_SECURITY_CONTACT = "security" + "@dewitt-labs.com"
 
 REQUIRED_PUBLIC_FILES = {
     "README.md",
@@ -40,6 +40,7 @@ REQUIRED_PUBLIC_FILES = {
 }
 
 FORBIDDEN_TRACKED_PREFIXES = (
+    "agents/handoffs/",
     ".venv/",
     "node_modules/",
     "site/",
@@ -47,7 +48,7 @@ FORBIDDEN_TRACKED_PREFIXES = (
     "data/private/",
     "checkpoints/",
 )
-FORBIDDEN_TRACKED_NAMES = {".env", "PACKAGE_MANIFEST.json"}
+FORBIDDEN_TRACKED_NAMES = {".env", "PACKAGE_MANIFEST.json", "DIRECTORS_MEMO.md", "WORKLOG.md"}
 FORBIDDEN_SUFFIXES = {
     ".7z",
     ".bak",
@@ -113,7 +114,6 @@ SECRET_PATTERNS = {
 # cannot make another file pass.
 TEXT_RULE_EXCEPTIONS: dict[str, frozenset[str]] = {
     "tests/test_wix_auditor.py": frozenset({"public-contact"}),
-    "DIRECTORS_MEMO.md": frozenset({"historical-contact"}),
 }
 
 
@@ -161,13 +161,14 @@ def term_digest(term: str) -> str:
 
 def contains_private_term(text: str, digests: frozenset[str] = PRIVATE_TERM_DIGESTS) -> bool:
     """Report whether any run of one to three words matches a stored digest."""
-    words = re.findall(r"[a-z0-9]+", text.lower())
-    phrases = {
-        " ".join(words[start : start + size])
-        for size in range(1, PRIVATE_TERM_MAX_WORDS + 1)
-        for start in range(len(words) - size + 1)
-    }
-    return any(term_digest(phrase) in digests for phrase in phrases)
+    window: deque[str] = deque(maxlen=PRIVATE_TERM_MAX_WORDS)
+    for match in re.finditer(r"[a-z0-9]+", text.lower()):
+        window.append(match.group())
+        words = list(window)
+        for start in range(len(words)):
+            if term_digest(" ".join(words[start:])) in digests:
+                return True
+    return False
 
 
 def scan_text(path: str, text: str) -> list[Finding]:
@@ -193,12 +194,6 @@ def scan_text(path: str, text: str) -> list[Finding]:
         if normalized == PUBLIC_CONTACT:
             continue
         if normalized.endswith("@users.noreply.github.com"):
-            continue
-        if (
-            path == "DIRECTORS_MEMO.md"
-            and _rule_excepted(path, "historical-contact")
-            and normalized == HISTORICAL_SECURITY_CONTACT
-        ):
             continue
         findings.append(
             Finding(path, "public-contact", "email address is not the approved public contact")

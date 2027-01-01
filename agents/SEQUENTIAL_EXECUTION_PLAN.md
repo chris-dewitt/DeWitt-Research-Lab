@@ -1,10 +1,10 @@
 ---
 document_id: DRL-AGT-901
 title: "Sequential Agent Execution Plan"
-version: 3.0.0
+version: 3.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 # Sequential Agent Execution Plan
@@ -46,11 +46,10 @@ Where the diagram shows parallel-ready dependencies, the human operator may stil
 ## Gate before every mission
 
 1. Previous PR merged or explicitly marked integration-ready.
-2. `WORKLOG.md` contains a complete handoff.
+2. The previous pull request contains a complete handoff.
 3. Foundation validation passes on the inherited commit.
 4. No unresolved blocker affects the mission’s owned contracts.
 5. Required ADRs are approved.
-6. Agent reserves the mission and branch in the worklog.
 
 ## Return loops
 

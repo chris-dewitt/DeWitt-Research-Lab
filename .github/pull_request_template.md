@@ -8,7 +8,7 @@
 ## Authoritative specifications
 
 - [ ] Laboratory Bible
-- [ ] `DIRECTORS_MEMO.md` reviewed and updated when required
+- [ ] `docs/00-program/DECISION_REGISTER.md` reviewed and updated when required
 - [ ] `docs/00-program/ADR_APPROVAL_QUEUE.md` checked
 - [ ] Project SPEC
 - [ ] ADR(s), if required

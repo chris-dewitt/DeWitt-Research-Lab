@@ -1,7 +1,7 @@
 ---
 document_id: DRL-AGT-006
 title: "Agent Mission 06: Brand, Workshop Website, and Public Experience"
-version: 4.3.0
+version: 4.4.0
 status: APPROVED EXECUTION MISSION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -17,14 +17,13 @@ responsive, and truthful.
 
 ## Operating contract
 
-This mission is executed on a dedicated feature branch and ends in a reviewable pull request. Before changing files, the agent must read `LABORATORY_BIBLE.md`, root `AGENTS.md`, `docs/00-program/SPECIFICATION_MAP.md`, `docs/00-program/DECISION_REGISTER.md`, the current `WORKLOG.md`, this mission, and every listed prerequisite.
+This mission is executed on a dedicated feature branch and ends in a reviewable pull request. Before changing files, the agent must read `LABORATORY_BIBLE.md`, root `AGENTS.md`, `docs/00-program/SPECIFICATION_MAP.md`, `docs/00-program/DECISION_REGISTER.md`, the latest merged pull requests, this mission, and every listed prerequisite.
 
 The agent must not silently reinterpret the laboratory. Missing or contradictory decisions become a documented blocker or an ADR proposal. All external factual or technical assumptions that could have changed must be revalidated against authoritative primary documentation and entered in the technical reference register.
 
 ## Branch, commit, and pull-request protocol
 
 - Create a branch named `agent/<mission-number>-<short-scope>` from the latest approved integration branch.
-- Reserve the mission in `WORKLOG.md` before modifying controlled files.
 - Commit after coherent work packages; avoid one giant undifferentiated commit.
 - Rebase or merge the latest integration branch before final verification.
 - Open a pull request containing requirement IDs, changed contracts, ADRs, test evidence, security/privacy impact, documentation impact, known limitations, and exact handoff state.
@@ -44,7 +43,7 @@ The agent must not silently reinterpret the laboratory. Missing or contradictory
 1. Implemented or revised artifacts owned by the mission.
 2. Automated tests or executable validation for every material behavior.
 3. Updated controlled documentation and requirement traceability.
-4. A completed handoff ledger entry using `agents/HANDOFF_TEMPLATE.md`.
+4. A handoff in the pull request description, using `agents/HANDOFF_TEMPLATE.md`.
 5. A list of decisions made, assumptions retained, unresolved blockers, and follow-on issues.
 6. Evidence that relevant local and CI commands pass.
 

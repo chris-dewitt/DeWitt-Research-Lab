@@ -46,7 +46,6 @@ required = [
     "TRADEMARK_POLICY.md",
     "SECURITY.md",
     "ROADMAP.md",
-    "WORKLOG.md",
     "OPEN_RESEARCH_CHARTER.md",
     "OPEN_SOURCE_IDENTITY_UPGRADE.md",
     "docs/08-web-brand/DOMAIN_AND_WIX_INTEGRATION.md",

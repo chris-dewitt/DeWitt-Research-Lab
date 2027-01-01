@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.48.0
+version: 4.49.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -13,6 +13,7 @@ last_updated: 2027-01-01
 
 - Removed outdated planning documents and shortened others.
 - The public-source check is stricter.
+- Technical decisions now live in `docs/00-program/DECISION_REGISTER.md`.
 
 ## 2027-01-01 — Models that see their results don't score higher
 
@@ -395,7 +396,7 @@ last_updated: 2027-01-01
   answered 404, because the Pages site record had been re-created and no
   deployment had landed on it since.
 - The build itself was never at fault. Diagnosis and the remaining Director
-  action are recorded in `WORKLOG.md`.
+  action are in the pull request.
 
 ## 2026-08-23 — Local Atticus run records and integrated demo coverage
 
@@ -493,12 +494,6 @@ last_updated: 2027-01-01
   research gates stay evidence-based rather than visibility-based, the
   fail-closed tracked-source audit becomes the only automated check and must not
   be weakened to pass a commit, and corrections are published rather than erased.
-- RES-024 records deliberately what the allowlist previously withheld and is now
-  public: the Directors Memo including the open DIR-006 and DIR-007
-  deliberations, `LICENSE-STRATEGY.md`, `COMMERCIAL_SUSTAINABILITY.md`, the
-  worklog, 24 agent handoffs, and every `DRAFT` or `IN REVIEW` controlled
-  document including `TR-2026-002` and its preliminary novelty scan. Each keeps
-  its real status label; publishing unfinished work as unfinished is the intent.
 
 ## 2026-08-19 — Resolution diagnostic and the research/cfi ratification
 
@@ -596,7 +591,7 @@ last_updated: 2027-01-01
   `https://www.dewitt-labs.com`.
 - Recorded the founder's full name as Christopher Noxon DeWitt in
   founder-identity lines, controlled-document ownership, and copyright; other
-  operational references now use "the Director" (RES-012).
+  operational references now use "the Director".
 
 ## 2026-08-01 — Contributor routes and good-first issues
 
@@ -631,7 +626,7 @@ last_updated: 2027-01-01
   `linked_workflow` artifact binding Atlas, FedLens, BalanceLab, report, and
   evaluation digests (`tests/integration/test_evidence_to_scenario_trace.py`).
 - Documentation: integrated demo maturity table, traceability for DRL-SYS-008,
-  Director's Memo implementation truth, and issue-register evidence updated.
+  Implementation records and issue-register evidence updated.
 - Model bake-off winner remains DIR-004 (scaffold only).
 
 ## 2026-07-28 — First implementation missions merged

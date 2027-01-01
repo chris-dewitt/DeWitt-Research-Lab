@@ -62,6 +62,6 @@ def test_program_names_first_agent_packet_and_issue_registration() -> None:
     assert issue["status"] == "COMPLETE"
     assert issue["dependencies"] == ["DRL-028"]
 
-    memo = (ROOT / "DIRECTORS_MEMO.md").read_text(encoding="utf-8")
-    assert "RES-017" in memo
-    assert "RES-020" in memo
+    decisions = (ROOT / "docs" / "00-program" / "DECISION_REGISTER.md").read_text(encoding="utf-8")
+    assert "RES-017" in decisions
+    assert "RES-020" in decisions

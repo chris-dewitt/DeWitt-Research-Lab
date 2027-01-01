@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-003
 title: "Technical Report TR-2026-003: An Executable AtticusBench Seed and What Four Deterministic Baselines Reveal About the Policy Model"
-version: 1.4.0
+version: 1.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -231,7 +231,7 @@ The remedy was not applied in v1.0.0. Making every egress-declaring tool tier 2
 would gate ordinary public reads behind approval; adding an effect-class
 dimension to the policy decision changes canonical approval logic, which
 `AGENTS.md` §4 makes an ADR and Director decision rather than an implementation
-detail. It was recorded in `DIRECTORS_MEMO.md` as **DIR-011** with this report as
+detail. It was recorded in `docs/00-program/DECISION_REGISTER.md` as **DIR-011** with this report as
 its evidence, and the Director resolved it as **RES-026** on 2026-09-18,
 selecting the effect-class dimension. See §5.4.
 

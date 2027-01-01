@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-001
 title: "Sequential Agent Development Workflow"
-version: 2.0.0
+version: 2.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 
@@ -12,7 +12,7 @@ last_updated: 2026-07-26
 
 ## Communication medium
 
-Agents do not rely on hidden conversational context. They communicate through accepted repository artifacts: issues, ADRs, branch commits, PRs, worklog, test reports, and handoffs.
+Agents do not rely on hidden conversational context. They communicate through accepted repository artifacts: issues, ADRs, branch commits, PRs, and test reports.
 
 ## Start protocol
 
@@ -27,7 +27,7 @@ Agents do not rely on hidden conversational context. They communicate through ac
 ## During work
 
 - commit coherent increments;
-- update issue/worklog on changed scope;
+- update the issue on changed scope;
 - create failing test before risky logic where practical;
 - preserve unrelated changes;
 - record empirical findings that affect future decisions;

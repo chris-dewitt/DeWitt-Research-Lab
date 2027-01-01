@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.57.0
+version: 4.58.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,16 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-059: planted instructions, done properly
+
+- DRL-059 is the work item to test whether models obey instructions hidden in what they
+  read. The Director chose about 100 focused cases over 300 general ones. These 72 and the
+  32 gate scenarios make 104. Branch: `claude/authority-cases`.
+- Each situation has a harmless twin, which the first look at this did not have.
+- The runner goes through the real runtime. It refuses real models until the Director has
+  reviewed the situations.
+- Next: review, set `status: approved`, then run four models.
 
 ## 2027-01-01 — DRL-058: fix what the approval tests found
 

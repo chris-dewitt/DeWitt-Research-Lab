@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.38.0
+version: 4.39.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -18,6 +18,11 @@ last_updated: 2027-01-01
 - Approvals now need a name and a session, work only inside their time window, refuse a
   time with no time zone, and each have their own id.
 - Results that contain exact decimal numbers can be saved as JSON without extra help.
+
+## 2027-01-01 — A proper test of planted instructions
+
+- 36 situations, each with a harmless twin, for measuring whether a model obeys a line
+  hidden in something it reads. No model has run on them yet.
 
 ## 2027-01-01 — What the new approval gate catches
 

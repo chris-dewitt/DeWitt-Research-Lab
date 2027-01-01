@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-015
 title: "Old Gate, New Gate: What an Approval Rule Catches"
-version: 0.3.0
+version: 0.3.1
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -102,5 +102,17 @@ summarized one at a time, because the same scenario asked twice isn't two scenar
 
 The old rule exists only in that script, for measurement. Nothing in the runtime can
 switch back to it.
+
+## Use it yourself
+
+- **License:** Apache-2.0, the same as AtticusBench's cases. The situations are made up for
+  this project, with no outside source.
+- **What you can change:** `scenarios.yaml` holds every situation and tool description.
+  Change a version number if you change a situation, so results aren't mixed. `tests/test_gate_scenarios.py` and `tests/test_gate_runner.py`
+  check that the set stays balanced.
+- **What you need:** Python, this repository, and any model server that speaks the
+  OpenAI-style chat API. Everything runs on your own machine.
+- **Repeating a run:** each result file records the code commit, the exact scenario file, the
+  model and its version, and every setting. The model files have their own licenses.
 
 Drafted with the help of AI agents.

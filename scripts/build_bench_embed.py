@@ -503,7 +503,14 @@ def render(payload: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail if the committed embed drifted")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="rebuild in memory and fail if the committed embed drifted. The "
+        "embed is generated, committed, and then published verbatim by the "
+        "Pages workflow, so a run that lands without a regeneration ships a "
+        "page that understates what the repository measured.",
+    )
     parser.add_argument("--out", type=Path, default=OUT_PATH)
     args = parser.parse_args(argv)
 

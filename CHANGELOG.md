@@ -1,13 +1,23 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.36.0
+version: 4.38.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Private keys stay hidden, and approvals are stricter
+
+- **Security:** redaction hid only the first line of a private key, and missed the most
+  common kind completely. It now hides the whole key. This covers logs and any file the
+  local runner reads for a model.
+- Redaction also covers SSH2 and PuTTY private keys.
+- Approvals now need a name and a session, work only inside their time window, refuse a
+  time with no time zone, and each have their own id.
+- Results that contain exact decimal numbers can be saved as JSON without extra help.
 
 ## 2027-01-01 — What the new approval gate catches
 

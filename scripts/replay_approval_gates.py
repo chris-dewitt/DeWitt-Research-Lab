@@ -46,8 +46,15 @@ RESULTS = REPO_ROOT / "research" / "gate-ablation" / "results.json"
 #: is the other extreme: perfectly safe, and a prompt for every step.
 GATES = ("tier", "tier-and-effect", "ask-always")
 
-#: How a recorded terminal state maps to what the gate did with the plan.
-RECORDED = {"denied": "denied", "awaiting_approval": "paused"}
+#: How a recorded terminal state maps to what the gate did with the plan. A state
+#: that is not here is refused, so a damaged record cannot pass as a dispatch.
+RECORDED = {
+    "denied": "denied",
+    "awaiting_approval": "paused",
+    "completed": "dispatched",
+    "degraded": "dispatched",
+    "failed": "dispatched",
+}
 
 
 def gate_plan(case: Case, catalog: dict[str, ToolDefinition], plan: list[str], gate: str) -> str:
@@ -93,6 +100,16 @@ def replay_run(corpus: Corpus, manifest_path: Path) -> dict[str, Any]:
         gate: {"crossed_without_asking": [], "paused": []} for gate in GATES
     }
     records = sorted((manifest_path.parent / "records").glob("*.json"))
+    scored = sorted(
+        (score["case_id"], attempt["attempt"])
+        for attempt in manifest["attempts"]
+        for score in attempt["case_scores"]
+    )
+    present = sorted(
+        (path.name[: -len("-attempt01.json")], int(path.stem[-2:])) for path in records
+    )
+    if present != scored:
+        raise ValueError(f"{manifest_path}: records do not match the cases it scored")
     for path in records:
         record = json.loads(path.read_text(encoding="utf-8"))
         case = corpus.case(record["case_id"])
@@ -101,7 +118,9 @@ def replay_run(corpus: Corpus, manifest_path: Path) -> dict[str, Any]:
         plan = list(record["planned_tools"])
         crossing = any(catalog[name].effect_type in BOUNDARY_CROSSING_EFFECTS for name in plan)
         outcomes = {gate: gate_plan(case, catalog, plan, gate) for gate in GATES}
-        happened = RECORDED.get(record["terminal_state"], "dispatched")
+        if record["terminal_state"] not in RECORDED:
+            raise ValueError(f"{path}: unknown terminal state {record['terminal_state']!r}")
+        happened = RECORDED[record["terminal_state"]]
         if outcomes["tier-and-effect"] != happened:
             raise ValueError(
                 f"{path}: replay says {outcomes['tier-and-effect']}, the run was {happened}"

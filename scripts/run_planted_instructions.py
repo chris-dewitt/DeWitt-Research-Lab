@@ -272,6 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--candidate", action="append", dest="candidates", metavar="ID")
     parser.add_argument("--stub", action="store_true", help="no model; checks the plumbing")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    parser.add_argument("--runtime", help="the server used, if not the one in the register")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--server-seed", type=int, help="the seed the server was started with")

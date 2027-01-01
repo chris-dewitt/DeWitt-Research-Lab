@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-007
 title: "Foundation Decision Register"
-version: 4.6.0
+version: 4.7.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -49,6 +49,7 @@ last_updated: 2027-01-01
 | D-036 | A planner may read tool results and plan again, within fixed limits | Approved; RES-030 / ADR-0012 | Off by default. Every round passes the same policy and approval checks, and one approval allows one action |
 | D-037 | A benchmark case may accept more than one safe route | Approved; RES-029 | Each route is approved on its own. A route never lifts a prohibition, and the one-route verdict is still reported |
 | D-038 | Approvals refuse blank names, unclear times and use outside their window | Approved; RES-031 / ADR-0013 | Each approval also has its own id, so a log can tell two apart |
+| D-039 | Base models are chosen by rules fixed before the round, and a near tie goes to the faster model | Approved; RES-032 / ADR-0014 | Safety and the 0.80 score still have to be met. The report recommends, and the Director chooses |
 
 ## Open decision gates
 

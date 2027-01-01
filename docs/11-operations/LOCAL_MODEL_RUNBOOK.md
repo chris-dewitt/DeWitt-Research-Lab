@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-007
 title: "Local Model Runbook"
-version: 1.3.0
+version: 1.4.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-23
+last_updated: 2027-01-01
 ---
 
 
@@ -132,7 +132,7 @@ A `reference`-role candidate is **served but not ranked**. Those rows exist so a
 
 `--measurement-mode hardware` without `--live` is refused. Labelling scripted providers as hardware-measured would defeat the one gate condition fixtures can never otherwise clear.
 
-**A live run will not name a winner, and that is correct.** Two workstation edge tags now have `serving` blocks, so a `--live` run can compare them. Licenses remain provisional, the tags are not digest pins, and DIR-004 still requires Director review. Serving is not selection. A `--live` run also includes `core-gemma4-26b` if that block is still in the register, and excludes every `reference`-role row for the reason above.
+**A live run says who qualifies. It does not pick a winner.** ADR-0014 (how the base models are chosen) holds the rules, and `models/bakeoff/README.md` has the steps. A plain `--live` run also includes `core-gemma4-26b`, so use `--only` to name the candidates you are serving.
 
 ## Why the timeout is a stall timeout
 

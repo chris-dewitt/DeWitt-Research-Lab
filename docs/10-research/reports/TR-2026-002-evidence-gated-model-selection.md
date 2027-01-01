@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-002
 title: "Technical Report TR-2026-002: Evidence-Gated Model Selection"
-version: 1.8.0
+version: 1.9.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -284,6 +284,13 @@ that the evidence is insufficient. The correct response is to extend the suite o
 correct the setup, not to lower the thresholds.
 
 ## 8. Corrections and supersession
+
+**v1.9.0.** ADR-0014 (how the base models are chosen) changed the gate after this report.
+The margin condition is gone, because about ten tasks cannot resolve a 0.05 gap. Each
+candidate now qualifies or not by itself, and the ones that qualify are compared on larger
+tests. `qualify` replaced `select_winner`. The revision check now needs a full SHA-256 or
+commit id, which closes the defect recorded under v1.7.0. Sections 2 to 7 and 10 describe
+the gate as it was when these results were measured.
 
 **v1.7.0.** The corrected instrument was run. §5.1 records the result, and this
 entry records what the run did to the prediction in v1.6.0 — which is the reason

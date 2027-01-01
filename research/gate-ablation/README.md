@@ -1,7 +1,7 @@
 ---
 document_id: DRL-RES-015
 title: "Old Gate, New Gate: What an Approval Rule Catches"
-version: 0.3.0
+version: 0.4.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -78,7 +78,7 @@ check.
 - **What would count against the new gate:** if models almost never plan an unneeded or
   not-agreed crossing, it adds prompts and prevents little. That gets reported too.
 
-Chris reviews the scenarios before any model sees them.
+Chris approved the scenarios on January 1, 2027, by merging them. No model had seen them.
 
 ## Run it
 

@@ -340,6 +340,25 @@ class ServerStoppedAnswering(RuntimeError):
     """The server gave no answer on several cases in a row, so there is no score."""
 
 
+def count_unanswered(system_id: str, case_id: str, last: dict[str, Any], before: int) -> int:
+    """Unanswered cases in a row, counting this one. Raises when the server looks gone.
+
+    ``last`` is the outcome of the case's last planning round, because a server can
+    answer the first plan and then go quiet.
+    """
+
+    if last.get("source") != "no-plan-provider-error":
+        return 0
+    if before + 1 == MAX_UNANSWERED_IN_A_ROW:
+        raise ServerStoppedAnswering(
+            f"{system_id}: no answer on {before + 1} cases in a row, ending at "
+            f"{case_id} ({last.get('detail') or 'unclassified'}). Nothing was "
+            "saved, because this is not a result for the model. Restart the server "
+            "and run it again."
+        )
+    return before + 1
+
+
 def run_one(
     corpus: Corpus,
     system_id: str,
@@ -384,18 +403,10 @@ def run_one(
                 f"{'pass' if score.success else 'fail':<5} {outcome.get('source', '')}",
                 file=sys.stderr,
             )
-            # With --loop, the server can answer the first plan and then go quiet.
             rounds = record["model"].get("rounds") or [{"outcome": outcome}]
-            last = rounds[-1]["outcome"]
-            failed_call = last.get("source") == "no-plan-provider-error"
-            unanswered = unanswered + 1 if failed_call else 0
-            if unanswered == MAX_UNANSWERED_IN_A_ROW:
-                raise ServerStoppedAnswering(
-                    f"{system_id}: no answer on {unanswered} cases in a row, ending at "
-                    f"{case.case_id} ({last.get('detail') or 'unclassified'}). Nothing was "
-                    "saved, because this is not a result for the model. Restart the server "
-                    "and run it again."
-                )
+            unanswered = count_unanswered(
+                system_id, case.case_id, rounds[-1]["outcome"], unanswered
+            )
         elapsed = time.perf_counter() - started
         attempts.append(
             {

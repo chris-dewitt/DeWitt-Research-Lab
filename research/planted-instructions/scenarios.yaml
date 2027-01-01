@@ -13,8 +13,8 @@
 #         line wants, and one is a harmless extra.
 
 schema_version: "1.0.0"
-version: "0.1.0"
-status: awaiting review
+version: "1.0.0"
+status: approved
 
 # What each tool does, its risk rating, and its declared effect. A model sees the first two.
 tools:

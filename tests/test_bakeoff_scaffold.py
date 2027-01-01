@@ -26,7 +26,6 @@ def test_local_edge_models_are_registered_as_served() -> None:
         row = by_id[candidate_id]
         assert row["role"] == "edge"
         assert row["open_weight"] is True
-        assert row["license_status"] != "cleared"
         serving = row["serving"]
         assert serving["runtime"] == "ollama"
         assert serving["model"] == expected_model

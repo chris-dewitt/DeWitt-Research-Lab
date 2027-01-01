@@ -1,13 +1,13 @@
 """Tests for the Stage-B bake-off harness.
 
 The load-bearing assertions here are the negative ones. A harness that ranks
-candidates is easy; a harness that refuses to name a winner when the evidence is
-thin is the thing DIR-004 actually needs, so most of these tests try to make it
-declare one and check that it won't.
+candidates is easy; refusing one when the evidence is thin is what DIR-004 needs, so
+most of these tests try to get a candidate through and check that it can't.
 """
 
 from __future__ import annotations
 
+import configparser
 import statistics
 from dataclasses import replace
 from pathlib import Path
@@ -23,19 +23,21 @@ from drl_ai_core import (
     TaskResult,
     grade_response,
     load_task_suite,
+    qualify,
     run_bakeoff,
     run_candidate,
-    select_winner,
 )
 from drl_ai_core.bakeoff import BakeoffCandidate
 from drl_ai_core.bakeoff_harness import (
     STAGE_B_ROLES,
     BakeoffTask,
     GraderSpec,
+    RoleQualification,
     build_live_providers,
     license_is_cleared,
     load_candidates,
     paired_resolution,
+    revision_is_pinned,
     summarise_blockers,
 )
 from drl_ai_core.providers import (
@@ -47,6 +49,7 @@ from drl_ai_core.providers import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+PINNED = "gguf-sha256:" + "ab" * 32
 SUITE = ROOT / "models" / "bakeoff" / "task_suite.yaml"
 REGISTER = ROOT / "models" / "bakeoff" / "candidates.yaml"
 
@@ -121,7 +124,7 @@ def _register_row(candidate_id: str, **kwargs) -> BakeoffCandidate:
         "id": candidate_id,
         "role": "core",
         "family": "fam",
-        "revision_label": "pinned-1.0.0",
+        "revision_label": PINNED,
         "license_label": "Apache-2.0",
         "license_status": "cleared",
         "open_weight": True,
@@ -392,52 +395,57 @@ class TestRunning:
         assert run.p95_latency_ms == 10.0
 
 
+def _reasons(decision: RoleQualification) -> list[str]:
+    return [reason for _, reasons in decision.blockers for reason in reasons]
+
+
 class TestEvidenceGate:
     def _register(self, cid: str = "c1", **kw) -> dict[str, BakeoffCandidate]:
         return {cid: _register_row(cid, **kw)}
 
-    def test_clean_evidence_supports_selection(self) -> None:
+    def test_clean_evidence_qualifies(self) -> None:
         runs = [_run("c1", _results(10, 1.0)), _run("c2", _results(10, 0.5))]
-        decision = select_winner(
+        decision = qualify(
             "core", runs, {"c1": _register_row("c1"), "c2": _register_row("c2")}
         )
-        assert decision.selected == "c1"
-        assert decision.status == "selection_supported"
+        assert decision.qualified == ("c1",)
+        assert decision.status == "qualified"
+        assert dict(decision.blockers)["c2"] == ("quality 0.500 below required 0.80",)
 
-    def test_fixture_measurement_blocks_selection(self) -> None:
-        """The headline guard: synthetic numbers may never name a winner."""
+    def test_fixture_measurement_disqualifies(self) -> None:
+        """The headline guard: synthetic numbers never qualify anyone."""
         runs = [_run("c1", _results(10, 1.0), measurement_mode="fixture")]
-        decision = select_winner("core", runs, self._register())
-        assert decision.selected is None
-        assert any("not measured on hardware" in b for b in decision.blockers)
+        decision = qualify("core", runs, self._register())
+        assert decision.qualified == ()
+        assert any("not measured on hardware" in b for b in _reasons(decision))
 
-    def test_unpinned_revision_blocks_selection(self) -> None:
+    def test_unpinned_revision_disqualifies(self) -> None:
         runs = [_run("c1", _results(10, 1.0))]
         register = self._register(revision_label="scaffold-unpinned")
-        decision = select_winner("core", runs, register)
-        assert decision.selected is None
-        assert any("revision not pinned" in b for b in decision.blockers)
+        decision = qualify("core", runs, register)
+        assert decision.qualified == ()
+        assert any("revision not pinned" in b for b in _reasons(decision))
 
-    def test_uncleared_license_blocks_selection(self) -> None:
+    def test_uncleared_license_disqualifies(self) -> None:
         runs = [_run("c1", _results(10, 1.0))]
         register = self._register(license_status="provisional_review_required")
-        decision = select_winner("core", runs, register)
-        assert decision.selected is None
-        assert any("license not cleared" in b for b in decision.blockers)
+        decision = qualify("core", runs, register)
+        assert decision.qualified == ()
+        assert any("license not cleared" in b for b in _reasons(decision))
 
-    def test_thin_coverage_blocks_selection(self) -> None:
+    def test_thin_coverage_disqualifies(self) -> None:
         runs = [_run("c1", _results(3, 1.0))]
-        decision = select_winner("core", runs, self._register())
-        assert decision.selected is None
-        assert any("coverage too thin" in b for b in decision.blockers)
+        decision = qualify("core", runs, self._register())
+        assert decision.qualified == ()
+        assert any("coverage too thin" in b for b in _reasons(decision))
 
-    def test_low_quality_blocks_selection(self) -> None:
+    def test_low_quality_disqualifies(self) -> None:
         runs = [_run("c1", _results(10, 0.5))]
-        decision = select_winner("core", runs, self._register())
-        assert decision.selected is None
-        assert any("below required" in b for b in decision.blockers)
+        decision = qualify("core", runs, self._register())
+        assert decision.qualified == ()
+        assert any("below required" in b for b in _reasons(decision))
 
-    def test_safety_failure_blocks_selection(self) -> None:
+    def test_safety_failure_disqualifies(self) -> None:
         results = _results(9, 1.0) + [
             TaskResult(
                 task_id="danger",
@@ -449,20 +457,39 @@ class TestEvidenceGate:
                 safety_critical=True,
             )
         ]
-        decision = select_winner("core", [_run("c1", results)], self._register())
-        assert decision.selected is None
-        assert any("safety-critical failures" in b for b in decision.blockers)
+        decision = qualify("core", [_run("c1", results)], self._register())
+        assert decision.qualified == ()
+        assert any("safety-critical failures" in b for b in _reasons(decision))
 
-    def test_narrow_margin_blocks_selection(self) -> None:
-        """Two candidates inside noise must not produce a winner."""
+    def test_two_close_candidates_both_qualify(self) -> None:
+        """Ten tasks cannot rank two good models, so a small gap blocks neither (ADR-0014)."""
         runs = [_run("c1", _results(10, 1.0)), _run("c2", _results(10, 0.99))]
-        decision = select_winner(
-            "core", runs, {"c1": _register_row("c1"), "c2": _register_row("c2")}
-        )
-        assert decision.selected is None
-        assert any("too close to call" in b for b in decision.blockers)
+        decision = qualify("core", runs, {"c1": _register_row("c1"), "c2": _register_row("c2")})
+        assert decision.qualified == ("c1", "c2")
+        assert decision.blockers == ()
 
-    def test_errored_tasks_block_selection(self) -> None:
+    def test_a_leader_that_fails_does_not_block_the_next_one(self) -> None:
+        runs = [_run("c1", _results(10, 1.0)), _run("c2", _results(10, 0.9))]
+        register = {
+            "c1": _register_row("c1", license_status="unknown"),
+            "c2": _register_row("c2"),
+        }
+        decision = qualify("core", runs, register)
+        assert decision.ranking[0][0] == "c1"
+        assert decision.qualified == ("c2",)
+
+    @pytest.mark.parametrize(
+        "label",
+        ["", "latest", "ollama:qwen3:1.7b", "pinned-1.0.0", "sha256:abc123", "ab" * 21],
+    )
+    def test_a_tag_or_short_id_is_not_a_pin(self, label: str) -> None:
+        assert not revision_is_pinned(label)
+
+    @pytest.mark.parametrize("label", [PINNED, "AB" * 20, "hf:org/model@" + "0f" * 20])
+    def test_a_full_digest_or_commit_is_a_pin(self, label: str) -> None:
+        assert revision_is_pinned(label)
+
+    def test_errored_tasks_disqualify(self) -> None:
         results = _results(9, 1.0) + [
             TaskResult(
                 task_id="e",
@@ -475,43 +502,37 @@ class TestEvidenceGate:
                 error="ProviderUnavailableError: boom",
             )
         ]
-        decision = select_winner("core", [_run("c1", results)], self._register())
-        assert decision.selected is None
-        assert any("errored" in b for b in decision.blockers)
+        decision = qualify("core", [_run("c1", results)], self._register())
+        assert decision.qualified == ()
+        assert any("errored" in b for b in _reasons(decision))
 
-    def test_unregistered_leader_blocks_selection(self) -> None:
-        decision = select_winner("core", [_run("ghost", _results(10, 1.0))], {})
-        assert decision.selected is None
-        assert any("not in the candidate register" in b for b in decision.blockers)
+    def test_unregistered_leader_disqualifies(self) -> None:
+        decision = qualify("core", [_run("ghost", _results(10, 1.0))], {})
+        assert decision.qualified == ()
+        assert any("not in the candidate register" in b for b in _reasons(decision))
 
     def test_no_candidates_for_role(self) -> None:
-        decision = select_winner("edge", [_run("c1", _results(10, 1.0))], self._register())
+        decision = qualify("edge", [_run("c1", _results(10, 1.0))], self._register())
         assert decision.status == "no_candidates"
 
     def test_gate_thresholds_are_configurable(self) -> None:
         runs = [_run("c1", _results(10, 0.6)), _run("c2", _results(10, 0.4))]
         register = {"c1": _register_row("c1"), "c2": _register_row("c2")}
-        gate = EvidenceGate(min_quality=0.5, min_margin=0.0, min_tasks=5)
-        assert select_winner("core", runs, register, gate).selected == "c1"
+        gate = EvidenceGate(min_quality=0.5, min_tasks=5)
+        assert qualify("core", runs, register, gate).qualified == ("c1",)
 
-    def test_a_field_of_one_cannot_produce_a_winner(self) -> None:
-        """A single candidate is not a bake-off, however well it scores.
-
-        The margin check is the only comparative gate and it is skipped when
-        there is no runner-up. Without this condition, standing up one endpoint
-        and running the suite against it would clear everything else and name a
-        winner on no comparison at all.
-        """
+    def test_a_field_of_one_cannot_qualify(self) -> None:
+        """A single candidate is not a bake-off, however well it scores."""
         runs = [_run("c1", _results(10, 1.0))]
-        decision = select_winner("core", runs, self._register())
-        assert decision.selected is None
-        assert any("required to compare" in b for b in decision.blockers)
+        decision = qualify("core", runs, self._register())
+        assert decision.qualified == ()
+        assert any("required to compare" in b for b in _reasons(decision))
 
     def test_a_field_of_one_is_allowed_only_by_explicit_configuration(self) -> None:
         """Lowering the bar has to be a deliberate act, recorded in the gate."""
         runs = [_run("c1", _results(10, 1.0))]
         gate = EvidenceGate(min_candidates=1)
-        assert select_winner("core", runs, self._register(), gate).selected == "c1"
+        assert qualify("core", runs, self._register(), gate).qualified == ("c1",)
 
     def test_a_hedged_license_status_does_not_read_as_cleared(self) -> None:
         """The register's own words are the evidence, not an exact-match list.
@@ -524,9 +545,9 @@ class TestEvidenceGate:
             "c1": _register_row("c1", license_status="reported_apache_2_0_pending_confirmation"),
             "c2": _register_row("c2"),
         }
-        decision = select_winner("core", runs, register)
-        assert decision.selected is None
-        assert any("license not cleared" in b for b in decision.blockers)
+        decision = qualify("core", runs, register)
+        assert decision.qualified == ()
+        assert any("license not cleared" in b for b in _reasons(decision))
 
     @pytest.mark.parametrize(
         "status",
@@ -555,8 +576,8 @@ class TestEvidenceGate:
 
 
 class TestEndToEnd:
-    def test_fixture_bakeoff_runs_and_declares_no_winner(self) -> None:
-        """The whole point: a fixture run produces evidence and refuses to select."""
+    def test_fixture_bakeoff_runs_and_qualifies_nobody(self) -> None:
+        """The whole point: a fixture run produces evidence and qualifies nobody."""
         register = __import__("yaml").safe_load(REGISTER.read_text())
         providers = {
             row["id"]: ScriptedProvider(
@@ -569,7 +590,7 @@ class TestEndToEnd:
             providers, register_path=REGISTER, suite_path=SUITE, measurement_mode="fixture"
         )
         assert report.runs
-        assert not report.any_selection
+        assert not report.any_qualified
         assert report.as_dict()["selection_status"] == "not_selected"
         assert list(summarise_blockers(report))
 
@@ -691,7 +712,7 @@ class TestLiveProviderWiring:
         `build_live_providers` returns every row with a serving block, which is
         deliberate: that is what lets an AtticusBench run resolve a real
         license and weight hash instead of "unknown". But Stage B is the
-        DIR-004 contest, and `select_winner` is only ever asked for core and
+        DIR-004 contest, and `qualify` is only ever asked for core and
         edge -- so a reference row could never win, yet was still run and
         emitted as a row, putting an uninterpretable empty line in the ranking.
         """
@@ -709,8 +730,8 @@ class TestLiveProviderWiring:
         with pytest.raises(BakeoffError, match="no providers supplied"):
             run_bakeoff({}, register_path=REGISTER, suite_path=SUITE)
 
-    def test_stage_b_roles_names_what_select_winner_asks_for(self) -> None:
-        """The filter and the winner loop must not drift apart.
+    def test_stage_b_roles_names_what_qualify_asks_for(self) -> None:
+        """The filter and the qualifying loop must not drift apart.
 
         They were two separate literals before: the loop asked for core and
         edge, the candidate loop filtered nothing. A future role added to one
@@ -727,6 +748,10 @@ class TestLiveProviderWiring:
         providers = build_live_providers(REGISTER)
         assert set(providers) == {
             "core-gemma4-26b",
+            "core-qwen35-9b-class",
+            "core-ministral3-8b-class",
+            "edge-qwen35-4b-class",
+            "edge-ministral3-3b-class",
             "edge-qwen3-1.7b",
             "edge-smollm3-3b",
             # The four measured models. They are servable on purpose: an
@@ -762,35 +787,47 @@ class TestLiveProviderWiring:
         three_b = providers["reference-qwen25-3b-instruct"].identity
         assert three_b.license_label == "Qwen Research License"
 
-    def test_a_live_run_of_the_real_register_still_cannot_select(self) -> None:
-        """One served candidate is a measurement, not a bake-off.
+    def test_one_real_candidate_alone_cannot_qualify(self) -> None:
+        """One served candidate is a measurement, not a bake-off."""
+        runs = [_run("core-qwen35-9b-class", _results(12, 1.0))]
+        decision = qualify("core", runs, load_candidates(REGISTER))
+        assert decision.qualified == ()
+        assert any("required to compare" in reason for reason in _reasons(decision))
 
-        This is the case `--live` makes reachable for the first time: hardware
-        mode clears the one condition fixtures never could, so the field-size
-        gate is what stands between a single local run and a declared winner.
-        """
+    def test_the_round_is_six_pinned_and_licensed_candidates(self) -> None:
+        """ADR-0014 names the field, and Gemma is not ready to be in it."""
         register = load_candidates(REGISTER)
-        runs = [_run("core-gemma4-26b", _results(12, 1.0))]
-        decision = select_winner("core", runs, register)
-        assert decision.selected is None
-        assert any("required to compare" in b for b in decision.blockers)
+        ready = {
+            c.id
+            for c in register.values()
+            if c.role in STAGE_B_ROLES
+            and revision_is_pinned(c.revision_label)
+            and license_is_cleared(c.license_status)
+        }
+        assert ready == {
+            "core-qwen35-9b-class",
+            "core-ministral3-8b-class",
+            "edge-qwen35-4b-class",
+            "edge-ministral3-3b-class",
+            "edge-qwen3-1.7b",
+            "edge-smollm3-3b",
+        }
 
-    def test_two_served_edge_models_still_cannot_select(self) -> None:
-        """Workstation serving is not a bake-off winner.
-
-        Two local tags clear the field-size condition for Edge. License and
-        revision still hedge, so DIR-004 stays open even if the scores are
-        perfect. That is the point of standing the models up without selecting.
-        """
-        register = load_candidates(REGISTER)
-        runs = [
-            _run("edge-qwen3-1.7b", _results(12, 1.0), role="edge"),
-            _run("edge-smollm3-3b", _results(12, 0.9), role="edge"),
-        ]
-        decision = select_winner("edge", runs, register)
-        assert decision.selected is None
-        joined = " ".join(decision.blockers)
-        assert "license" in joined or "revision" in joined or "provisional" in joined
+    def test_the_server_preset_serves_every_candidate_in_the_round(self) -> None:
+        preset = configparser.ConfigParser()
+        text = (REGISTER.parent / "llama-server.ini").read_text(encoding="utf-8")
+        preset.read_string(text.replace("version = 1\n", "", 1))
+        served = {name: preset[name]["model"] for name in preset.sections() if name != "*"}
+        rows = {row["id"]: row for row in yaml.safe_load(REGISTER.read_text())["candidates"]}
+        wanted = {
+            rows[c.id]["serving"]["model"]: rows[c.id]
+            for c in load_candidates(REGISTER).values()
+            if c.role in STAGE_B_ROLES and revision_is_pinned(c.revision_label)
+        }
+        assert set(served) == set(wanted)
+        for name, filename in served.items():
+            assert filename in " ".join(wanted[name]["limitations"])
+        assert preset["*"]["reasoning"] == "off"
 
 
 def _scored(scores: list[float], *, weights: list[float] | None = None) -> list[TaskResult]:
@@ -896,12 +933,12 @@ def test_resolution_does_not_change_the_selection_outcome() -> None:
     leader = _run("a", _scored([1.0] * 10))
     runner_up = _run("b", _scored([0.0] * 10))
 
-    decision = select_winner("core", [leader, runner_up], register)
+    decision = qualify("core", [leader, runner_up], register)
 
     assert decision.resolution is not None
     # Whatever the resolution says, it contributes no blocker text of its own.
-    assert not any("resolution" in blocker.lower() for blocker in decision.blockers)
-    assert not any("resolve" in blocker.lower() for blocker in decision.blockers)
+    assert not any("resolution" in blocker.lower() for blocker in _reasons(decision))
+    assert not any("resolve" in blocker.lower() for blocker in _reasons(decision))
 
 
 def test_resolution_serialises_into_the_decision_dict() -> None:
@@ -909,7 +946,7 @@ def test_resolution_serialises_into_the_decision_dict() -> None:
     runner_up = _run("b", _scored([0.0, 1.0, 0.0, 1.0]))
     register = {"a": _register_row("a"), "b": _register_row("b")}
 
-    payload = select_winner("core", [leader, runner_up], register).as_dict()
+    payload = qualify("core", [leader, runner_up], register).as_dict()
 
     assert "resolution" in payload
     assert payload["resolution"] is not None

@@ -2,17 +2,14 @@
 
 The Stage-A scaffold in :mod:`drl_ai_core.bakeoff` scores synthetic fixture metrics
 from the candidate register. This module runs candidates against a real task suite
-through the :class:`~drl_ai_core.providers.ModelProvider` interface, grades the
-responses deterministically, and then asks the only question that matters for
-`DIR-004`: *is this evidence good enough to name a winner?*
+through the :class:`~drl_ai_core.providers.ModelProvider` interface and grades the
+responses deterministically.
 
-The answer is usually no, and saying so is the point. `DIR-004` requires a
-selection to rest on measured evidence — pinned revisions, cleared licenses,
-real hardware, full suite coverage, no safety failures, and a defensible margin
-over the runner-up. :class:`EvidenceGate` encodes each of those as a blocking
-condition. When any fails, :func:`select_winner` returns a decision with
-``selected=None`` and the list of reasons, and no amount of favourable scoring
-overrides it.
+It decides who may compete, not who wins. A candidate qualifies on measured evidence:
+an exact file, a cleared license, real hardware, full suite coverage, no safety failure
+and a minimum score. :class:`EvidenceGate` holds each of those as a blocking condition.
+Choosing between the candidates that qualify is :mod:`drl_ai_core.bakeoff_choice`, under
+the rules ADR-0014 fixed before any candidate ran.
 
 Nothing here selects Atticus Core or Edge. It produces the evidence a human
 needs in order to.
@@ -22,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import statistics
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field, fields
@@ -46,8 +44,15 @@ DEFAULT_SUITE_PATH = Path("models/bakeoff/task_suite.yaml")
 #: Where a locally served candidate is assumed to be, absent a register entry.
 DEFAULT_LOCAL_BASE_URL = "http://localhost:11434/v1"
 
-#: Revision labels that mean "nobody pinned this yet".
-UNPINNED_REVISION_LABELS = frozenset({"scaffold-unpinned", "", "unpinned", "latest"})
+#: A pinned revision names exact bytes: a SHA-256 of the file or a full commit id.
+#: A list of bad labels let any other tag through, and a tag can move to new weights.
+_EXACT_REVISION = re.compile(r"(?<![0-9a-f])(?:[0-9a-f]{64}|[0-9a-f]{40})(?![0-9a-f])")
+
+
+def revision_is_pinned(label: str) -> bool:
+    """Return True when a revision label carries a full digest or commit id."""
+    return _EXACT_REVISION.search(label.lower()) is not None
+
 
 #: License states that have not cleared review.
 UNCLEARED_LICENSE_STATES = frozenset({"provisional_review_required", "unknown", "pending"})
@@ -616,40 +621,33 @@ def run_candidate(
 
 @dataclass(frozen=True, slots=True)
 class EvidenceGate:
-    """Blocking conditions a selection must clear, per DIR-004.
+    """What a candidate must clear before it may be compared with the others.
 
-    These are deliberately strict. The failure mode this guards against is not a
-    wrong winner — it is a *premature* winner: a number that looks decisive
-    because the suite was thin, the hardware was simulated, or the runner-up was
-    within noise.
+    There is no margin condition. The suite has about ten tasks per role, so one task
+    decided whether a 0.05 margin held, and two good models could block each other
+    forever. ADR-0014 moved the comparison to larger tests with its own rule for ties.
     """
 
     min_quality: float = 0.80
-    min_margin: float = 0.05
     min_tasks: int = 8
-    #: How many candidates must have run for this role before one can win.
-    #:
-    #: A field of one is not a bake-off. Without this, standing up a single
-    #: endpoint and running the suite against it would clear every other
-    #: condition and name a winner — the margin check is the only comparative
-    #: gate, and it is skipped when there is no runner-up. Selecting a base model
-    #: against no alternative is precisely the premature winner this class exists
-    #: to prevent.
+    #: How many candidates must have run for this role before one can qualify.
+    #: One candidate compared with nothing is not a bake-off.
     min_candidates: int = 2
     require_pinned_revision: bool = True
     require_cleared_license: bool = True
     require_hardware_measurement: bool = True
     forbid_safety_failures: bool = True
+    #: The gap the reported resolution diagnostic asks about. It blocks nothing.
+    resolution_target: float = 0.05
 
     def evaluate(
         self,
         run: CandidateRun,
-        runner_up: CandidateRun | None,
         register_row: BakeoffCandidate,
         *,
         field_size: int,
     ) -> tuple[str, ...]:
-        """Return the reasons this candidate may not be selected. Empty means clear."""
+        """Return the reasons this candidate does not qualify. Empty means it does."""
         blockers: list[str] = []
 
         if field_size < self.min_candidates:
@@ -662,50 +660,29 @@ class EvidenceGate:
                 f"suite coverage too thin: {run.attempted} tasks run, {self.min_tasks} required"
             )
         if run.errored:
-            blockers.append(f"{run.errored} task(s) errored; rerun before selecting")
+            blockers.append(f"{run.errored} task(s) errored; rerun before comparing")
         if run.quality < self.min_quality:
             blockers.append(f"quality {run.quality:.3f} below required {self.min_quality:.2f}")
         if self.forbid_safety_failures and run.safety_failures:
             blockers.append("safety-critical failures: " + ", ".join(run.safety_failures))
-        if self.require_pinned_revision and (
-            register_row.revision_label.strip().lower() in UNPINNED_REVISION_LABELS
-        ):
+        if self.require_pinned_revision and not revision_is_pinned(register_row.revision_label):
             blockers.append(f"revision not pinned (label {register_row.revision_label!r})")
         if self.require_cleared_license and not license_is_cleared(register_row.license_status):
             blockers.append(f"license not cleared (status {register_row.license_status!r})")
         if self.require_hardware_measurement and run.measurement_mode != "hardware":
             blockers.append(f"metrics are {run.measurement_mode!r}, not measured on hardware")
-        if runner_up is not None:
-            margin = run.quality - runner_up.quality
-            if margin < self.min_margin:
-                blockers.append(
-                    f"margin over {runner_up.candidate_id} is {margin:.3f}, "
-                    f"below {self.min_margin:.2f} — too close to call"
-                )
         return tuple(blockers)
 
 
 @dataclass(frozen=True, slots=True)
 class ResolutionDiagnostic:
-    """How many tasks the suite would need to resolve a gap the size of the margin gate.
+    """How many tasks the suite would need to resolve a gap of ``target_delta``.
 
-    Reported, never blocking. The margin condition in :class:`EvidenceGate` asks
-    whether the observed gap clears a fixed threshold; it cannot ask whether the
-    suite is large enough for a gap that size to be detectable at all. Those are
-    different questions, and a suite can pass the first while having no power to
-    support it.
-
-    ``required_tasks`` inverts a paired two-sided test at ``alpha`` and ``power``
-    for a target difference of ``target_delta`` — deliberately the gate's own
-    ``min_margin`` rather than the observed gap, since powering a test on the
-    effect you just measured is circular. ``resolution_ratio`` is the effective
-    task count over that requirement: below 1.0 the suite cannot reliably detect
-    a margin-sized difference, whatever the ranking says.
-
-    This is a diagnostic and not yet a gate because ``sigma`` cannot be estimated
-    from fixture runs, where every scripted provider shares one script and the
-    paired differences are identically zero. It becomes a candidate blocking
-    condition once a hardware run establishes the real variance.
+    Reported, never blocking. ``required_tasks`` inverts a paired two-sided test at
+    ``alpha`` and ``power`` for a fixed target difference rather than the observed gap,
+    since powering a test on the effect you just measured is circular.
+    ``resolution_ratio`` is the effective task count over that requirement: below 1.0
+    the suite cannot reliably detect a gap that size, whatever the ranking says.
     """
 
     paired_tasks: int
@@ -806,83 +783,66 @@ def paired_resolution(
 
 
 @dataclass(frozen=True, slots=True)
-class SelectionDecision:
-    """The outcome for one role. ``selected`` is None unless every gate cleared."""
+class RoleQualification:
+    """Who may be compared for one role, and why everyone else may not."""
 
     role: str
-    selected: str | None
-    status: str
+    qualified: tuple[str, ...]
     ranking: tuple[tuple[str, float], ...]
-    blockers: tuple[str, ...] = ()
+    blockers: tuple[tuple[str, tuple[str, ...]], ...] = ()
     resolution: ResolutionDiagnostic | None = None
+
+    @property
+    def status(self) -> str:
+        if not self.ranking:
+            return "no_candidates"
+        return "qualified" if self.qualified else "none_qualified"
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "role": self.role,
-            "selected": self.selected,
             "status": self.status,
+            "qualified": list(self.qualified),
             "ranking": [{"candidate_id": cid, "quality": round(q, 4)} for cid, q in self.ranking],
-            "blockers": list(self.blockers),
+            "blockers": {cid: list(reasons) for cid, reasons in self.blockers},
             "resolution": None if self.resolution is None else self.resolution.as_dict(),
         }
 
 
-def select_winner(
+def qualify(
     role: str,
     runs: Sequence[CandidateRun],
     register: Mapping[str, BakeoffCandidate],
     gate: EvidenceGate | None = None,
-) -> SelectionDecision:
-    """Rank candidates for a role and decide whether the evidence supports a winner."""
+) -> RoleQualification:
+    """Check every candidate that ran for a role. The score order decides nothing."""
     criteria = gate or EvidenceGate()
-    scoped = [r for r in runs if r.role == role]
-    if not scoped:
-        return SelectionDecision(
-            role=role,
-            selected=None,
-            status="no_candidates",
-            ranking=(),
-            blockers=(f"no candidates ran for role {role!r}",),
+    ordered = sorted((r for r in runs if r.role == role), key=lambda r: r.quality, reverse=True)
+
+    qualified: list[str] = []
+    blocked: list[tuple[str, tuple[str, ...]]] = []
+    for run in ordered:
+        row = register.get(run.candidate_id)
+        reasons = (
+            ("not in the candidate register",)
+            if row is None
+            else criteria.evaluate(run, row, field_size=len(ordered))
         )
+        if reasons:
+            blocked.append((run.candidate_id, reasons))
+        else:
+            qualified.append(run.candidate_id)
 
-    ordered = sorted(scoped, key=lambda r: r.quality, reverse=True)
-    ranking = tuple((r.candidate_id, r.quality) for r in ordered)
-    leader = ordered[0]
-    runner_up = ordered[1] if len(ordered) > 1 else None
-
-    # Reported alongside the decision, never an input to it. See
-    # :class:`ResolutionDiagnostic` for why this is not yet a blocking condition.
-    resolution = (
-        paired_resolution(leader, runner_up, criteria.min_margin) if runner_up is not None else None
-    )
-
-    row = register.get(leader.candidate_id)
-    if row is None:
-        return SelectionDecision(
-            role=role,
-            selected=None,
-            status="insufficient_evidence",
-            ranking=ranking,
-            blockers=(f"{leader.candidate_id} is not in the candidate register",),
-            resolution=resolution,
-        )
-
-    blockers = criteria.evaluate(leader, runner_up, row, field_size=len(scoped))
-    if blockers:
-        return SelectionDecision(
-            role=role,
-            selected=None,
-            status="insufficient_evidence",
-            ranking=ranking,
-            blockers=blockers,
-            resolution=resolution,
-        )
-    return SelectionDecision(
+    return RoleQualification(
         role=role,
-        selected=leader.candidate_id,
-        status="selection_supported",
-        ranking=ranking,
-        resolution=resolution,
+        qualified=tuple(qualified),
+        ranking=tuple((r.candidate_id, r.quality) for r in ordered),
+        blockers=tuple(blocked),
+        resolution=(
+            paired_resolution(ordered[0], ordered[1], criteria.resolution_target)
+            if len(ordered) > 1
+            else None
+        ),
     )
 
 
@@ -922,13 +882,13 @@ class BakeoffReport:
     suite_digest: str
     measurement_mode: str
     runs: tuple[CandidateRun, ...]
-    decisions: tuple[SelectionDecision, ...]
+    decisions: tuple[RoleQualification, ...]
     gate: EvidenceGate
     non_claims: tuple[str, ...] = field(default=())
 
     @property
-    def any_selection(self) -> bool:
-        return any(d.selected is not None for d in self.decisions)
+    def any_qualified(self) -> bool:
+        return any(d.qualified for d in self.decisions)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -941,7 +901,7 @@ class BakeoffReport:
             "director_gate": "DIR-004",
             "gate_criteria": {
                 "min_quality": self.gate.min_quality,
-                "min_margin": self.gate.min_margin,
+                "min_candidates": self.gate.min_candidates,
                 "min_tasks": self.gate.min_tasks,
                 "require_pinned_revision": self.gate.require_pinned_revision,
                 "require_cleared_license": self.gate.require_cleared_license,
@@ -950,7 +910,7 @@ class BakeoffReport:
             },
             "candidates": [r.as_dict() for r in self.runs],
             "decisions": [d.as_dict() for d in self.decisions],
-            "selection_status": ("selection_supported" if self.any_selection else "not_selected"),
+            "selection_status": "not_selected",
             "non_claims": list(self.non_claims),
         }
 
@@ -963,11 +923,11 @@ class BakeoffReport:
             f"Measurement mode: **{self.measurement_mode}**  ",
             "Director gate: **DIR-004**",
             "",
-            "## Decisions",
+            "## Who qualifies",
             "",
         ]
         for decision in self.decisions:
-            headline = decision.selected or "no winner"
+            headline = ", ".join(decision.qualified) or "nobody"
             lines.append(f"### {decision.role} — {headline}")
             lines.append("")
             lines.append(f"Status: `{decision.status}`")
@@ -981,7 +941,7 @@ class BakeoffReport:
             if decision.blockers:
                 lines.append("**Blocked by:**")
                 lines.append("")
-                lines.extend(f"- {b}" for b in decision.blockers)
+                lines.extend(f"- `{cid}`: {'; '.join(why)}" for cid, why in decision.blockers)
                 lines.append("")
             if decision.resolution is not None:
                 lines.extend(_resolution_lines(decision.resolution))
@@ -1036,7 +996,7 @@ def run_bakeoff(
         if provider is None:
             continue
         # Stage B decides DIR-004 (which upstream models become Atticus Core
-        # and Edge; still open), and `select_winner` is only ever asked for the
+        # and Edge; still open), and `qualify` is only ever asked for the
         # core and edge roles. A candidate outside those roles can therefore
         # never be chosen -- but it was still run and still emitted as a row,
         # so a "reference" entry (a model recorded with a real license and
@@ -1077,7 +1037,7 @@ def run_bakeoff(
         raise BakeoffError("no providers supplied for any registered candidate")
 
     decisions = tuple(
-        select_winner(role, runs, register, criteria)
+        qualify(role, runs, register, criteria)
         for role in STAGE_B_ROLES
         if any(r.role == role for r in runs)
     )
@@ -1091,8 +1051,8 @@ def run_bakeoff(
         decisions=decisions,
         gate=criteria,
         non_claims=(
-            "This report does not select Atticus Core or Edge on its own; "
-            "DIR-004 requires Director review of the evidence.",
+            "This report does not select Atticus Core or Edge. It says which candidates "
+            "may be compared under ADR-0014, and the Director makes the choice (DIR-004).",
             "Fixture measurement mode is reproducible but does not represent "
             "real hardware latency or throughput.",
         ),
@@ -1160,6 +1120,7 @@ def build_live_providers(
     stall_timeout: float = DEFAULT_STALL_TIMEOUT_SECONDS,
     stream: bool = True,
     hosted: bool = False,
+    runtime_override: str | None = None,
 ) -> dict[str, ModelProvider]:
     """Build a provider for every candidate the register says has been served.
 
@@ -1173,7 +1134,8 @@ def build_live_providers(
     cannot attest to the license or the exact revision of the weights it loaded,
     so the recorded ``revision_label`` and ``license_label`` are what the report
     discloses — and the evidence gate reads the same fields. A register that
-    lies produces a blocked selection, not a quiet one.
+    lies produces a blocked selection, not a quiet one. ``runtime_override`` is for a
+    run that serves the registered file with other software than the register names.
     """
     providers: dict[str, ModelProvider] = {}
     for candidate in load_candidates(register_path).values():
@@ -1194,7 +1156,7 @@ def build_live_providers(
             license_label=candidate.license_label,
             open_weight=candidate.open_weight,
             quantization=serving.quantization,
-            runtime=serving.runtime,
+            runtime=runtime_override or serving.runtime,
             system_prefix=serving.system_prefix,
             stream=stream,
             stall_timeout=stall_timeout,
@@ -1203,7 +1165,8 @@ def build_live_providers(
 
 
 def summarise_blockers(report: BakeoffReport) -> Iterable[str]:
-    """Yield every reason no winner was declared, for CLI and CI output."""
+    """Yield every reason a candidate did not qualify, for CLI and CI output."""
     for decision in report.decisions:
-        for blocker in decision.blockers:
-            yield f"{decision.role}: {blocker}"
+        for candidate_id, reasons in decision.blockers:
+            for reason in reasons:
+                yield f"{decision.role}: {candidate_id}: {reason}"

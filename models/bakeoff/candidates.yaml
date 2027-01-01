@@ -1,49 +1,57 @@
-# Atticus Core/Edge bake-off candidate register (scaffold)
-# Maturity: prototype scaffolding for DRL-012 / DIR-004 evidence.
-# This is NOT a base-model selection. No winner is declared.
+# Atticus Core and Edge bake-off candidates (DRL-012, DIR-004).
+# This is NOT a selection. ADR-0014 holds the rules, and the Director makes the choice.
 
 suite_id: atticus.bakeoff.scaffold
 suite_version: "1.0.0"
-as_of: "2026-08-23"
+as_of: "2027-01-01"
 selection_status: not_selected
 director_gate: DIR-004
 notes:
-  - Shortlist refreshed for scaffold only; exact revisions must be revalidated before a live bake-off.
-  - Fixture metrics are synthetic placeholders for CI reproducibility, not measured hardware runs.
-  - Commercial/closed-weight candidates are excluded from the V1 production path.
-  - edge-qwen3-1.7b and edge-smollm3-3b have workstation serving tags so a local
-    Ollama daemon can drive Atticus. That is not a DIR-004 selection.
+  - revision_label is the SHA-256 of the exact file tested, except for core-gemma4-26b.
+  - Fixture metrics at the end of this file are made-up numbers for automated tests.
+  - Closed-weight models are excluded from the V1 production path.
+  - A serving block says how to reach a model. It is not a selection.
 
 candidates:
   - id: core-qwen35-9b-class
     role: core
-    family: Qwen 3.5 9B-class
-    revision_label: scaffold-unpinned
+    family: Qwen3.5 9B
+    revision_label: "gguf-sha256:03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
     license_label: Apache-2.0
-    license_status: provisional_review_required
+    license_status: confirmed_apache_2_0_from_upstream_license_file
     open_weight: true
     hardware_class: gpu-16gb-class
     estimated_vram_gb: 18
     cost_tier: medium
     source_url: https://huggingface.co/Qwen/Qwen3.5-9B
+    serving:
+      runtime: llama-cpp
+      model: qwen3.5-9b
+      quantization: Q4_K_M
     limitations:
-      - Exact revision and tool parser must be pinned before Stage B.
-      - Memory estimate is scaffold-only.
+      - File Qwen3.5-9B-Q4_K_M.gguf from unsloth/Qwen3.5-9B-GGUF, a third-party conversion by unsloth, revision 3885219b6810b007914f3a7950a8d1b469d598a5.
+      - "The LICENSE file in the original repository is Apache 2.0, and the conversion's card links to it. Read 2027-01-01."
+      - Measured at Q4_K_M, so a score is for this compressed file and not the full model.
 
   - id: core-ministral3-8b-class
     role: core
-    family: Ministral 3 8B-class
-    revision_label: scaffold-unpinned
+    family: Ministral 3 8B Instruct 2512
+    revision_label: "gguf-sha256:33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761"
     license_label: Apache-2.0
-    license_status: provisional_review_required
+    license_status: confirmed_apache_2_0_from_publisher_model_card
     open_weight: true
     hardware_class: gpu-16gb-class
     estimated_vram_gb: 16
     cost_tier: medium
-    source_url: https://mistral.ai/news/mistral-3/
+    source_url: https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512
+    serving:
+      runtime: llama-cpp
+      model: ministral-3-8b-instruct-2512
+      quantization: Q4_K_M
     limitations:
-      - Confirm current model-card Apache-2.0 terms at bake-off time.
-      - Not the older 2024 Ministral release line.
+      - File Ministral-3-8B-Instruct-2512-Q4_K_M.gguf from mistralai/Ministral-3-8B-Instruct-2512-GGUF, the publisher's own conversion, revision 0102285ad796bd99af90f58de616092e5630e970.
+      - "The publisher's model card says Apache 2.0. The repository has no separate LICENSE file. Read 2027-01-01."
+      - Measured at Q4_K_M, so a score is for this compressed file and not the full model.
 
   - id: core-gemma4-26b
     role: core
@@ -74,6 +82,8 @@ candidates:
       base_url: https://router.huggingface.co/v1
       api_key_env: HF_TOKEN
     limitations:
+      - Left out of the January 2027 round (ADR-0014). The file is larger than the
+        machine's memory, and it is far above the 8B class planned for Core.
       - Reported parameters 25.8B, Q4_K_M, 262144 context (ollama show, 2026-08-09).
       - License read from the packaged model card, not the upstream publisher page;
         confirm before recording the gate condition as cleared.
@@ -83,24 +93,30 @@ candidates:
 
   - id: edge-qwen35-4b-class
     role: edge
-    family: Qwen 3.5 4B-class
-    revision_label: scaffold-unpinned
+    family: Qwen3.5 4B
+    revision_label: "gguf-sha256:00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
     license_label: Apache-2.0
-    license_status: provisional_review_required
+    license_status: confirmed_apache_2_0_from_upstream_license_file
     open_weight: true
     hardware_class: cpu-or-8gb-gpu
     estimated_vram_gb: 6
     cost_tier: low
-    source_url: https://huggingface.co/Qwen
+    source_url: https://huggingface.co/Qwen/Qwen3.5-4B
+    serving:
+      runtime: llama-cpp
+      model: qwen3.5-4b
+      quantization: Q4_K_M
     limitations:
-      - Edge latency and noisy-ASR robustness still unmeasured.
+      - File Qwen3.5-4B-Q4_K_M.gguf from unsloth/Qwen3.5-4B-GGUF, a third-party conversion by unsloth, revision e87f176479d0855a907a41277aca2f8ee7a09523.
+      - "The LICENSE file in the original repository is Apache 2.0, and the conversion's card links to it. Read 2027-01-01."
+      - Measured at Q4_K_M, so a score is for this compressed file and not the full model.
 
   - id: edge-qwen3-1.7b
     role: edge
     family: Qwen 3 1.7B
-    revision_label: "ollama:hf.co/Qwen/Qwen3-1.7B-GGUF:Q8_0"
+    revision_label: "gguf-sha256:061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
     license_label: Apache-2.0
-    license_status: provisional_review_required
+    license_status: confirmed_apache_2_0_from_upstream_license_file
     open_weight: true
     hardware_class: cpu-or-8gb-gpu
     estimated_vram_gb: 2
@@ -116,27 +132,19 @@ candidates:
       - Director-pulled tag `hf.co/Qwen/Qwen3-1.7B-GGUF:Q8_0`. Official
         `qwen3:1.7b` is the same family if that is what /api/tags lists.
       - Hybrid thinking model; set ATTICUS_MODEL_NO_THINKING=1 for planning.
-      - Ollama library tags are not digest pins; confirm `ollama show` before
-        treating a live run as revision-pinned evidence.
+      - An Ollama tag can move. Compare the file with revision_label before trusting a run.
       - Pulls must land on the daemon answering GET /v1/models, not merely
         appear in an unpinned `ollama list`.
-      - License evidence read 2026-08-23 — the Hugging Face model index for
-        `Qwen/Qwen3-1.7B-GGUF` carries the apache-2.0 license tag. That is
-        repository metadata from the HF API rather than a reading of the license
-        text, so it supports clearing without by itself being the clearance.
-      - Revision evidence read 2026-08-27 via `ollama show` and GET /api/tags —
-        digest `c737388f9bfa28ce94d0571ca1ff1a78f1a7a318c0c8c03b6c331498e0a611cf`,
-        1.72B parameters, Q8_0, context 40960. That digest is the pin the
-        `revision_label` tag is not. The gate's revision check is a four-string
-        denylist and passes the mutable tag regardless, which TR-2026-002 v1.7.0
-        records as an open defect.
+      - "Apache 2.0 LICENSE file read in this repository and in Qwen/Qwen3-1.7B on 2027-01-01."
+      - revision_label is the SHA-256 of Qwen3-1.7B-Q8_0.gguf from Qwen/Qwen3-1.7B-GGUF, revision 90862c4b9d2787eaed51d12237eafdfe7c5f6077. Ollama's
+        own digest for the same tag, read 2026-08-27, is c737388f9bfa28ce94d0571ca1ff1a78f1a7a318c0c8c03b6c331498e0a611cf.
 
   - id: edge-smollm3-3b
     role: edge
     family: SmolLM3 3B
-    revision_label: "ollama:hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M"
+    revision_label: "gguf-sha256:8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e"
     license_label: Apache-2.0
-    license_status: provisional_review_required
+    license_status: confirmed_apache_2_0_from_publisher_model_card
     open_weight: true
     hardware_class: cpu-or-8gb-gpu
     estimated_vram_gb: 3
@@ -153,35 +161,32 @@ candidates:
         ggml-org GGUF conversion of HuggingFaceTB/SmolLM3-3B (Apache-2.0).
         Confirm the exact name in GET /api/tags after the pull.
       - Hybrid thinking model; set ATTICUS_MODEL_NO_THINKING=1 for planning.
-      - GGUF conversion provenance is ggml-org, not Hugging Face TB; read both
-        cards before clearing license_status.
-      - License evidence read 2026-08-23 — both carry the apache-2.0 license tag
-        in their Hugging Face model index. `HuggingFaceTB/SmolLM3-3B` is the
-        original and `ggml-org/SmolLM3-3B-GGUF` is the conversion actually
-        served. Whether the conversion inherits the original license was the
-        open question this note raised, and the metadata answers it. As above,
-        repository metadata rather than a reading of the license text.
-      - Revision evidence read 2026-08-27 via `ollama show` and GET /api/tags —
-        digest `c1be63e265a7d76d6c20f75958159d5952f1e580928402cd01c44ccab4dfce6a`,
-        3.08B parameters, Q4_K_M, context 65536. Same caveat as the Qwen row —
-        the digest is a real pin, the tag in `revision_label` is not, and the
-        gate currently accepts the tag.
+      - The conversion is by ggml-org, not by Hugging Face TB.
+      - "Both model cards say Apache 2.0, read 2027-01-01. Neither repository has a separate LICENSE file."
+      - revision_label is the SHA-256 of SmolLM3-Q4_K_M.gguf from ggml-org/SmolLM3-3B-GGUF, revision 4965cb60b150737b68a0408c36aeefb65078f894. Ollama's
+        own digest for the same tag, read 2026-08-27, is c1be63e265a7d76d6c20f75958159d5952f1e580928402cd01c44ccab4dfce6a.
       - Pulls must land on the daemon answering GET /v1/models, not merely
         appear in an unpinned `ollama list`.
 
   - id: edge-ministral3-3b-class
     role: edge
-    family: Ministral 3 3B-class
-    revision_label: scaffold-unpinned
+    family: Ministral 3 3B Instruct 2512
+    revision_label: "gguf-sha256:9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8"
     license_label: Apache-2.0
-    license_status: provisional_review_required
+    license_status: confirmed_apache_2_0_from_publisher_model_card
     open_weight: true
     hardware_class: cpu-or-8gb-gpu
     estimated_vram_gb: 4
     cost_tier: low
-    source_url: https://mistral.ai/news/mistral-3/
+    source_url: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+    serving:
+      runtime: llama-cpp
+      model: ministral-3-3b-instruct-2512
+      quantization: Q4_K_M
     limitations:
-      - Exact card and quantization matrix required before Stage A hardware.
+      - File Ministral-3-3B-Instruct-2512-Q4_K_M.gguf from mistralai/Ministral-3-3B-Instruct-2512-GGUF, the publisher's own conversion, revision eb599d408350ea2bb60452cb86be7c7b2fc28227.
+      - "The publisher's model card says Apache 2.0. The repository has no separate LICENSE file. Read 2027-01-01."
+      - Measured at Q4_K_M, so a score is for this compressed file and not the full model.
 
   # --- Reference measurements, not DIR-004 candidates ---------------------
   #

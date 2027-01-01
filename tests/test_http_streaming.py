@@ -615,3 +615,15 @@ class TestSystemPrefix:
         assert spec is not None
         assert spec.system_prefix == "/no_think"
         assert parse_serving({"runtime": "ollama", "model": "m"}).system_prefix is None
+
+
+def test_tools_are_sent_in_the_format_servers_accept() -> None:
+    """llama-server answers 500 to a tool that is missing the "function" wrapper."""
+    provider = HttpOpenAICompatibleProvider(model="m", base_url="http://127.0.0.1:1/v1")
+    tool = {"name": "lookup", "parameters": {"type": "object"}}
+    wrapped = {"type": "function", "function": tool}
+    messages = [ChatMessage("user", "hi")]
+
+    payload = provider._payload(messages, [tool, wrapped], CompletionConstraints())
+    assert payload["tools"] == [wrapped, wrapped]
+    assert "tools" not in provider._payload(messages, None, CompletionConstraints())

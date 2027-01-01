@@ -13,7 +13,7 @@ are still accurate. Prefer the full body files over this summary table.
 |---|---|---|---|---|
 | DRL-001 | M1 | program, governance | Initialize repository and protected branches | remote recorded; `main` and `integration/v1` rules captured |
 | DRL-002 | M1 | ci, security | Enable Actions and repository security features | required CI, dependency updates, secret/code scanning settings |
-| DRL-003 | M1 | docs, governance | Activate Director's Memo review | PR template and weekly review cadence confirmed |
+| DRL-003 | M1 | docs, governance | Activate decision review | PR template and weekly review cadence confirmed |
 | DRL-004 | M1 | developer-experience | Prove clean-clone bootstrap and demo | timed transcript from supported Windows and Linux environments |
 | DRL-005 | M1 | protocol, test | Expand protocol and state-machine contract tests | success, denial, invalid input, cancellation, and terminal-state coverage |
 | DRL-006 | M1 | research, failure-museum | Publish first real failure record | failure, detection, correction, regression test, issue/commit links |

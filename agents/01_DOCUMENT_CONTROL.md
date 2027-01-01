@@ -1,10 +1,10 @@
 ---
 document_id: DRL-AGT-001
 title: "Agent Mission 01: Repository Foundation and Document Control"
-version: 3.0.0
+version: 3.1.0
 status: APPROVED EXECUTION MISSION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 
@@ -14,7 +14,7 @@ last_updated: 2026-07-26
 
     Make the monorepo mechanically trustworthy: workspace/package scaffolding, document control, schemas/config validation, link checking, developer commands, CI foundation, and generated indexes. Do not implement domain behavior.
 
-    This mission is executed on a dedicated feature branch and ends in a reviewable pull request. It is not permission to reinterpret the laboratory. The agent must read the root `LABORATORY_BIBLE.md`, `AGENTS.md`, decision register, current `WORKLOG.md`, and all prerequisites below before changing files.
+    This mission is executed on a dedicated feature branch and ends in a reviewable pull request. It is not permission to reinterpret the laboratory. The agent must read the root `LABORATORY_BIBLE.md`, `AGENTS.md`, decision register, the latest merged pull requests, and all prerequisites below before changing files.
 
     ## Entry prerequisites
 
@@ -22,7 +22,7 @@ last_updated: 2026-07-26
 - Canonical directory layout accepted.
 - Toolchain baseline uv, pnpm, Docker Compose, Terraform, and Python/TypeScript versions approved.
 
-    If a prerequisite is absent, stale, contradictory, or unapproved, stop and create a blocker in the handoff ledger. Do not fill an architectural gap with an undocumented personal preference.
+    If a prerequisite is absent, stale, contradictory, or unapproved, stop and report a blocker in the pull request. Do not fill an architectural gap with an undocumented personal preference.
 
     ## Owned paths
 
@@ -38,7 +38,7 @@ last_updated: 2026-07-26
 - historical validation reports and current CI evidence
 - DOCUMENT_CONTROL.md
 
-    Ownership means primary modification responsibility for this mission. Small necessary changes outside these paths require explicit notation in the worklog; changes to another project's public contract require its owner mission or an ADR.
+    Ownership means primary modification responsibility for this mission. Small necessary changes outside these paths require explicit notation in the pull request; changes to another project's public contract require its owner mission or an ADR.
 
     ## Forbidden or protected paths
 
@@ -59,7 +59,7 @@ last_updated: 2026-07-26
 ### WP-01-06: Build fast CI with cache and artifact publication; create slower scheduled/full workflow placeholders with explicit gates.
 ### WP-01-07: Generate SBOM and license inventory foundations.
 
-    Each work package must produce implementation or controlled-document changes, tests or validation evidence, and a worklog entry. Create focused commits after each coherent package.
+    Each work package must produce implementation or controlled-document changes, tests or and validation evidence. Create focused commits after each coherent package.
 
     ## ADR and director approval triggers
 
@@ -112,5 +112,5 @@ last_updated: 2026-07-26
     - required tests and evidence pass;
     - no critical TODO, placeholder, fake metric, unreviewed license, or silent security weakening remains;
     - feature branch is pushed and a focused PR is opened;
-    - `WORKLOG.md` and the sequential handoff ledger are updated;
+    - the pull request describes the handoff;
     - the next mission has a precise, executable starting point.

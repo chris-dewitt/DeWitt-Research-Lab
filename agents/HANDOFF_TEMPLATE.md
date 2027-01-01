@@ -1,15 +1,15 @@
 ---
 document_id: DRL-AGT-900
 title: "Sequential Agent Handoff Template"
-version: 3.0.0
+version: 3.1.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 # Sequential Agent Handoff Template
 
-Copy this template into `WORKLOG.md` at mission start and completion. A handoff is a reproducibility artifact, not a friendly summary.
+Use this template in the pull request description. A handoff is a reproducibility artifact, not a friendly summary.
 
 ## Handoff identity
 

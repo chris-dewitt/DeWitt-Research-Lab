@@ -43,14 +43,13 @@ issues:
     mission: 0
     evidence_owner: Program Director
     labels: [docs, governance]
-    title: Activate Director's Memo review
+    title: Activate decision review
     status: EVIDENCE_READY
     dependencies: [DRL-001]
     body: .github/ISSUE_BODIES/DRL-003.md
     requirements: [DRL-SYS-010]
     evidence:
       - docs/00-program/RELEASE_DASHBOARD.md
-      - WORKLOG.md
   - id: DRL-004
     milestone: M1
     mission: 1
@@ -407,8 +406,6 @@ issues:
     evidence:
       - docs/10-research/COMPUTATIONAL_FINANCE_OF_INTELLIGENCE.md
       - tests/docs/test_computational_finance_research_program.py
-      - agents/handoffs/2026-08-05-drl-031-computational-finance-plan.md
-      - agents/handoffs/2026-08-05-drl-031-main-integration.md
   - id: DRL-032
     milestone: M4
     mission: 15
@@ -424,7 +421,6 @@ issues:
       - docs/10-research/CFI_PRIMARY_SOURCE_NOVELTY_REVIEW.md
       - docs/references/TECHNICAL_REFERENCE_REGISTER.md
       - tests/docs/test_cfi_primary_source_novelty_review.py
-      - agents/handoffs/2026-08-05-drl-032-cfi-literature-novelty.md
   - id: DRL-033
     milestone: M4
     mission: 14

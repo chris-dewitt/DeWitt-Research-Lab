@@ -1,10 +1,10 @@
 ---
 document_id: DRL-AGT-002
 title: "Agent Mission 02: Architecture, Protocol, and Shared Packages"
-version: 3.1.0
+version: 3.2.0
 status: APPROVED EXECUTION MISSION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 
@@ -14,7 +14,7 @@ last_updated: 2026-07-26
 
     Implement the canonical DRL protocol, state-machine contracts, shared Python and TypeScript SDKs, provenance/evidence types, error model, idempotency primitives, and contract simulator used by every project.
 
-    This mission is executed on a dedicated feature branch and ends in a reviewable pull request. It is not permission to reinterpret the laboratory. The agent must read the root `LABORATORY_BIBLE.md`, `AGENTS.md`, decision register, current `WORKLOG.md`, and all prerequisites below before changing files.
+    This mission is executed on a dedicated feature branch and ends in a reviewable pull request. It is not permission to reinterpret the laboratory. The agent must read the root `LABORATORY_BIBLE.md`, `AGENTS.md`, decision register, the latest merged pull requests, and all prerequisites below before changing files.
 
     
 ## Open Research Charter obligations
@@ -27,7 +27,7 @@ This mission must preserve DRL's open-by-construction identity. Read `OPEN_RESEA
 - Architecture and protocol documents approved.
 - Security mission can review proposed authority-sensitive changes before merge.
 
-    If a prerequisite is absent, stale, contradictory, or unapproved, stop and create a blocker in the handoff ledger. Do not fill an architectural gap with an undocumented personal preference.
+    If a prerequisite is absent, stale, contradictory, or unapproved, stop and report a blocker in the pull request. Do not fill an architectural gap with an undocumented personal preference.
 
     ## Owned paths
 
@@ -40,7 +40,7 @@ This mission must preserve DRL's open-by-construction identity. Read `OPEN_RESEA
 - docs/02-architecture/**
 - tests/contracts/**
 
-    Ownership means primary modification responsibility for this mission. Small necessary changes outside these paths require explicit notation in the worklog; changes to another project's public contract require its owner mission or an ADR.
+    Ownership means primary modification responsibility for this mission. Small necessary changes outside these paths require explicit notation in the pull request; changes to another project's public contract require its owner mission or an ADR.
 
     ## Forbidden or protected paths
 
@@ -62,7 +62,7 @@ This mission must preserve DRL's open-by-construction identity. Read `OPEN_RESEA
 ### WP-02-07: Create protocol simulator and example end-to-end fixture trace.
 ### WP-02-08: Generate OpenAPI foundation and SDK compatibility report.
 
-    Each work package must produce implementation or controlled-document changes, tests or validation evidence, and a worklog entry. Create focused commits after each coherent package.
+    Each work package must produce implementation or controlled-document changes, tests or and validation evidence. Create focused commits after each coherent package.
 
     ## ADR and director approval triggers
 
@@ -116,5 +116,5 @@ This mission must preserve DRL's open-by-construction identity. Read `OPEN_RESEA
     - required tests and evidence pass;
     - no critical TODO, placeholder, fake metric, unreviewed license, or silent security weakening remains;
     - feature branch is pushed and a focused PR is opened;
-    - `WORKLOG.md` and the sequential handoff ledger are updated;
+    - the pull request describes the handoff;
     - the next mission has a precise, executable starting point.

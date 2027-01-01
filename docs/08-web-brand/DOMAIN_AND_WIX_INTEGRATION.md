@@ -1,7 +1,7 @@
 ---
 document_id: DRL-WEB-018
 title: "Canonical Domain, Personal Website, and Application Integration"
-version: 1.4.0
+version: 1.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -17,7 +17,7 @@ The Director has registered **`dewitt-labs.com`** and has acquired a Wix site. C
 https://www.dewitt-labs.com
 ```
 
-**Status (2026-08-02):** the Wix site is live at the canonical address. Earlier documentation used the misspelling `dwit-labs.com`; that spelling is retired and must not appear in DNS, links, metadata, or copy (see `DIRECTORS_MEMO.md` RES-011).
+**Status (2026-08-02):** the Wix site is live at the canonical address. Earlier documentation used the misspelling `dwit-labs.com`; that spelling is retired and must not appear in DNS, links, metadata, or copy (see `docs/00-program/DECISION_REGISTER.md` RES-011).
 
 This is existing infrastructure, not a placeholder. The Wix site is Chris
 DeWitt's personal website, with honest links to available or planned evidence.

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-AGENTS
 title: "Repository-Wide Agent Operating Contract"
-version: 4.2.0
+version: 4.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -17,14 +17,13 @@ This file applies to every human or agentic developer operating in this monorepo
 Before modifying code or controlled documentation, an agent must read:
 
 1. `LABORATORY_BIBLE.md`;
-2. `DIRECTORS_MEMO.md`;
-3. this file;
-4. `docs/00-program/SPECIFICATION_MAP.md`;
-5. `docs/00-program/DECISION_REGISTER.md` and all relevant ADRs;
-6. the project specification and owned-path `AGENTS.md`;
-7. the latest accepted handoff in `agents/handoffs/` or `WORKLOG.md`;
-8. the issue and its acceptance criteria;
-9. current tests and implementation in the affected area.
+2. this file;
+3. `docs/00-program/SPECIFICATION_MAP.md`;
+4. `docs/00-program/DECISION_REGISTER.md` and all relevant ADRs;
+5. the project specification and owned-path `AGENTS.md`;
+6. the latest merged pull requests in the affected area;
+7. the issue and its acceptance criteria;
+8. current tests and implementation in the affected area.
 
 The agent must not assume the repository matches the documents. It must distinguish:
 
@@ -37,24 +36,22 @@ The agent must not assume the repository matches the documents. It must distingu
 
 ## 2. Sequential operating model
 
-Agents are run sequentially. Repository state is the communication medium. Every agent begins by reading the prior handoff and ends by producing a new handoff.
+Agents are run sequentially. Repository state is the communication medium. Every agent begins by reading the latest merged pull requests and ends by describing its own work in a pull request.
 
 Required sequence:
 
 1. pull the latest accepted branch state;
 2. verify clean worktree;
 3. create a feature branch;
-4. register work in `WORKLOG.md`;
-5. restate scope, dependencies, and exit criteria;
-6. inspect relevant code and docs;
-7. implement the smallest dependency-complete slice;
-8. update tests, docs, schemas, and ADRs together;
-9. run required checks;
-10. commit intentional units;
-11. open a pull request;
-12. write a handoff with exact evidence and unresolved items.
-13. update `DIRECTORS_MEMO.md` when the work creates or resolves a material
-    decision, blocker, inconsistency, risk, or Director question.
+4. restate scope, dependencies, and exit criteria;
+5. inspect relevant code and docs;
+6. implement the smallest dependency-complete slice;
+7. update tests, docs, schemas, and ADRs together;
+8. run required checks;
+9. commit intentional units;
+10. open a pull request with exact evidence and unresolved items;
+11. update `docs/00-program/DECISION_REGISTER.md` when the work creates or
+    resolves a technical decision or question.
 
 Agents do not merge their own major changes. A later reviewer agent or the Director approves and merges.
 
@@ -222,8 +219,7 @@ When implementation changes behavior, update:
 - API/schema;
 - ADR or decision register if material;
 - tests;
-- changelog/release note where user-visible;
-- handoff.
+- changelog/release note where user-visible.
 
 ## 11. Pull-request evidence
 
@@ -244,9 +240,10 @@ Every PR must state:
 
 “Tests pass” without commands and results is insufficient.
 
-## 12. Handoff format
+## 12. Handoff
 
-A handoff must include:
+The pull request description is the handoff. Do not add work logs, session notes
+or decision memos to this repository. Where they apply, cover:
 
 1. branch and last commit;
 2. objective completed;

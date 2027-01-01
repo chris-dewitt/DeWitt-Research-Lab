@@ -1,7 +1,7 @@
 ---
 document_id: DRL-BIB-001
 title: "DeWitt Research Workshop Bible"
-version: 4.4.0
+version: 4.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -627,18 +627,18 @@ The project should use a Developer Certificate of Origin initially for low-frict
 
 ## 20. Agentic development doctrine
 
-Multiple coding agents will be used sequentially. They communicate through repository state, issues, ADRs, worklogs, handoff files, test results, and pull requests.
+Multiple coding agents will be used sequentially. They communicate through repository state, issues, ADRs, test results, and pull requests.
 
 Every agent must:
 
 1. read `AGENTS.md`, the Bible, active ADRs, project spec, and current handoff;
 2. inspect the repository rather than assuming the specification is already implemented;
-3. restate scope and dependencies in the worklog;
+3. restate scope and dependencies in the pull request;
 4. work on a feature branch;
 5. create or update tests with implementation;
 6. run and record required checks;
 7. open a pull request with evidence;
-8. update documentation and the handoff ledger;
+8. update documentation;
 9. identify unresolved risks and the next dependency-unblocking task;
 10. never merge its own major change or approve its own ADR.
 

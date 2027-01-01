@@ -1,10 +1,10 @@
 ---
 document_id: DRL-VAL-001
 title: "Historical Runnable Foundation Validation Report (2026-07-27 Snapshot)"
-version: 2.2.0
+version: 2.3.0
 status: ARCHIVED
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2027-01-01
 ---
 
 # Historical Runnable Foundation Validation Report
@@ -17,7 +17,7 @@ last_updated: 2026-08-17
 ## Scope
 
 This report covers `DeWitt-Research-Lab-Foundation`: the recovered Wix/domain
-Build Bible upgraded with a living Director's Memo, runnable Atticus control
+Build Bible upgraded with a living decision register, runnable Atticus control
 plane, working specialist starters, local-runner safety primitives, cloud
 deployment starters, GitHub execution assets, and a 90-day plan. The canonical
 institutional website is `https://www.dewitt-labs.com`; Wix remains the

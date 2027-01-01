@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-090
 title: "First 90-Day Repository Execution Plan"
-version: 1.0.0
+version: 1.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-27
+last_updated: 2027-01-01
 ---
 
 # First 90-Day Repository Execution Plan
@@ -20,7 +20,7 @@ sessions.
 ## Operating rhythm
 
 - One active implementation issue at a time unless tasks are genuinely independent.
-- One weekly Director review of `DIRECTORS_MEMO.md`, costs, risks, and scope.
+- One weekly Director review of `docs/00-program/DECISION_REGISTER.md`, costs, risks, and scope.
 - One small demonstration every two weeks.
 - Every merged feature includes tests, documentation, and a handoff.
 - No production credentials or employer-confidential material enter Git.
@@ -33,7 +33,7 @@ sessions.
 - Create the GitHub repository and upload this foundation.
 - Protect `main`; create `integration/v1`.
 - Enable Actions, Dependabot, secret scanning, and branch rules.
-- Resolve repository slug and security-contact items in the Director's Memo.
+- Resolve repository slug and security-contact items in the decision register.
 - Run the full validation suite in GitHub Actions.
 - Convert the seed backlog into GitHub issues and milestones.
 
@@ -49,7 +49,7 @@ sessions.
 
 - Clean-clone setup and demo succeed.
 - Required checks block unsafe merges.
-- Director's Memo and issue workflow are active.
+- Decision register and issue workflow are active.
 - No unresolved critical secret, license, or repository-governance finding.
 
 ## Milestone 2 — Atticus local alpha (Days 15–35)

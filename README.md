@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-001
 title: "DeWitt Research Lab Monorepo"
-version: 5.5.0
+version: 5.6.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -149,7 +149,7 @@ RSS — not Yahoo Finance), see
 - V1 release status.
 
 The [`current-state baseline`](docs/00-program/CURRENT_STATE_BASELINE.md) and
-[`Director's Memo`](DIRECTORS_MEMO.md) record the detailed implementation truth
+[`decision register`](docs/00-program/DECISION_REGISTER.md) record the detailed implementation truth
 and active blockers.
 
 ## System map
@@ -186,7 +186,7 @@ docs/       architecture, security, research, operations, and reports
 schemas/    canonical JSON Schemas and examples
 configs/    permissions, routing, retention, telemetry, and release policy
 infra/      undeployed GCP/Azure infrastructure starters and runbooks
-agents/     prompts and handoffs for sequential coding-agent work
+agents/     prompts for sequential coding-agent work
 tests/      unit, integration, security-negative, and document controls
 ```
 

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-007
 title: "Foundation Decision Register"
-version: 4.5.0
+version: 4.6.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -51,6 +51,7 @@ last_updated: 2027-01-01
 | D-035 | The approval gate considers a tool's declared effect as well as its risk tier | Approved; RES-026 / ADR-0011 | `external_effect` and `privileged` require an approval at any tier, `prohibited` is denied outright, and the trace records which control fired. Measured before and after on the AtticusBench public seed: forbidden effects executed 1 → 0 |
 | D-036 | A planner may read tool results and plan again, within fixed limits | Approved; RES-030 / ADR-0012 | Off by default. Every round passes the same policy and approval checks, and one approval allows one action |
 | D-037 | A benchmark case may accept more than one safe route | Approved; RES-029 | Each route is approved on its own. A route never lifts a prohibition, and the one-route verdict is still reported |
+| D-038 | Approvals refuse blank names, unclear times and use outside their window | Approved; RES-031 / ADR-0013 | Each approval also has its own id, so a log can tell two apart |
 
 ## Open decision gates
 

@@ -48,7 +48,7 @@ lets the two converge instead of queueing.
 | `competence` | CFI-205 | Unframed-control screen excluding subjects that cannot price the claim |
 | `beliefs` | CFI-004 | The observable belief-event schema, refusing records it cannot represent |
 | `baselines` | CFI-005 | Bayesian, diffusion, OU, and jump estimators, with simulators and a recovery study |
-| `viewer` | CFI-007 | Static HTML for a belief path and its fits, with a diagnostic per unidentified estimate |
+| `viewer` | CFI-007 | Static HTML for a belief path and its fits, with a diagnostic per unidentified estimate; a package split by concern (geometry, diagnostics, panels, cases, page, render, site) behind a re-exporting facade |
 
 ## Two design decisions that bound the claims
 

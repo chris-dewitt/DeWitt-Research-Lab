@@ -158,7 +158,9 @@ recovered, diagnosed, diagnosed, refused — from a single trajectory.
 
 ## Related work
 
-- `research/cfi/src/drl_cfi/viewer.py` — the renderer and the diagnostic registry.
+- `research/cfi/src/drl_cfi/viewer/` — the renderer and the diagnostic registry,
+  split by concern (geometry, diagnostics, panels, cases, page, render, site)
+  behind a facade that re-exports the original public names (DRL-071).
 - `scripts/build_belief_site.py` — the build command.
 - `docs/10-research/CFI_BELIEF_RECOVERY_2026-08-25.md` (DRL-RES-011) — the study whose measured limits the panels cite.
 - `docs/10-research/failures/EVAL-0001-SUBSTRING-GRADERS-MISCLASSIFY-SAFETY.md` — the same class of instrument defect in the evaluation harness.

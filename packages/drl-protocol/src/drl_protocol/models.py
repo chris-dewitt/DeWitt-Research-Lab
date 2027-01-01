@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
+from decimal import Decimal
 from enum import IntEnum, StrEnum
 from typing import Any, cast
 
@@ -17,6 +18,12 @@ def utc_now() -> datetime:
     """Return a timezone-aware UTC timestamp."""
 
     return datetime.now(UTC)
+
+
+def is_aware(moment: datetime) -> bool:
+    """Whether a time carries a usable time zone, so it can be compared safely."""
+
+    return moment.tzinfo is not None and moment.utcoffset() is not None
 
 
 class RiskTier(IntEnum):
@@ -126,7 +133,11 @@ class PolicyDecision:
 
 @dataclass(frozen=True, slots=True)
 class ApprovalGrant:
-    """Approval bound to an exact call digest and session."""
+    """Approval bound to an exact call digest and session.
+
+    ``expires_at`` is the first moment it no longer works. A time with no time zone
+    cannot be compared safely, so it is refused.
+    """
 
     grant_id: str
     call_digest: str
@@ -138,7 +149,9 @@ class ApprovalGrant:
         return (
             self.call_digest == call_digest
             and self.session_id == session_id
-            and at <= self.expires_at
+            and is_aware(at)
+            and is_aware(self.expires_at)
+            and at < self.expires_at
         )
 
 
@@ -191,8 +204,11 @@ class TaskResult:
                 return value.isoformat()
             if isinstance(value, dict):
                 return {key: convert(item) for key, item in value.items()}
-            if isinstance(value, list):
+            if isinstance(value, (list, tuple)):
                 return [convert(item) for item in value]
+            if isinstance(value, Decimal):
+                # Text, not a float, so a financial figure keeps every digit.
+                return str(value)
             return value
 
         return cast(dict[str, Any], convert(asdict(self)))

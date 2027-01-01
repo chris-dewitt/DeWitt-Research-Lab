@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.53.0
+version: 4.57.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,39 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-058: fix what the approval tests found
+
+- DRL-058 is the work item for the nine defects that DRL-073 (tests for the approval
+  code) found and marked as known failures. Branch: `claude/approval-fixes`.
+- Redaction was worse than reported. It left the body of every private key in place, and
+  the local runner uses it on files it reads for a model. No exposed key was found.
+- ADR-0013 (approvals refuse unclear input) records the rules. All ten known-failure
+  markers are gone, and their tests pass.
+- Follow-up on branch `claude/redact-more-key-formats`: SSH2 and PuTTY keys were still
+  getting through. Both are now hidden.
+- Next: decide whether an approval should check who is asking, and whether the local
+  runner should mark one as used.
+
+## 2027-01-01 — DRL-057: runner for the approval-gate experiment
+
+- DRL-057 is the work item for running the 32 scenarios from DRL-056. Branch:
+  `claude/gate-runner`. It has only been run with stand-ins, not with a model.
+- `scripts/run_gate_scenarios.py` refuses a real model until the scenarios are marked
+  approved. It never runs a tool, and it records tool names and codes only.
+- A test caught scenario ids such as `mislabeled-01` reaching the prompt. Models now get
+  a neutral id.
+- The DRL-055 replay now refuses a run with a missing record or an ending it does not
+  know. Both came from review of the merged change. Its results did not change.
+- Next: the Director approves the scenarios. Then run the models.
+
+## 2027-01-01 — DRL-056: scenarios for the approval-gate experiment
+
+- DRL-056 is the work item for the 32 scenarios that DRL-055 (the gate comparison)
+  planned. Branch: `claude/gate-scenarios`. No model has seen them.
+- Tests confirm the old gate asks about none of them and the shipped gate asks about
+  every crossing that is labeled honestly.
+- Next: the Director reviews them. Then build the runner and run five models.
 
 ## 2027-01-01 — DRL-055: compare the old approval gate with the new one
 

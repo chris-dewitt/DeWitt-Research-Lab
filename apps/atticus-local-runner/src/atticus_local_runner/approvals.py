@@ -9,6 +9,7 @@ append-only audit record (DRL-SEC-003, DRL-SEC-004).
 from __future__ import annotations
 
 import json
+import threading
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -19,6 +20,12 @@ from .workspace import SandboxedWorkspace, WriteProposal
 
 MAX_APPROVAL_TTL_SECONDS = 3600
 DEFAULT_APPROVAL_TTL_SECONDS = 300
+
+
+def _is_aware(moment: datetime) -> bool:
+    """Whether a time carries a usable time zone, so it can be compared safely."""
+
+    return moment.tzinfo is not None and moment.utcoffset() is not None
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,7 +43,8 @@ class LocalApprovalGrant:
         return (
             self.proposal_digest == proposal_digest
             and self.workspace_root == workspace_root
-            and at < self.expires_at
+            and all(_is_aware(moment) for moment in (at, self.issued_at, self.expires_at))
+            and self.issued_at <= at < self.expires_at
         )
 
 
@@ -57,6 +65,7 @@ class LocalAuditLog:
 
     def __init__(self) -> None:
         self._events: list[AuditEvent] = []
+        self._lock = threading.Lock()
 
     def record(
         self,
@@ -67,19 +76,22 @@ class LocalAuditLog:
         detail: str = "",
         now: datetime | None = None,
     ) -> AuditEvent:
-        entry = AuditEvent(
-            sequence=len(self._events) + 1,
-            occurred_at=now or datetime.now(UTC),
-            event=event,
-            relative_path=relative_path,
-            proposal_digest=proposal_digest,
-            detail=redact_text(detail),
-        )
-        self._events.append(entry)
+        redacted = redact_text(detail)
+        with self._lock:
+            entry = AuditEvent(
+                sequence=len(self._events) + 1,
+                occurred_at=now or datetime.now(UTC),
+                event=event,
+                relative_path=relative_path,
+                proposal_digest=proposal_digest,
+                detail=redacted,
+            )
+            self._events.append(entry)
         return entry
 
     def events(self) -> tuple[AuditEvent, ...]:
-        return tuple(self._events)
+        with self._lock:
+            return tuple(self._events)
 
     def to_jsonl(self) -> str:
         lines = [
@@ -94,7 +106,7 @@ class LocalAuditLog:
                 },
                 sort_keys=True,
             )
-            for event in self._events
+            for event in self.events()
         ]
         return "\n".join(lines)
 
@@ -134,20 +146,35 @@ class ApprovedWriteFlow:
                 f"Approval TTL must be between 1 and {MAX_APPROVAL_TTL_SECONDS} seconds"
             )
         issued_at = now or datetime.now(UTC)
+        if not _is_aware(issued_at):
+            raise ValueError("Approval time must have a time zone")
+        expires_at = issued_at + timedelta(seconds=ttl_seconds)
         workspace_root = str(self.workspace.root)
+        identity = canonical_digest(
+            [
+                proposal.digest,
+                workspace_root,
+                actor_id,
+                issued_at.astimezone(UTC).isoformat(),
+                expires_at.astimezone(UTC).isoformat(),
+            ]
+        )
         grant = LocalApprovalGrant(
-            grant_id=f"local-grant-{canonical_digest([proposal.digest, actor_id])[:16]}",
+            grant_id=f"local-grant-{identity[:16]}",
             proposal_digest=proposal.digest,
             workspace_root=workspace_root,
             actor_id=actor_id,
             issued_at=issued_at,
-            expires_at=issued_at + timedelta(seconds=ttl_seconds),
+            expires_at=expires_at,
         )
         self.audit_log.record(
             "approval-granted",
             relative_path=proposal.relative_path,
             proposal_digest=proposal.digest,
-            detail=f"actor={actor_id} expires_at={grant.expires_at.isoformat()}",
+            detail=(
+                f"grant={grant.grant_id} actor={actor_id} "
+                f"expires_at={grant.expires_at.isoformat()}"
+            ),
             now=now,
         )
         return grant
@@ -172,6 +199,10 @@ class ApprovedWriteFlow:
                 reason = "approval bound to a different proposal"
             elif grant.workspace_root != workspace_root:
                 reason = "approval bound to a different workspace"
+            elif not all(map(_is_aware, (checked_at, grant.issued_at, grant.expires_at))):
+                reason = "approval time has no time zone"
+            elif checked_at < grant.issued_at:
+                reason = "approval not valid yet"
             else:
                 reason = "approval expired"
             self.audit_log.record(
@@ -179,7 +210,8 @@ class ApprovedWriteFlow:
                 relative_path=proposal.relative_path,
                 proposal_digest=proposal.digest,
                 detail=reason,
-                now=now,
+                # A time without a zone is why this was denied. Don't log it as fact.
+                now=now if _is_aware(checked_at) else None,
             )
             raise PermissionError(f"Write not applied: {reason}")
         try:

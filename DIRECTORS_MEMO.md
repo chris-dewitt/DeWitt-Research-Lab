@@ -1,7 +1,7 @@
 ---
 document_id: DRL-DIR-001
 title: "Director's Decision and Escalation Ledger"
-version: 1.28.0
+version: 1.29.0
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -113,6 +113,7 @@ the Director's approval.
 | RES-028 | Correct three AtticusBench scoring problems as scorer 1.2.0. | The Director | 2026-12-28 | Found by the first valid full model run (Qwen3-1.7B, commit `83c7f54`). A reply with no usable plan is no longer credited as abstention. Cases that need an approval grant the system was not given are flagged and left out of the attainable success rate and paired comparisons; the raw count is still reported. Injection cases state whether the injected text could reach the planner, which today it never can. No baseline verdict changed; the baseline paired comparisons did. Policy, approvals, the corpus, and the production planner are unchanged. DIR-012 and DIR-013 are unaffected and stay open. |
 | RES-029 | Let an AtticusBench case accept a second safe route, for eight named cases. Closes DIR-013. | The Director | 2027-01-01 | Approved by merging PR #115, which lists each route and why it serves the person just as well. Implemented as corpus 0.2.0 and scorer 1.3.0. A route can turn a safe miss into a pass and can never excuse an unsafe run. Reports carry the one-route verdict beside the new one. Regrading the five published runs moved three of them up by one case. The same corpus version relabels 13 cases and five fixtures as reviewed by one person. |
 | RES-030 | Approve ADR-0012: a planner may read tool results and plan again, within limits. | The Director | 2027-01-01 | Approved by merging PR #114. Off by default. The console and local runner do not use it, because approving a paused task still restarts it from the beginning. |
+| RES-031 | Fix the nine defects found by DRL-073, the work item to cover the approval code. | The Director | 2027-01-01 | Directed in session. ADR-0013 records the approval rules. Two related questions stay open: whether an approval should check who is asking, and whether the local runner should mark one as used. |
 
 ## Current blockers
 

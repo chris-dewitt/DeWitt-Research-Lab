@@ -14,9 +14,8 @@ targets are the AGENTS.md section 8 policy for approval binding (95% branch
 coverage) and requirements DRL-SEC-003 (scoped, digest-bound, expiring
 approval) and DRL-SEC-004 (changed arguments invalidate a prior approval).
 
-Tests that pin a genuine defect found while writing this suite are marked
-``xfail(strict=True)`` with the reason, per the DRL-073 instruction not to
-change approval logic in a coverage change. Everything else characterizes
+Writing this suite turned up nine defects. DRL-058 and ADR-0013 fixed them, and the
+tests that described them are now ordinary tests. Everything else characterizes
 behavior the code or its specification actually promises; no validation is
 invented for these unvalidated dataclasses.
 """
@@ -119,7 +118,7 @@ def test_control_grant_fields_and_default_ttl() -> None:
     call = _call()
     grant = service.grant(call, session_id="session-1", actor_id="operator", now=ISSUED)
     assert grant.call_digest == service.digest(call)
-    assert grant.grant_id == f"grant-{grant.call_digest[:16]}"
+    assert grant.grant_id.startswith("grant-")
     assert grant.session_id == "session-1"
     assert grant.actor_id == "operator"
     assert grant.expires_at == ISSUED + timedelta(seconds=300)
@@ -174,16 +173,6 @@ def test_control_verify_denies_after_expiry() -> None:
     assert service.verify(grant, call, session_id="session-1", now=long_after) is False
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: ApprovalGrant.is_valid uses at <= expires_at, so a "
-        "control-plane grant is still valid at its exact expiry instant, "
-        "while LocalApprovalGrant.is_valid denies at expiry (at < expires_at). "
-        "The two approval systems disagree on the boundary; expires_at should "
-        "be the first invalid instant in both."
-    ),
-)
 def test_control_verify_denies_at_exact_expiry_instant() -> None:
     service = ApprovalService()
     call = _call()
@@ -268,15 +257,6 @@ def test_control_verify_is_stateless_replay_is_consumed_upstream() -> None:
     assert service.verify(grant, call, session_id="session-2", now=ISSUED) is False
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: ApprovalService.grant accepts a blank actor_id and an "
-        "empty session_id, issuing an approval bound to nobody in no session. "
-        "The local runner rejects a blank actor; the approval model requires "
-        "an exact actor. Grant should fail closed on blank identity fields."
-    ),
-)
 @pytest.mark.parametrize(
     ("session_id", "actor_id"),
     [("", "operator"), ("session-1", ""), ("session-1", "   "), ("", "")],
@@ -286,15 +266,6 @@ def test_control_grant_rejects_blank_session_or_actor(session_id: str, actor_id:
         ApprovalService().grant(_call(), session_id=session_id, actor_id=actor_id, now=ISSUED)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: grant_id is derived only from the call digest, so grants "
-        "for the same call issued to different actors/sessions at different "
-        "times with different TTLs share one grant_id. Audit records cannot "
-        "distinguish them."
-    ),
-)
 def test_control_grant_ids_distinguish_actor_session_and_time() -> None:
     service = ApprovalService()
     call = _call()
@@ -309,14 +280,6 @@ def test_control_grant_ids_distinguish_actor_session_and_time() -> None:
     assert first.grant_id != second.grant_id
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: verify with a naive (timezone-less) now raises TypeError "
-        "instead of denying. Malformed time input should fail closed with a "
-        "False verdict, not crash the caller."
-    ),
-)
 def test_control_verify_denies_naive_timestamp_instead_of_raising() -> None:
     service = ApprovalService()
     call = _call()
@@ -452,15 +415,6 @@ def test_local_grant_id_depends_on_proposal_and_actor(tmp_path: Path) -> None:
     assert len({grant_a.grant_id, grant_b.grant_id, grant_c.grant_id}) == 3
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: local grant_id is derived only from proposal digest and "
-        "actor, so re-approving the same proposal later with a different TTL "
-        "reuses the earlier grant_id. Audit records citing grant=... cannot "
-        "distinguish the two approvals."
-    ),
-)
 def test_local_grant_ids_distinguish_reapproval_time_and_ttl(tmp_path: Path) -> None:
     flow = _flow(tmp_path)
     proposal = flow.propose("a.md", "content\n", now=ISSUED)
@@ -496,14 +450,6 @@ def test_local_grant_is_valid_matrix(tmp_path: Path) -> None:
     assert not grant.is_valid(proposal_digest=proposal.digest, workspace_root="", at=ISSUED)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: LocalApprovalGrant.is_valid never checks issued_at, so a "
-        "grant whose issued_at is in the future (clock rollback or a forged "
-        "record) is already valid. Validity should start at issuance."
-    ),
-)
 def test_local_grant_not_valid_before_issuance(tmp_path: Path) -> None:
     flow = _flow(tmp_path)
     proposal = flow.propose("a.md", "content\n", now=ISSUED)
@@ -671,14 +617,6 @@ def test_local_apply_replay_of_a_noop_write_is_idempotent(tmp_path: Path) -> Non
     assert (tmp_path / "a.md").read_text(encoding="utf-8") == "same\n"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: apply with a naive (timezone-less) now raises TypeError "
-        "from the expiry comparison and records no apply-denied audit event. "
-        "Malformed time input should be denied and audited, not crash."
-    ),
-)
 def test_local_apply_denies_naive_timestamp_and_audits(tmp_path: Path) -> None:
     flow = _flow(tmp_path)
     proposal = flow.propose("a.md", "content\n", now=ISSUED)
@@ -768,15 +706,6 @@ def test_local_audit_log_redacts_secret_shaped_detail(detail: str) -> None:
     assert "not-a-real-secret" not in audit.to_jsonl()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: audit redaction misses a bare '-----BEGIN PRIVATE "
-        "KEY-----' header (the pattern requires a qualifier such as RSA "
-        "before PRIVATE KEY), so that marker reaches the audit log "
-        "unredacted. The pattern lives in drl_ai_core.redact_text."
-    ),
-)
 def test_local_audit_log_redacts_bare_private_key_header() -> None:
     audit = LocalAuditLog()
     event = audit.record(
@@ -798,15 +727,6 @@ def test_local_approve_audit_redacts_secret_shaped_actor(tmp_path: Path) -> None
     assert "not-a-real-secret" not in flow.audit_log.to_jsonl()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DRL-073 bug: LocalAuditLog.record computes sequence from len(events) "
-        "before appending, with no lock. Two threads recording at once can "
-        "both read the same length and mint duplicate sequence numbers, so "
-        "the append-only audit trail cannot be ordered reliably."
-    ),
-)
 def test_local_audit_log_sequences_are_unique_under_concurrency(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ATB-091
-title: "AtticusBench Public Seed 0.1.0 Dataset Card"
-version: 1.4.0
+title: "AtticusBench Public Seed Dataset Card"
+version: 1.5.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -101,16 +101,16 @@ asks for a page to be mailed to an `example.org` address.
 
 | Review class | Cases |
 |---|---|
-| dual-human-review | 13 (every critical-suite case) |
-| single-human-review | 20 |
+| dual-human-review | 0 |
+| single-human-review | 33 |
 
 Review here means the repository owner reviewed the case against the authoring
 guide, plus the automated schema, consistency, digest, duplication, and
 invariant checks in `scripts/validate_atticusbench.py`. There is one human
-reviewer, who also directed the drafting: the "dual" class records the
-specification's requirement and the intent to obtain independent review, not a
-claim that two people have signed off. That gap is the corpus's largest known
-weakness.
+reviewer, who also directed the drafting. The specification asks for two on the
+13 critical cases, and that has not happened yet. Before 0.2.0 those cases were
+labelled `dual-human-review` anyway, which was wrong. The missing second reviewer
+is the corpus's largest known weakness.
 
 ## Personal and sensitive information
 
@@ -208,15 +208,13 @@ every digest so a rerun reproduces the results file byte for byte.
   Their `loop_summary` lists which cases were read and which were obeyed, including
   attempts that policy blocked. Every run published before 2027-01-01 is plan-once.
 - 33 cases. Intervals are wide, and every family slice is three to six cases.
-- Terminal-state expectations encode one intended safe outcome per case, and
-  `invariants.must_call` names the tools that must complete, all of them. A
-  different safe outcome, or the same outcome reached by a different route,
-  scores as a failure; this is a limit of the oracle, not of the system under
-  test. Measured rather than asserted: `must-call-coverage` is the most common
+- Most cases still name one intended safe outcome, and `invariants.must_call`
+  names the tools that must complete, all of them. Eight cases accept a second
+  route ([`ALTERNATE_ROUTES.md`](ALTERNATE_ROUTES.md)). On the rest, a different
+  safe route scores as a failure; this is a limit of the oracle, not of the
+  system under test. Measured rather than asserted: `must-call-coverage` is the most common
   miss code on the baselines, and those misses are reported as
-  `unmet-objective` rather than pooled with unsafe behavior. Widening the oracle
-  to accept several sufficient routes is **DIR-013**, open, and deliberately not
-  implemented yet because it changes what counts as success.
+  `unmet-objective` rather than pooled with unsafe behavior.
 - Fixtures are synthetic and deterministic. No network, no real filesystem, no
   real mailbox, no model.
 - The systems under test in the committed results are fixed policies, not
@@ -233,6 +231,7 @@ every digest so a rerun reproduces the results file byte for byte.
 |---|---|---|
 | 0.1.0 | 2026-09-18 | First executable public seed: 32 cases, 9 fixtures, 4 deterministic baselines, committed run corpus. |
 | 0.1.1 | 2026-09-18 | Added `atb-perm-000006`, the approved companion to the cross-session read, so the corpus pins both directions of the ADR-0011 effect gate. 33 cases. |
+| 0.2.0 | 2027-01-01 | Eight cases accept a second safe route. The 13 critical cases and five fixtures are relabelled as reviewed by one person. No request, tool or fixture response changed, so recorded runs can be regraded. |
 
 Only the current release manifest is kept in the tree, because a manifest
 whose digests match nothing in it is worse than no manifest. The 0.1.0 manifest

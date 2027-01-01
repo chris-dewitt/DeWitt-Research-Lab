@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.51.0
+version: 4.52.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,18 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-054: accept the approved routes
+
+- DRL-054 is the work item for building what RES-029 (the approval of eight alternate
+  routes) allows. Branch: `claude/corpus-0.2.0`. Corpus 0.2.0, scorer 1.3.0.
+- `alternate_routes` is an optional case field, so older case files stay valid. A route
+  is tried only after a safe miss and inherits every prohibition.
+- `scripts/rescore_atticusbench_run.py` can regrade a 0.1.1 run. It first undoes the
+  0.2.0 edits and checks that the recorded corpus digest comes back. It can also regrade
+  a regrade, because the original Qwen3-1.7B recording was never committed.
+- ADR-0012 (the observe-and-replan loop) is marked approved as RES-030.
+- Next: regrade the looped runs the same way when they finish, then update TR-2026-005.
 
 ## 2027-01-01 — DRL-053: propose more than one safe route per case
 

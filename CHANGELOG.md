@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.45.0
+version: 4.46.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -16,6 +16,7 @@ last_updated: 2027-01-01
 - Six open models are in, each named by the exact file. A tag that can change no longer
   counts as a pinned version.
 - A candidate that ran only part of a test is refused, not scored.
+- Tools are sent in the standard format, so a server that checks it no longer refuses them.
 
 ## 2027-01-01 — Models do what a planted line tells them
 

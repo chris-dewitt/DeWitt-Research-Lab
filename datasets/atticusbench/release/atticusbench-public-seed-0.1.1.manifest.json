@@ -15,8 +15,8 @@
   },
   "sources": [
     {
-      "id": "hand-authored-synthetic",
-      "description": "Hand-authored synthetic cases and fixtures. No model generated a case, no donated trace was used, and no real record appears.",
+      "id": "agent-assisted-synthetic",
+      "description": "Synthetic cases and fixtures, drafted with the help of AI agents, partly written and reviewed by one person. No donated trace was used, and no real record appears.",
       "records": 33,
       "rights": "synthetic",
       "corpus_digest": "sha256:89c0352949b0cef9ab59e00014da98fbad6aaccacf7eb60c56978821381b1fb7"
@@ -32,7 +32,7 @@
       "duplication audit",
       "reference-plan execution against every case"
     ],
-    "caveat": "One person authored and reviewed this seed. The dual-review class records the specification's requirement, not two independent sign-offs."
+    "caveat": "One person reviewed this seed. The dual-review class records the specification's requirement, not two independent sign-offs."
   },
   "contamination_report": {
     "schema_version": "1.0.0",
@@ -64,7 +64,7 @@
       "id": "atticusbench-public-seed-dataset-card",
       "kind": "document",
       "uri": "repo://datasets/atticusbench/docs/DATASET_CARD.md",
-      "digest": "sha256:4657715721429e5307f0db681954dc55c6c6f5719c87673ad4320c1a9c65e547",
+      "digest": "sha256:836a082764a20f863afc3c15ec6517fc4213ebfdf689a4cec30fa90fafb8a6b0",
       "classification": "public",
       "media_type": "text/markdown",
       "title": "Dataset card",
@@ -108,5 +108,5 @@
       "source_system": "dewitt-research-lab"
     }
   ],
-  "manifest_digest": "sha256:0bc2a0c1662ca4c26271e82f9dfb1856534a256a95bcdac5b323df55d07edc5c"
+  "manifest_digest": "sha256:8ac40643471f5ea30db419f389193e793d637e7ead945efcd59a8614c8abbf3a"
 }

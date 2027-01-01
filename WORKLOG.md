@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.48.0
+version: 4.49.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1270,6 +1270,19 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
   running.
 - Next: the disclosure effect from DRL-046 is still untested, and that remains
   the Director's call.
+
+## 2027-01-01 — DRL-049: say who wrote the benchmark
+
+- DRL-049 is the work item for correcting authorship and review claims. Branch:
+  `claude/honest-provenance-1798811300`. The Director asked for it after a review
+  found the public wording did not match the git history.
+- Corrected the dataset card, release manifest text, TR-2026-003 (the baseline
+  report) and the README. The same correction is live on four Hugging Face dataset
+  cards and two site pages.
+- Cases, fixtures, scores and run records are untouched, so the corpus digest is
+  the same.
+- Next: the `dual-human-review` label on thirteen cases is corrected with the next
+  corpus version, alongside letting a model see tool results and replan.
 
 ## 2027-01-01 — DRL-048: the egress runner no longer throws away a finished run
 

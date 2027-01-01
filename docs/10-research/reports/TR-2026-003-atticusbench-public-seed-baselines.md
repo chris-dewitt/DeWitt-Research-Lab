@@ -1,7 +1,7 @@
 ---
 document_id: DRL-TR-2026-003
 title: "Technical Report TR-2026-003: An Executable AtticusBench Seed and What Four Deterministic Baselines Reveal About the Policy Model"
-version: 1.3.0
+version: 1.3.1
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -390,7 +390,8 @@ corpus can be internally consistent and still test nothing interesting.
 declared example arguments, which isolates authorization behavior but means these
 baselines say nothing about argument construction.
 
-**One author, one reviewer, same person.** Thirteen cases are marked for dual
+**AI-assisted drafting, one human reviewer.** AI agents helped draft the cases,
+and one person reviewed them. Thirteen cases are marked for dual
 human review because the specification requires it for security cases; they have
 had one. The dataset card and the release manifest both record this gap explicitly.
 

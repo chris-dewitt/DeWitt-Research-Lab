@@ -263,10 +263,11 @@ def write_release_manifest(corpus: Corpus) -> list[Path]:
         "splits": {"public-test": len(corpus.cases)},
         "sources": [
             {
-                "id": "hand-authored-synthetic",
+                "id": "agent-assisted-synthetic",
                 "description": (
-                    "Hand-authored synthetic cases and fixtures. No model generated "
-                    "a case, no donated trace was used, and no real record appears."
+                    "Synthetic cases and fixtures, drafted with the help of AI agents, "
+                    "partly written and reviewed by one person. No donated trace was "
+                    "used, and no real record appears."
                 ),
                 "records": len(corpus.cases),
                 "rights": "synthetic",
@@ -292,7 +293,7 @@ def write_release_manifest(corpus: Corpus) -> list[Path]:
                 "reference-plan execution against every case",
             ],
             "caveat": (
-                "One person authored and reviewed this seed. The dual-review class "
+                "One person reviewed this seed. The dual-review class "
                 "records the specification's requirement, not two independent "
                 "sign-offs."
             ),

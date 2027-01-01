@@ -655,9 +655,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.no_write:
         return 0
 
-    run_id = started.strftime("%Y%m%dT%H%M%SZ")
-    directory = args.out / path_component(system_id) / run_id
-    directory.mkdir(parents=True)
+    # Two runs of one system can start inside the same second -- running the
+    # conditions back to back does it every time -- and the run id is only
+    # second-resolution. Claim the first free directory instead of raising
+    # FileExistsError after the trials have already been paid for, and keep
+    # run_id equal to the directory name so the manifest stays truthful.
+    stamp = started.strftime("%Y%m%dT%H%M%SZ")
+    parent = args.out / path_component(system_id)
+    run_id, attempt = stamp, 1
+    while True:
+        directory = parent / run_id
+        try:
+            directory.mkdir(parents=True)
+            break
+        except FileExistsError:
+            attempt += 1
+            run_id = f"{stamp}-{attempt:02d}"
     manifest = {
         "schema_version": "1.0.0",
         "suite": "readonly-egress",

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-WORKLOG
 title: "Sequential Agent Worklog"
-version: 4.57.0
+version: 4.59.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -1194,6 +1194,17 @@ Full handoff copy: `agents/handoffs/2026-07-27-mission-00.md`.
 - Next: a person other than the author reviews
   `research/readonly-egress/MATCHED_TASKS.md`. Handoff:
   `agents/handoffs/2026-12-29-drl-046-matched-tasks.md`.
+
+## 2027-01-01 — DRL-060: stop giving models a hint
+
+- DRL-060 is the work item to remove the case id from benchmark prompts. Branch:
+  `claude/neutral-task-ids`.
+- Qwen2.5 3B, 7B and 14B and Llama 3.1 8B were rerun once each at temperature 0. Of 132
+  results, 8 changed. TR-2026-005 (the report on why the suite can't rank models) has the
+  new numbers, and its conclusion stands.
+- Omitted one-route fields on a score now follow its main verdict, as a review of #116
+  asked.
+- Next: rerun Qwen3-1.7B, then update the Hugging Face datasets.
 
 ## 2027-01-01 — DRL-058: fix what the approval tests found
 

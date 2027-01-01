@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-001
 title: "Specification Map and Authority Index"
-version: 2.3.0
+version: 2.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2027-01-01
 ---
 
 
@@ -34,7 +34,7 @@ This document tells agents where requirements live and prevents the “same rule
 | Concern | Canonical source |
 |---|---|
 | Mission and platform identity | Laboratory Bible |
-| V1 scope | `docs/01-product/PORTFOLIO_V1_PRD.md` |
+| V1 scope | `docs/00-program/PROGRAM_CHARTER.md` |
 | Cross-service protocol | `docs/02-architecture/DRL_PROTOCOL.md` and `schemas/` |
 | Risk tiers and permissions | `docs/06-security/PERMISSION_AND_APPROVAL_MODEL.md` and `configs/risk-tiers.yml` |
 | Model selection | `docs/03-model/BASE_MODEL_BAKEOFF.md` |

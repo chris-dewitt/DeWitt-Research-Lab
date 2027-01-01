@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-001
 title: "DeWitt Research Lab Monorepo"
-version: 5.4.0
+version: 5.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -24,7 +24,7 @@ program at the University of North Carolina at Chapel Hill. This repository
 contains independent work outside UNC coursework; it does not represent my
 employer or the university.
 
-**Academic portfolio:** [www.dewitt-labs.com](https://www.dewitt-labs.com)
+**Website:** [www.dewitt-labs.com](https://www.dewitt-labs.com)
 
 **Recorded runs:** [chris-dewitt.github.io/DeWitt-Research-Lab](https://chris-dewitt.github.io/DeWitt-Research-Lab/) (signed fixture replays on GitHub Pages; not a live Atticus service)
 
@@ -49,6 +49,7 @@ Laboratory IDs always carry a prefix, and the prefixes mean different things:
 | `DRL-NNN` | A work item / GitHub issue | `DRL-004` — prove a clean-clone bootstrap and demo |
 | `DRL-XXX-NNN` | A requirement | `DRL-OPS-007` — local model runbook |
 | `DIR-NNN` | A Director decision still in the ledger | `DIR-012` — whether the plan contract should let a model abstain (open) |
+| `RES-NNN` | An approved answer to a DIR | `RES-024` — publish this repository instead of a mirror |
 | `ADR` + `RES-NNN` | An approved architecture decision and the resolution that approved it | `ADR-0011` / `RES-026` — approval gates on declared effect as well as risk tier |
 
 `DRL-004` and `DIR-004` are not the same thing.

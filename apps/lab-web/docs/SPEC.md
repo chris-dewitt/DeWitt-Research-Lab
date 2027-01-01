@@ -1,17 +1,17 @@
 ---
 document_id: DRL-WEB-107
 title: "DeWitt Research Workshop Web System Specification"
-version: 4.2.0
+version: 4.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2027-01-01
 ---
 
 # DeWitt Research Workshop Web System Specification
 
 ## 1. Purpose and authority
 
-The open `lab-web` application complements Christopher Noxon DeWitt's canonical personal portfolio at
+The open `lab-web` application complements Christopher Noxon DeWitt's canonical personal website at
 `https://www.dewitt-labs.com`. Its first V1 responsibility is to make
 repository-authoritative evidence usable on the web: signed replay viewing,
 technical-report reading, trace inspection, and reproducibility links.
@@ -22,6 +22,7 @@ replace the canonical site or imply that Atticus is a hosted service.
 
 ## 2. Users and jobs
 
+- Readers inspect selected reports, methods, and limitations.
 - Developers and learners inspect traces, reproduce fixtures, and follow source.
 - The Director publishes controlled artifacts and maintains the public record.
 - Future contributors reach governance and setup after understanding the work.
@@ -135,6 +136,7 @@ types may be richer but cannot silently change public semantics.
 
 - Success and degraded replays verify and render with transcript fallbacks.
 - `TR-2026-001` renders with methods, limitations, citation, and source links.
+- Academic evaluator reaches both artifacts from Wix without search or sign-in.
 - WCAG-oriented and representative mobile/desktop review passes.
 - Every public state and metric is evidence-backed and dated.
 - Preview, production, canonical metadata, TLS, Wix return, and rollback are tested.

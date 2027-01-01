@@ -1,16 +1,16 @@
 ---
 document_id: DRL-WEB-010
 title: "Evidence State and Optional Public Status"
-version: 2.1.0
+version: 2.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2027-01-01
 ---
 
 
 # Evidence State and Optional Public Status
 
-The canonical personal portfolio has no standalone status route. Project cards
+The canonical personal website has no standalone status route. Project cards
 show maturity and last verification; recorded-run and report pages show artifact
 state. A separate public status application is justified only after monitored
 services exist.

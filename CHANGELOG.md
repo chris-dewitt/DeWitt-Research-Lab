@@ -1,13 +1,18 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.47.0
+version: 4.48.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Documentation tidy
+
+- Removed outdated planning documents and shortened others.
+- The public-source check is stricter.
 
 ## 2027-01-01 — Models that see their results don't score higher
 
@@ -559,10 +564,10 @@ last_updated: 2027-01-01
 
 ## 2026-08-17 — Public repository source curation
 
-- Reframed the root README as an evidence-first personal academic research
-  portfolio with explicit prototype, specified, and planned boundaries.
+- Reframed the root README as an evidence-first account
+  with explicit prototype, specified, and planned boundaries.
 - Added canonical citation and package metadata plus a fail-closed tracked-source
-  audit for credentials, employer identifiers, private paths, binary artifacts,
+  audit for credentials, private terms, private paths, binary artifacts,
   unsupported maturity claims, and unapproved public contact addresses.
 - Moved the generated source manifest out of Git and into a CI artifact, archived
   stale validation snapshots, and corrected placeholder UI/model packages that
@@ -582,33 +587,6 @@ last_updated: 2027-01-01
 - Defined a 30-day visible-foundation tranche that authorizes planning and
   synthetic methods artifacts, not data acquisition, model experiments, cloud
   spend, or empirical claims.
-
-## 2026-08-04 — Personal academic portfolio correction
-
-- Recorded RES-016, superseding the workshop-first public-site positioning from
-  RES-015. `www.dewitt-labs.com` is Christopher Noxon DeWitt's personal academic
-  portfolio.
-- Reduced the Wix contract to Home, Research, Projects, and About. Reports,
-  recorded runs, software, and Atticus are selected portfolio evidence.
-- Replaced the previous positioning guard with tests for the personal identity,
-  education, action order, university-claim boundary, and planned Atticus state.
-
-## 2026-08-04 — Evidence-first academic website contract (superseded by RES-016)
-
-- Recorded RES-015 and aligned the controlled public-site contract around the
-  research thesis **Engineering complex systems for open, inspectable
-  intelligence.**
-- Made **Watch a recorded run** and **Read TR-2026-001** the first website
-  actions; required the signed degraded replay and Stage-B no-winner evidence to
-  remain visible.
-- Reframed Atticus as a documented research artifact with a planned application
-  address, placed teaching under Writing/Methods, and kept contributor routes
-  secondary to academic evidence and serious inquiry.
-- Reconciled the five-page Wix blueprint, product/persona documents,
-  application-shell contracts, DRL-021 traceability, and UTF-8-safe validation.
-- Added `tests/docs/test_website_positioning.py` to guard the thesis, action
-  order, negative-results visibility, planned Atticus state, and contributor
-  posture.
 
 ## 2026-08-02 — Canonical domain correction, live site, and founder identity
 
@@ -717,6 +695,7 @@ Initial documentation-first monorepo skeleton. Not a product release.
 - Added three machine-readable open artifact/upstream/exception schemas and controlled configuration registries.
 - Added a dedicated open-identity validator and release gate.
 - Added director decision proposals for OpenTofu and Valkey rather than silently replacing approved tools.
+
 
 ## 2026-07-26 — Registered domain and Wix institutional site integration
 

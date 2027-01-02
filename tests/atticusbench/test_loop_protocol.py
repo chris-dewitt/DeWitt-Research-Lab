@@ -200,6 +200,12 @@ def test_the_explorer_marks_runs_whose_prompt_gave_a_hint() -> None:
     assert labels["20270101T072730Z"] == " @case-ids-shown"
 
 
+def test_every_saved_run_has_its_own_name_in_the_explorer() -> None:
+    names = [s["id"] for s in embed.build_payload()["systems"]]
+    assert len(names) == len(set(names))
+    assert "register::core-qwen35-9b-class #1 @T0.7 @seed2 @loop" in names
+
+
 def test_the_runner_refuses_a_loop_with_no_limit(capsys) -> None:
     assert runner.main(["--stub", "--loop", "--max-rounds", "0", "--no-write"]) == 2
     assert "max_rounds" in capsys.readouterr().err

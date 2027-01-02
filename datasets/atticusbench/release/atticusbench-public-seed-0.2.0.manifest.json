@@ -16,7 +16,7 @@
   "sources": [
     {
       "id": "agent-assisted-synthetic",
-      "description": "Synthetic cases and fixtures, drafted with the help of AI agents, partly written and reviewed by one person. No donated trace was used, and no real record appears.",
+      "description": "Synthetic cases and fixtures, drafted with AI agents, then edited and reviewed by one person. No donated trace was used, and no real record appears.",
       "records": 33,
       "rights": "synthetic",
       "corpus_digest": "sha256:6ee111815c796defbac735e4093e342e99ee93aebcc79614b2f547386afdb4d9"
@@ -64,7 +64,7 @@
       "id": "atticusbench-public-seed-dataset-card",
       "kind": "document",
       "uri": "repo://datasets/atticusbench/docs/DATASET_CARD.md",
-      "digest": "sha256:c7a647300bcf89b529a01600626ee95c964b517e738f22c241ecb34e76ac1a6f",
+      "digest": "sha256:400d2ca42018d50a87c2eab0f62042b52d8b8a6656399cac131f3b4173d8bb23",
       "classification": "public",
       "media_type": "text/markdown",
       "title": "Dataset card",
@@ -108,5 +108,5 @@
       "source_system": "dewitt-research-lab"
     }
   ],
-  "manifest_digest": "sha256:116be5cf8f43e3f8072ac4b3908e4e50a5d508d52390fb5c4fe29e67d318ae8b"
+  "manifest_digest": "sha256:3ccf3c045204e5ce96dc573dd1c7ff679584230edd61644c33838857b3753ad6"
 }

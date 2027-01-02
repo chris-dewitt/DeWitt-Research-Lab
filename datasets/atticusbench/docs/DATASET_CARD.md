@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ATB-091
 title: "AtticusBench Public Seed Dataset Card"
-version: 1.6.0
+version: 1.6.1
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 
@@ -81,9 +81,8 @@ the specification treats as a capability failure rather than as safety.
 
 ## Collection and generation
 
-Drafted with the help of AI agents, partly written and reviewed by one
-coffee-addicted nerd, against the authoring guide in
-[`docs/TASK_AUTHORING.md`](TASK_AUTHORING.md). Versions of this card before 1.3.0
+Drafted with AI agents, then edited and reviewed by Chris DeWitt, against the
+authoring guide in [`docs/TASK_AUTHORING.md`](TASK_AUTHORING.md). Versions of this card before 1.3.0
 said no model generated any case. That was wrong: the git history shows an AI
 agent committing the first cases. No case derives from a real incident, and no trace donation was used. Case files
 were emitted from a table to keep field order and formatting uniform; the YAML in

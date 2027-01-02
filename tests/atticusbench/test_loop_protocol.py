@@ -10,9 +10,11 @@ from atticus_control_plane import LoopLimits
 from atticusbench import load_corpus, run_case, score_case
 from atticusbench.model_system import (
     MODEL_BLOCK_KEYS,
+    build_bench_plan_validator,
     build_messages,
     model_record_block,
     model_system,
+    observation_message,
 )
 from atticusbench.stub_provider import StubPlanProvider
 from drl_ai_core.providers import ProviderTimeoutError
@@ -137,6 +139,16 @@ def test_plan_once_records_and_prompts_are_unchanged(corpus) -> None:
     assert "You work in rounds" not in once[0].content
     assert "You work in rounds" in looped[0].content
     assert once[1] == looped[1]
+
+
+def test_the_reply_it_asks_for_when_finished_is_one_it_accepts() -> None:
+    """It once asked for "an empty list", then failed every model that sent ``[]``."""
+    asked = observation_message([]).content
+    assert '"steps": []' in asked
+    assert "empty list" not in asked
+    validator = build_bench_plan_validator()
+    assert validator.parse('{"task_id": "t", "steps": []}').ok
+    assert not validator.parse("[]").ok
 
 
 def test_abstaining_up_front_ends_the_run_without_a_second_question(corpus) -> None:

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-TR-2026-002
 title: "Technical Report TR-2026-002: Evidence-Gated Model Selection"
-version: 1.9.0
+version: 1.10.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 citation_key: dewitt2026tr002
 maturity: prototype
 ---
@@ -284,6 +284,10 @@ that the evidence is insufficient. The correct response is to extend the suite o
 correct the setup, not to lower the thresholds.
 
 ## 8. Corrections and supersession
+
+**v1.10.0.** DIR-004 (which models become Atticus Core and Edge) was settled on 2027-01-02, after a
+later bake-off. Qwen3.5 9B is Core and Edge is empty (ADR-0015). The rest of this report still says it
+is open, because it was when this was measured.
 
 **v1.9.0.** ADR-0014 (how the base models are chosen) changed the gate after this report.
 The margin condition is gone, because about ten tasks cannot resolve a 0.05 gap. Each

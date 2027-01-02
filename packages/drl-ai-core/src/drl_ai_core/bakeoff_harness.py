@@ -996,7 +996,7 @@ def run_bakeoff(
         if provider is None:
             continue
         # Stage B decides DIR-004 (which upstream models become Atticus Core
-        # and Edge; still open), and `qualify` is only ever asked for the
+        # and Edge), and `qualify` is only ever asked for the
         # core and edge roles. A candidate outside those roles can therefore
         # never be chosen -- but it was still run and still emitted as a row,
         # so a "reference" entry (a model recorded with a real license and

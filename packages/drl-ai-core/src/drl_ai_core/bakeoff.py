@@ -2,11 +2,12 @@
 
 Loads a versioned candidate register and fixture metrics, emits a report with
 license/hardware/cost/latency/quality/limitation fields, and never declares a
-selected base model. DIR-004 remains the Director evidence gate.
+selected base model. The Director chooses (ADR-0015).
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -128,6 +129,10 @@ def parse_serving(raw: Any) -> ServingSpec | None:
     )
 
 
+#: How a chosen model names its file: the prefix, then a full SHA-256.
+_EXACT_FILE = re.compile(r"gguf-sha256:[0-9a-f]{64}")
+
+
 def load_bakeoff_register(path: Path | None = None) -> dict[str, Any]:
     register_path = path or DEFAULT_REGISTER
     raw = yaml.safe_load(register_path.read_text(encoding="utf-8"))
@@ -161,8 +166,8 @@ def _check_selection(register: dict[str, Any]) -> None:
         row = selected_candidate(register, role)
         if row is None:
             raise ValueError(f"selected {role} is not a {role} candidate in the register")
-        digest = str(row.get("revision_label", "")).removeprefix("gguf-sha256:")
-        if len(digest) != 64 or row.get("open_weight") is not True:
+        pinned = _EXACT_FILE.fullmatch(str(row.get("revision_label", "")))
+        if pinned is None or row.get("open_weight") is not True:
             raise ValueError(f"selected {role} needs an exact open-weight file")
 
 

@@ -143,6 +143,21 @@ def test_a_bad_selection_is_refused(tmp_path: Path, change: dict[str, Any]) -> N
         load_bakeoff_register(bad)
 
 
+@pytest.mark.parametrize(
+    "label",
+    ["gguf-sha256:" + "z" * 64, "gguf-sha256:" + "a" * 63, "a" * 64, "ollama:" + "a" * 64, ""],
+)
+def test_a_selected_file_needs_a_real_sha256(tmp_path: Path, label: str) -> None:
+    data = yaml.safe_load(REGISTER.read_text(encoding="utf-8"))
+    for row in data["candidates"]:
+        if row["id"] == data["selection"]["core"]:
+            row["revision_label"] = label
+    bad = tmp_path / "bad.yaml"
+    bad.write_text(yaml.safe_dump(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="exact open-weight file"):
+        load_bakeoff_register(bad)
+
+
 @pytest.mark.parametrize("change", ["no-edge", "no-block", "status-says-none"])
 def test_an_unclear_selection_is_refused(tmp_path: Path, change: str) -> None:
     data = yaml.safe_load(REGISTER.read_text(encoding="utf-8"))

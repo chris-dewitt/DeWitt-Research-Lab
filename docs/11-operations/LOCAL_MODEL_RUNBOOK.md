@@ -1,7 +1,7 @@
 ---
 document_id: DRL-OPS-007
 title: "Local Model Runbook"
-version: 1.6.0
+version: 1.6.1
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-02
@@ -32,7 +32,7 @@ ollama pull hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M
 ollama cp hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M qwen3.5-9b
 ```
 
-To remake the two published recordings, run `scripts/record_reference_replays.py`. It refuses a different file, uncommitted code, or a run the model did not plan itself. **DIR-004** (the Director decision: which upstream models become Atticus Core and Edge) stays open until a hardware bake-off with pinned revisions and cleared licenses is reviewed.
+To remake the two published recordings, run `scripts/record_reference_replays.py`. It refuses a different file, uncommitted code, or a run the model did not plan itself.
 
 ## Two Ollama libraries on Windows
 

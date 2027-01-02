@@ -138,6 +138,8 @@ def build_http_model_gateway(
         base_url=base_url or DEFAULT_MODEL_BASE_URL,
         provider_id=f"local::{model}",
         model_family=model.split(":", 1)[0],
+        # Ollama, llama.cpp and others all answer the same way, so do not guess which.
+        runtime="local server",
         license_label=license_label,
         quantization=quantization,
         stream=stream,

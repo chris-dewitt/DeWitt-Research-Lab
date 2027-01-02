@@ -52,6 +52,7 @@ def test_core_plans_when_nothing_is_set() -> None:
     assert provider.identity.revision == CORE_MODEL
     assert provider.identity.license_label == CORE_MODEL_LICENSE
     assert provider.extra_payload == THINKING_OFF_HINTS
+    assert provider.identity.runtime == "local server"  # which one is unknown
 
 
 def test_another_model_keeps_its_own_settings(monkeypatch: pytest.MonkeyPatch) -> None:

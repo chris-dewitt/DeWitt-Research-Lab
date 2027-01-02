@@ -35,7 +35,7 @@ of the four small models passed.
 ## Consequences
 
 - A fresh copy still runs with no model installed. It falls back to the script and says why.
-- Planning takes longer. It took about 45 seconds the first time on four CPU cores.
+- Planning takes longer: 30 to 45 seconds on four CPU cores with no graphics card.
 - Atticus still plans once by default. The bake-off let models read results and plan again, so
   its scores do not describe the default demo.
 - Qwen is used as published. Nothing has been trained, and no Atticus weights exist.

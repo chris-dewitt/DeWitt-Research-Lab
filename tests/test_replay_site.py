@@ -13,6 +13,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from evalforge_service import capture_reference_replays
 from evalforge_service.replay_site import (
     ReplayBundle,
     ReplaySiteError,
@@ -166,6 +167,21 @@ class TestRendering:
         assert ">completed<" in success_page
         assert ">degraded<" in degraded_page
         assert "This run failed partway through and kept going" in degraded_page
+
+    def test_the_page_names_the_planner_the_manifest_names(self, success: ReplayBundle) -> None:
+        page = render_bundle_page(success)
+        (planner,) = success.manifest["models"]
+        assert f"{planner['name']}, an open model used as published, planned the run" in page
+        for key in ("revision", "license", "runtime", "settings", "hardware"):
+            assert planner[key] in page
+        assert f"plans by {planner['name']}" in render_index([success])
+
+    def test_a_scripted_recording_is_not_credited_to_a_model(self, tmp_path: Path) -> None:
+        bundle = load_bundle(capture_reference_replays(tmp_path)["success"])
+        page = render_bundle_page(bundle)
+        assert "the planner is scripted" in page
+        assert "planned the run" not in page
+        assert "a scripted planner" in render_index([bundle])
 
     def test_index_links_each_bundle(self, success: ReplayBundle, degraded: ReplayBundle) -> None:
         index = render_index([success, degraded])

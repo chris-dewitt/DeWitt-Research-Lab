@@ -24,17 +24,15 @@
     },
     "fedlens": {
       "artifact_key": "fed_cited_comparison",
-      "evidence_ids": [
-        "fedlens-FOMC-2026-06-FIXTURE"
-      ],
-      "present": true
+      "evidence_ids": [],
+      "present": false
     },
     "report": {
-      "digest": "sha256:31a82e3ebd47f53ca01d61f25207ab13f71f863379523687f006136bcdb04033",
+      "digest": "sha256:4b3fc98848df94f0bfa179ccdcf1b4b4d6578af387714cb6304fc0e3a5b724de",
       "present": true
     }
   },
   "maturity": "prototype",
   "task_id": "replay-degraded-001",
-  "workflow_digest": "sha256:f8370f4314ae42ef34c121cc77e51cacc21a90a0ddf94669806ba2828e453e1f"
+  "workflow_digest": "sha256:9a6edc93d61a121e1ec3befc5d57b6f04fdb515954519c6ae2736f7cf398b635"
 }

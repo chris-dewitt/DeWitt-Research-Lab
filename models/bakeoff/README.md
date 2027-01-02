@@ -1,10 +1,10 @@
 ---
 document_id: DRL-MOD-100
 title: "Atticus Bake-Off Scaffold and Stage-B Harness"
-version: 3.0.0
+version: 3.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 # Atticus Bake-Off
@@ -17,7 +17,8 @@ runs candidates against a real task suite and says which ones qualify.
 
 - This is **not** a live hardware bake-off until run with `--measurement-mode hardware`.
 - This does **not** select Atticus Core or Edge.
-- **DIR-004** remains open until measured evidence is reviewed by the Director.
+- **DIR-004** remains open until measured evidence is reviewed by the Director. The January
+  2027 round is measured, and [RESULTS.md](RESULTS.md) has the recommendation.
 - `edge-qwen3-1.7b` and `edge-smollm3-3b` carry workstation `serving` blocks so a local Ollama daemon can drive Atticus. Presence of those blocks is not a selection.
 
 ## Stage B: the task suite

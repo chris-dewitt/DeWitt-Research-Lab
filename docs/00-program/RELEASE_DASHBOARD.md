@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-095
 title: "Release Dashboard and Weekly Program Review"
-version: 1.4.0
+version: 1.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 # Release Dashboard and Weekly Program Review
@@ -24,12 +24,12 @@ dashboard weekly and before any public claim.
 6. Claims that lack evidence or an honest maturity label.
 7. The next single dependency-unblocking issue.
 
-## Dashboard — 2027-01-01
+## Dashboard — 2027-01-02
 
 | Field | Current value |
 |---|---|
 | Active milestone | M4 Public Research Foundation |
-| Active issue | DRL-012 base-model bake-off |
+| Active issue | DRL-012 base-model bake-off: measured, waiting on the choice |
 | Last green remote foundation CI | PR #138 |
 | Open P1 Director decisions | DIR-002 cloud scope |
 | Evidence-ready prototypes | Atticus integrated path, specialist fixtures, replay viewer/export, reports, teaching lab |

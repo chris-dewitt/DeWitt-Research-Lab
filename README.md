@@ -84,7 +84,7 @@ Drafted, developed and researched using AI agents. Written and reviewed by Chris
 | [Local model runbook](docs/11-operations/ATTICUSBENCH_LOCAL_MODEL_RUNBOOK.md) | Measuring a local model on the benchmark in one command | `operating procedure` |
 | [Integrated workflow teaching lab](docs/10-research/teaching/INTEGRATED_WORKFLOW_LAB.md) | Guided reproduction using synthetic inputs | `prototype` |
 | [Computational Finance of Intelligence](docs/10-research/COMPUTATIONAL_FINANCE_OF_INTELLIGENCE.md) | Research program connecting stochastic belief dynamics, optimal stopping, finance, cognition, and AI | `research plan; no empirical result claimed` |
-| [Model bake-off](models/bakeoff/README.md) | Candidate registry, harness, license gates, and measured limitations | `prototype; no winner selected` |
+| [Model bake-off](models/bakeoff/README.md) | Six open models tried out. [Qwen3.5 9B is recommended](models/bakeoff/RESULTS.md) for the main role, and no small model passed | `measured; choice still open` |
 | [Signed replay fixtures](services/evalforge/fixtures/signed_replays/README.md) | Success and degraded recorded runs with fixture-integrity checks | `prototype fixture` |
 | [GitHub Pages replay viewer](https://chris-dewitt.github.io/DeWitt-Research-Lab/) | Hosted player for those two recordings | `prototype; live` |
 

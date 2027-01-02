@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-007
 title: "Foundation Decision Register"
-version: 4.9.0
+version: 4.10.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 
@@ -85,7 +85,7 @@ Open gates are not invitations for agents to choose silently.
 | DIR-001 | Repository | What GitHub owner and repository slug will host DRL? | RESOLVED — RES-018 |
 | DIR-002 | GCP | What projects, billing account, and primary US region will be used? | Director input required before deployment |
 | DIR-003 | Security | What public address receives vulnerability reports? | RESOLVED — RES-019; use `director@dewitt-labs.com` only |
-| DIR-004 | Models | Which upstream models become Atticus Core and Edge? | Open — round running |
+| DIR-004 | Models | Which upstream models become Atticus Core and Edge? | Open — [results are in](../../models/bakeoff/RESULTS.md): Qwen3.5 9B recommended for Core, no candidate qualified for Edge |
 | DIR-005 | Public access | What anonymous and authenticated quotas apply? | Evidence gate |
 | DIR-006 | Legal | When should DRL form a legal entity or register marks? | Deferred Director/legal decision |
 | DIR-007 | Legal/brand | Does the RES-014 rename extend to the claimed trademarks? | Director decision required — legal documents deliberately left unrenamed |

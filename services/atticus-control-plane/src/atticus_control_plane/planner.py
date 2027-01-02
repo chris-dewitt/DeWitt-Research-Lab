@@ -1,4 +1,4 @@
-"""Bounded deterministic planner used until an evaluated open model is selected."""
+"""The scripted planner: used by tests, and as a backup when no model answers."""
 
 from __future__ import annotations
 

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-007
 title: "Local Model Runbook"
-version: 1.5.0
+version: 1.6.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 
@@ -12,7 +12,27 @@ last_updated: 2027-01-01
 
 How to put an open-weight model behind the Atticus planner on a workstation, and how to tell what is wrong when it does not answer.
 
-The deterministic fixture planner is the default everywhere, including CI. Nothing here changes that. A model is opt-in, and a model failure degrades to fixtures rather than failing the run. Running a small local model does **not** select Atticus Core or Edge. **DIR-004** (the Director decision: which upstream models become Atticus Core and Edge) stays open until a hardware bake-off with pinned revisions and cleared licenses is reviewed.
+Atticus Core, Qwen3.5 9B, plans by default (ADR-0015). If it isn't running, a script plans instead and the first lines of the output say why. Automated tests set `ATTICUS_MODEL=scripted` and never contact a model.
+
+## Start Atticus Core
+
+This is the setup the bake-off tested. You need [llama.cpp](https://github.com/ggml-org/llama.cpp) and `Qwen3.5-9B-Q4_K_M.gguf` from `unsloth/Qwen3.5-9B-GGUF` on Hugging Face, a 5.7 GB file. Check it against the SHA-256 in `models/bakeoff/candidates.yaml`, then start the server from the folder that holds it:
+
+```
+llama-server --models-preset <repo>/models/bakeoff/llama-server.ini --models-max 1 --host 127.0.0.1 --port 11434 --seed 1
+uv run --package atticus-control-plane atticus-demo --public
+```
+
+Keep `--host 127.0.0.1`. The server has no password, so nothing else on the network should reach it. Ollama uses the same port, so close it first.
+
+Ollama should be able to serve the same file, but that is untested:
+
+```
+ollama pull hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M
+ollama cp hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M qwen3.5-9b
+```
+
+To remake the two published recordings, run `scripts/record_reference_replays.py`. It refuses a different file, uncommitted code, or a run the model did not plan itself. **DIR-004** (the Director decision: which upstream models become Atticus Core and Edge) stays open until a hardware bake-off with pinned revisions and cleared licenses is reviewed.
 
 ## Two Ollama libraries on Windows
 
@@ -38,7 +58,7 @@ Those two listings must name the same tags. If they do not, stop and fix the hos
 
 Serve an OpenAI-compatible endpoint. Ollama, vLLM, LM Studio, and `llama-server` all expose the same `/v1/chat/completions` shape, so the runtime is configuration rather than code.
 
-Workstation default is **Qwen3 1.7B** and **SmolLM3-3B**.
+The two small models for trying things out are **Qwen3 1.7B** and **SmolLM3-3B**. Neither passed the bake-off, so neither is Atticus Edge.
 
 | Role in the register | Pull tag | Size (approx.) | Notes |
 |---|---|---|---|
@@ -80,7 +100,7 @@ Get-Content runs\atticus\atticus-demo-*.json
 
 A completed integrated demo should list `atlas.research_snapshot`, `fedlens.compare_latest`, and `balancelab.run_scenario` under `tools_completed`, five `evidence_ids`, and `evalforge_score: 1.0`. Two evidence items with only FedLens and BalanceLab means the model skipped Atlas and coverage did not run — that is a bug, not a score.
 
-`mistral:latest`, `llama3.2:latest`, and `gemma4:26b` can also be pointed at the same way. They are not this pair, and none of them selects Atticus Core or Edge (**DIR-004**, the still-open Director decision about which models fill those roles).
+`mistral:latest`, `llama3.2:latest`, and `gemma4:26b` can also be pointed at the same way. None of them is Atticus Core or Edge.
 
 Bash equivalent:
 
@@ -130,7 +150,7 @@ uv run python scripts/run_bakeoff.py --live --measurement-mode hardware
 
 A candidate with a `serving` block **in the `core` or `edge` role** is included; one without a block is skipped, because nobody having served a model is not the same as that model failing. Identity comes from the register, never from the endpoint — a local server cannot attest to the license or exact revision of the weights it loaded.
 
-A `reference`-role candidate is **served but not ranked**. Those rows exist so an AtticusBench run resolves a real license and weight hash instead of reporting `unknown`; they are measured models, not contenders for DIR-004 (which upstream models become Atticus Core and Edge; still open). Stage B ranks candidates against fixture estimates, so a row carrying real measurements has no comparable figure there and would appear as an empty line. `scripts/run_bakeoff.py --live --only reference-…` therefore fails with an explicit error rather than producing a one-row ranking of something that cannot be ranked. To measure one, use `scripts/run_atticusbench_models.py --candidate <id>`.
+A `reference`-role candidate is **served but not ranked**. Those rows exist so an AtticusBench run resolves a real license and weight hash instead of reporting `unknown`; they are measured models, not contenders for Core or Edge. Stage B ranks candidates against fixture estimates, so a row carrying real measurements has no comparable figure there and would appear as an empty line. `scripts/run_bakeoff.py --live --only reference-…` therefore fails with an explicit error rather than producing a one-row ranking of something that cannot be ranked. To measure one, use `scripts/run_atticusbench_models.py --candidate <id>`.
 
 `--measurement-mode hardware` without `--live` is refused. Labelling scripted providers as hardware-measured would defeat the one gate condition fixtures can never otherwise clear.
 
@@ -157,7 +177,7 @@ Two costs on the planning path are paid in wall clock the operator sits through,
 
 | Variable | Effect |
 | --- | --- |
-| `ATTICUS_MODEL` | Model tag. Unset means the deterministic fixture planner. |
+| `ATTICUS_MODEL` | Model tag. Unset means Atticus Core, `qwen3.5-9b`. `scripted` means no model at all. |
 | `ATTICUS_MODEL_BASE_URL` | Non-default endpoint. Loopback HTTP or HTTPS only. |
 | `ATTICUS_MODEL_LICENSE` | License recorded in the run disclosure. |
 | `ATTICUS_MODEL_TIMEOUT` | Total ceiling on one planning call, in seconds. |
@@ -167,7 +187,7 @@ Two costs on the planning path are paid in wall clock the operator sits through,
 | `ATTICUS_MODEL_NO_THINKING` | Ask a reasoning-capable model to answer directly. |
 | `ATTICUS_RUN_RECORD_DIR` | Directory for ids-and-scores run records. Default `runs/atticus`. |
 
-`ATTICUS_MODEL_NO_THINKING` sends both `think: false` (Ollama) and `chat_template_kwargs.enable_thinking: false` (vLLM and other template-driven servers). There is no standard for this. A server that does not recognise a key ignores it; a server that rejects unknown fields will fail the call, which is why it is opt-in rather than the default.
+`ATTICUS_MODEL_NO_THINKING` sends both `think: false` (Ollama) and `chat_template_kwargs.enable_thinking: false` (vLLM and other template-driven servers). There is no standard for this. A server that does not recognise a key ignores it; a server that rejects unknown fields will fail the call, which is why it is opt-in for other models. Atticus Core always sends it, because it was tested with thinking off.
 
 `ATTICUS_MODEL_LICENSE` is recorded, never probed. An endpoint cannot attest to the license of the weights it loaded, so a mislabelled register produces a wrong disclosure rather than a silent one.
 
@@ -178,6 +198,6 @@ The planner is contained by construction, and none of it depends on the model be
 - output is validated against `TOOL_CALL_PLAN_SCHEMA`; malformed structure is rejected, not coerced;
 - a step naming a tool absent from the live registry is dropped — a model cannot invent a capability by naming one;
 - the declared `risk_tier` is replaced with the tier the registry records, so a model cannot lower its own risk classification to slip past policy;
-- an empty or wholly invalid plan falls back to the fixture planner.
+- an empty or wholly invalid plan falls back to the scripted planner.
 
 Reasoning content is discarded on arrival and never enters the trace, in either the fenced `<think>` form or a `reasoning` side channel. What the model concluded is observable; how it got there is not treated as evidence.

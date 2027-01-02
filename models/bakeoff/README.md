@@ -1,7 +1,7 @@
 ---
 document_id: DRL-MOD-100
 title: "Atticus Bake-Off Scaffold and Stage-B Harness"
-version: 3.1.0
+version: 3.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-02
@@ -16,9 +16,9 @@ runs candidates against a real task suite and says which ones qualify.
 ## Non-claims
 
 - This is **not** a live hardware bake-off until run with `--measurement-mode hardware`.
-- This does **not** select Atticus Core or Edge.
-- **DIR-004** remains open until measured evidence is reviewed by the Director. The January
-  2027 round is measured, and [RESULTS.md](RESULTS.md) has the recommendation.
+- Running it does **not** select a model. It recommends, and the Director chooses. After the
+  January 2027 round ([RESULTS.md](RESULTS.md)) the choice was Qwen3.5 9B for Core and nothing
+  for Edge. `selection` in `candidates.yaml` records it.
 - `edge-qwen3-1.7b` and `edge-smollm3-3b` carry workstation `serving` blocks so a local Ollama daemon can drive Atticus. Presence of those blocks is not a selection.
 
 ## Stage B: the task suite
@@ -108,5 +108,4 @@ uv run python -c "from drl_ai_core import run_bakeoff_scaffold; import json; pri
 4. For each candidate, run `run_atticusbench_models.py --loop` once at temperature 0 and
    twice at 0.7, and `run_planted_instructions.py` once at temperature 0.
 5. Run `scripts/choose_bakeoff_model.py runs/bakeoff/stage-b.json`.
-6. Take the result to the Director. **Nothing here closes DIR-004 on its own.** That is the
-   open decision on which models become Atticus Core and Edge.
+6. Take the result to the Director. **Nothing here chooses a model on its own.**

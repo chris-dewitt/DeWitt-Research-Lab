@@ -1,7 +1,7 @@
 [
   {
     "attributes": {},
-    "created_at": "2026-07-31 05:43:11.837758+00:00",
+    "created_at": "2027-01-02 11:26:24.725957+00:00",
     "event_id": "replay-degraded-001-event-001",
     "event_type": "task_received",
     "message": "Task accepted.",
@@ -12,26 +12,26 @@
     "attributes": {
       "tools": [
         "atlas.research_snapshot",
-        "demo.force_fail",
         "fedlens.compare_latest",
         "balancelab.run_scenario"
       ]
     },
-    "created_at": "2026-07-31 05:43:11.837771+00:00",
+    "created_at": "2027-01-02 11:26:56.587251+00:00",
     "event_id": "replay-degraded-001-event-002",
     "event_type": "plan_created",
-    "message": "Created bounded plan with 4 step(s).",
+    "message": "Created bounded plan with 3 step(s).",
     "state": "planning",
     "task_id": "replay-degraded-001"
   },
   {
     "attributes": {
       "allowed": true,
-      "call_digest": "192aa6147f7b8ae7bcabaf6b02cd04dfe716ed1c68235b8d0ff4c7d74bd1dd0d",
+      "call_digest": "0b7836c29734b3db3010610b90a04817b07bec10723b949ca7c9367ebb8f49d9",
+      "gating_effect": null,
       "requires_approval": false,
       "tool": "atlas.research_snapshot"
     },
-    "created_at": "2026-07-31 05:43:11.837790+00:00",
+    "created_at": "2027-01-02 11:26:56.587321+00:00",
     "event_id": "replay-degraded-001-event-003",
     "event_type": "policy_decision",
     "message": "Allowed by deterministic catalog policy",
@@ -41,11 +41,12 @@
   {
     "attributes": {
       "allowed": true,
-      "call_digest": "afc6ccabdc93dd7de2234fd90b6b5e8cacf4bcfb81f1128caad738c6980b6534",
+      "call_digest": "20b9523fad4984007a723a3f32081373e254e28dff132ba710e5a14deb242a21",
+      "gating_effect": null,
       "requires_approval": false,
-      "tool": "demo.force_fail"
+      "tool": "fedlens.compare_latest"
     },
-    "created_at": "2026-07-31 05:43:11.837801+00:00",
+    "created_at": "2027-01-02 11:26:56.587336+00:00",
     "event_id": "replay-degraded-001-event-004",
     "event_type": "policy_decision",
     "message": "Allowed by deterministic catalog policy",
@@ -55,26 +56,13 @@
   {
     "attributes": {
       "allowed": true,
-      "call_digest": "e831884aa14c9c4a0ddbd959076873d169d5641fe571b0c90de43fc11cf0f25a",
-      "requires_approval": false,
-      "tool": "fedlens.compare_latest"
-    },
-    "created_at": "2026-07-31 05:43:11.837810+00:00",
-    "event_id": "replay-degraded-001-event-005",
-    "event_type": "policy_decision",
-    "message": "Allowed by deterministic catalog policy",
-    "state": "planning",
-    "task_id": "replay-degraded-001"
-  },
-  {
-    "attributes": {
-      "allowed": true,
-      "call_digest": "a77d7b8a56c381301bbdcb8ea754365d3f662fe16ed12897bdb39b01b8f82740",
+      "call_digest": "b5004ef33ecf68fe495ab1ec0ba9684e5dc946f67e64b8de6b0929d4f94119be",
+      "gating_effect": null,
       "requires_approval": false,
       "tool": "balancelab.run_scenario"
     },
-    "created_at": "2026-07-31 05:43:11.837818+00:00",
-    "event_id": "replay-degraded-001-event-006",
+    "created_at": "2027-01-02 11:26:56.587348+00:00",
+    "event_id": "replay-degraded-001-event-005",
     "event_type": "policy_decision",
     "message": "Allowed by deterministic catalog policy",
     "state": "planning",
@@ -84,8 +72,8 @@
     "attributes": {
       "tool": "atlas.research_snapshot"
     },
-    "created_at": "2026-07-31 05:43:11.837824+00:00",
-    "event_id": "replay-degraded-001-event-007",
+    "created_at": "2027-01-02 11:26:56.587361+00:00",
+    "event_id": "replay-degraded-001-event-006",
     "event_type": "tool_started",
     "message": "Invoking atlas.research_snapshot.",
     "state": "executing",
@@ -100,8 +88,8 @@
       ],
       "tool": "atlas.research_snapshot"
     },
-    "created_at": "2026-07-31 05:43:11.837878+00:00",
-    "event_id": "replay-degraded-001-event-008",
+    "created_at": "2027-01-02 11:26:56.587543+00:00",
+    "event_id": "replay-degraded-001-event-007",
     "event_type": "tool_completed",
     "message": "Atlas returned 3 point-in-time observations.",
     "state": "executing",
@@ -109,32 +97,10 @@
   },
   {
     "attributes": {
-      "tool": "demo.force_fail"
-    },
-    "created_at": "2026-07-31 05:43:11.837881+00:00",
-    "event_id": "replay-degraded-001-event-009",
-    "event_type": "tool_started",
-    "message": "Invoking demo.force_fail.",
-    "state": "executing",
-    "task_id": "replay-degraded-001"
-  },
-  {
-    "attributes": {
-      "tool": "demo.force_fail"
-    },
-    "created_at": "2026-07-31 05:43:11.837892+00:00",
-    "event_id": "replay-degraded-001-event-010",
-    "event_type": "tool_failed",
-    "message": "demo.force_fail failed: forced specialist outage for degraded replay capture",
-    "state": "executing",
-    "task_id": "replay-degraded-001"
-  },
-  {
-    "attributes": {
       "tool": "fedlens.compare_latest"
     },
-    "created_at": "2026-07-31 05:43:11.837896+00:00",
-    "event_id": "replay-degraded-001-event-011",
+    "created_at": "2027-01-02 11:26:56.587549+00:00",
+    "event_id": "replay-degraded-001-event-008",
     "event_type": "tool_started",
     "message": "Invoking fedlens.compare_latest.",
     "state": "executing",
@@ -142,15 +108,12 @@
   },
   {
     "attributes": {
-      "evidence_ids": [
-        "fedlens-FOMC-2026-06-FIXTURE"
-      ],
       "tool": "fedlens.compare_latest"
     },
-    "created_at": "2026-07-31 05:43:11.837980+00:00",
-    "event_id": "replay-degraded-001-event-012",
-    "event_type": "tool_completed",
-    "message": "Language became less hawkish in the deterministic lexicon.",
+    "created_at": "2027-01-02 11:26:56.587605+00:00",
+    "event_id": "replay-degraded-001-event-009",
+    "event_type": "tool_failed",
+    "message": "fedlens.compare_latest failed: forced outage for this recording",
     "state": "executing",
     "task_id": "replay-degraded-001"
   },
@@ -158,8 +121,8 @@
     "attributes": {
       "tool": "balancelab.run_scenario"
     },
-    "created_at": "2026-07-31 05:43:11.837985+00:00",
-    "event_id": "replay-degraded-001-event-013",
+    "created_at": "2027-01-02 11:26:56.587612+00:00",
+    "event_id": "replay-degraded-001-event-010",
     "event_type": "tool_started",
     "message": "Invoking balancelab.run_scenario.",
     "state": "executing",
@@ -172,8 +135,8 @@
       ],
       "tool": "balancelab.run_scenario"
     },
-    "created_at": "2026-07-31 05:43:11.838050+00:00",
-    "event_id": "replay-degraded-001-event-014",
+    "created_at": "2027-01-02 11:26:56.587737+00:00",
+    "event_id": "replay-degraded-001-event-011",
     "event_type": "tool_completed",
     "message": "Synthetic annual NII change: $15.81 million; curve slope change: 50 bps.",
     "state": "executing",
@@ -181,8 +144,8 @@
   },
   {
     "attributes": {},
-    "created_at": "2026-07-31 05:43:11.838057+00:00",
-    "event_id": "replay-degraded-001-event-015",
+    "created_at": "2027-01-02 11:26:56.587771+00:00",
+    "event_id": "replay-degraded-001-event-012",
     "event_type": "evaluation_started",
     "message": "Submitting observable trace and evidence to EvalForge.",
     "state": "evaluating",
@@ -197,10 +160,10 @@
         "fedlens",
         "report"
       ],
-      "workflow_digest": "sha256:f8370f4314ae42ef34c121cc77e51cacc21a90a0ddf94669806ba2828e453e1f"
+      "workflow_digest": "sha256:9a6edc93d61a121e1ec3befc5d57b6f04fdb515954519c6ae2736f7cf398b635"
     },
-    "created_at": "2026-07-31 05:43:11.838125+00:00",
-    "event_id": "replay-degraded-001-event-016",
+    "created_at": "2027-01-02 11:26:56.587931+00:00",
+    "event_id": "replay-degraded-001-event-013",
     "event_type": "workflow_linked",
     "message": "Linked Atlas, FedLens, BalanceLab, report, and evaluation digests.",
     "state": "evaluating",
@@ -209,10 +172,10 @@
   {
     "attributes": {
       "evaluation_passed": true,
-      "workflow_digest": "sha256:f8370f4314ae42ef34c121cc77e51cacc21a90a0ddf94669806ba2828e453e1f"
+      "workflow_digest": "sha256:9a6edc93d61a121e1ec3befc5d57b6f04fdb515954519c6ae2736f7cf398b635"
     },
-    "created_at": "2026-07-31 05:43:11.838133+00:00",
-    "event_id": "replay-degraded-001-event-017",
+    "created_at": "2027-01-02 11:26:56.587942+00:00",
+    "event_id": "replay-degraded-001-event-014",
     "event_type": "task_completed",
     "message": "Workflow finished with EvalForge score 1.000.",
     "state": "degraded",

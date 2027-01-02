@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-009
 title: "Requirement Traceability Matrix"
-version: 3.7.0
+version: 3.8.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-01
+last_updated: 2027-01-02
 ---
 
 # Requirement Traceability Matrix
@@ -36,7 +36,7 @@ This matrix is generated from `requirements/requirements.yaml` and is completed 
 | DRL-SEC-011 — Consent and retention shall be versioned and enforceable independently of interface text. | Security | `docs/06-security/` | DRL-013 | `LocalVoiceSession` explicit arm + deletion | `tests/test_local_voice.py` | no silent capture | — | PARTIAL |
 | DRL-SEC-012 — Incident response shall support disablement, revocation, rollback, notification, and evidence preservation. | Security | `docs/06-security/` | — | — | — | — | — | APPROVED-FOUNDATION |
 | DRL-MOD-001 — Atticus Core and Edge shall be planned and evaluated as a coordinated model family. | Model/Data | `docs/03-model/` | DRL-012 | `models/bakeoff/candidates.yaml` | `tests/test_bakeoff_scaffold.py` | core+edge coverage | scaffold report | PARTIAL |
-| DRL-MOD-002 — Base-model selection shall result from a current, license-reviewed bakeoff rather than an assumed winner. | Model/Data | `docs/03-model/` | DRL-012 | [results](../../models/bakeoff/RESULTS.md): Core recommended, no Edge qualifier | `tests/test_bakeoff_results.py` | rules recomputed from saved runs | DIR-004 open | PARTIAL |
+| DRL-MOD-002 — Base-model selection shall result from a current, license-reviewed bakeoff rather than an assumed winner. | Model/Data | `docs/03-model/` | DRL-012 | [results](../../models/bakeoff/RESULTS.md): Core chosen, no Edge qualifier | `tests/test_bakeoff_results.py`, `tests/test_core_model.py` | rules recomputed from saved runs | RES-033 | PARTIAL |
 | DRL-MOD-003 — Core shall target orchestration, tool use, research/coding assistance, and synthesis; Edge shall target low-latency routing and local interactions. | Model/Data | `docs/03-model/` | — | — | — | — | — | APPROVED-FOUNDATION |
 | DRL-MOD-004 — Training runs shall be reproducible from pinned data manifests, code, configuration, environment, and seeds. | Model/Data | `docs/03-model/` | — | — | — | — | — | APPROVED-FOUNDATION |
 | DRL-MOD-005 — Commercial models used for synthetic data shall be disclosed and their outputs reviewed according to category. | Model/Data | `docs/03-model/` | — | — | — | — | — | APPROVED-FOUNDATION |

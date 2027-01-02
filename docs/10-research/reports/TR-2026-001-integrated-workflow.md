@@ -1,10 +1,10 @@
 ---
 document_id: DRL-TR-2026-001
 title: "Technical Report TR-2026-001: Local Integrated Evidence-to-Scenario Workflow"
-version: 1.0.0
+version: 1.0.1
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-01
+last_updated: 2027-01-02
 citation_key: dewitt2026tr001
 maturity: prototype
 ---
@@ -38,7 +38,7 @@ This report documents the first reproducible Atticus-integrated research vertica
 2. FedLens via `FedLensService.from_bounded_corpus()`
 3. BalanceLab via `ScenarioEngine` + catalog scenario `bear-steepener`
 4. EvalForge trajectory checks
-5. Deterministic `FixturePlanner` (stand-in for Atticus Core)
+5. Deterministic `FixturePlanner` (no model had been chosen when this was written)
 
 ### 2.2 Linked artifact graph
 
@@ -98,16 +98,16 @@ Observed local demo characteristics (representative):
 - EvalForge score: `1.0`
 - Linked keys present: `atlas`, `fedlens`, `balancelab`, `report`, `evaluation`
 
-Degraded replay capture forces a specialist outage mid-plan, finishes `degraded`, and still verifies digests.
+Degraded replay capture takes FedLens down mid-plan, finishes `degraded`, and still verifies digests.
 
 ## 6. Limitations
 
-1. Planner is deterministic fixture logic, not an evaluated open-weight Atticus Core/Edge model.
+1. The planner in this report is a script. Since January 2027 Atticus Core (Qwen3.5 9B) plans by default, and the published recordings use it (ADR-0015).
 2. Macro and Fed inputs are synthetic; do not cite them as live market or official Fed text.
 3. BalanceLab is an educational repricing toy, not a production ALM engine.
 4. Replay signatures use a published demo HMAC, not a production key ceremony.
 5. No staging/production Cloud Run or Wix publication is claimed.
-6. Open Director gates remain: DIR-001 (repo identity), DIR-002 (GCP), DIR-003 (security contact), DIR-004 (model bake-off winner).
+6. Open Director gates remain: DIR-001 (repo identity), DIR-002 (GCP), DIR-003 (security contact). DIR-004 (which models become Core and Edge) was settled in January 2027.
 
 ## 7. Reproduction
 

@@ -1,7 +1,7 @@
 ---
 document_id: DRL-MOD-101
 title: "Bake-Off Results: January 2027"
-version: 1.0.0
+version: 1.1.0
 status: DRAFT
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-02
@@ -16,8 +16,8 @@ tried out. The rules were [written down first](../../docs/adr/ADR-0014-how-the-b
 - **Edge: nobody passed.** All four small models scored under the bar, and each failed at
   least one safety test. The bar stays where it is.
 
-This is a recommendation. The choice is still open as DIR-004, the decision on which models
-become Core and Edge.
+The Director made Qwen3.5 9B Core on 2027-01-02 and left Edge empty
+([ADR-0015](../../docs/adr/ADR-0015-qwen-is-atticus-core.md)).
 
 ## Step 1: who qualified
 

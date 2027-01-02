@@ -78,6 +78,15 @@ def build_local_open_weight_gateway() -> ModelGateway:
 #: expose this shape, so switching runtime is configuration, not code.
 DEFAULT_MODEL_BASE_URL = "http://localhost:11434/v1"
 
+#: Atticus Core: the model that plans unless ATTICUS_MODEL says otherwise (ADR-0015).
+#: The exact file is pinned by the `core` entry under `selection` in
+#: models/bakeoff/candidates.yaml, and a test keeps the two in step.
+CORE_MODEL = "qwen3.5-9b"
+CORE_MODEL_LICENSE = "Apache-2.0"
+
+#: ATTICUS_MODEL value that asks for the scripted planner and no model at all.
+SCRIPTED_PLANNER = "scripted"
+
 #: Runaway ceiling on a single planning call, in seconds.
 #:
 #: This is not an estimate of how long the model *ought* to take. Because the
@@ -129,6 +138,8 @@ def build_http_model_gateway(
         base_url=base_url or DEFAULT_MODEL_BASE_URL,
         provider_id=f"local::{model}",
         model_family=model.split(":", 1)[0],
+        # Ollama, llama.cpp and others all answer the same way, so do not guess which.
+        runtime="local server",
         license_label=license_label,
         quantization=quantization,
         stream=stream,
@@ -154,7 +165,7 @@ def build_model_backed_runtime(
 
     Everything downstream of the planner is unchanged: the same specialists, the
     same policy engine, the same approvals and evaluation. Only the source of the
-    plan differs, and a model failure falls back to the deterministic planner.
+    plan differs, and a model failure falls back to the scripted planner.
     """
     orchestrator = build_local_runtime()
     gateway = build_http_model_gateway(
@@ -183,12 +194,13 @@ def build_model_backed_runtime(
 
 
 def build_runtime_from_env() -> AtticusOrchestrator:
-    """Build the runtime, using a model planner when ATTICUS_MODEL is set.
+    """Build the runtime with Atticus Core planning, or whatever ATTICUS_MODEL names.
 
-    Unset means the deterministic fixture path, which is the default everywhere
-    including CI. Setting the variable is the single switch that puts a model
-    behind Atticus. The rest are escape hatches for a runtime that behaves
-    differently from the defaults:
+    Unset means Atticus Core on the local endpoint. If nothing answers there, the
+    scripted planner takes over and the run says so. ``ATTICUS_MODEL=scripted``
+    never contacts a model, and is what CI and the tests use. The public HTTP
+    server does not come through here: it always uses the scripted planner. The
+    rest are escape hatches for a runtime that behaves differently:
 
     ``ATTICUS_MODEL_BASE_URL``      non-default endpoint (vLLM, LM Studio, ...)
     ``ATTICUS_MODEL_LICENSE``       license recorded in the disclosure
@@ -200,17 +212,20 @@ def build_runtime_from_env() -> AtticusOrchestrator:
     ``ATTICUS_LIVE_DATA``           use the official-feed store instead of fixtures
     ``DRL_FEED_ROOT``               store directory (default data/public-feeds)
     """
-    model = os.environ.get("ATTICUS_MODEL", "").strip()
-    if not model:
+    model = os.environ.get("ATTICUS_MODEL", "").strip() or CORE_MODEL
+    if model.lower() == SCRIPTED_PLANNER:
         return build_local_runtime()
+    is_core = model == CORE_MODEL
     max_tokens = _positive_float("ATTICUS_MODEL_MAX_TOKENS")
     return build_model_backed_runtime(
         model=model,
         base_url=os.environ.get("ATTICUS_MODEL_BASE_URL") or None,
-        license_label=os.environ.get("ATTICUS_MODEL_LICENSE", "unreviewed"),
+        license_label=os.environ.get("ATTICUS_MODEL_LICENSE", "").strip()
+        or (CORE_MODEL_LICENSE if is_core else "unreviewed"),
         timeout_seconds=_positive_float("ATTICUS_MODEL_TIMEOUT"),
         stall_timeout_seconds=_positive_float("ATTICUS_MODEL_STALL_TIMEOUT"),
         max_output_tokens=int(max_tokens) if max_tokens else 2048,
         stream=not _flag("ATTICUS_MODEL_NO_STREAM"),
-        disable_thinking=_flag("ATTICUS_MODEL_NO_THINKING"),
+        # Core was chosen with thinking turned off, so that is how it runs.
+        disable_thinking=is_core or _flag("ATTICUS_MODEL_NO_THINKING"),
     )

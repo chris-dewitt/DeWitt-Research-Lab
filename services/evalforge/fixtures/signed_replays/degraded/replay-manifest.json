@@ -1,12 +1,12 @@
 {
-  "code_revision": "drl-019-fixture",
-  "configuration_digest": "sha256:a12309d16239748e828a6b7d2e5e756eef998fecec87ed59e4ee884286ad9fad",
-  "created_at": "2026-07-30T00:00:00+00:00",
-  "executed_at": "2026-07-30T00:00:00+00:00",
+  "code_revision": "49bc4792d00f5a1d4dbee3c1c80d65c12690807c",
+  "configuration_digest": "sha256:6c47614066cd32ea21f3813f3570014ae70e13dc3e716409f37dba7690d0761a",
+  "created_at": "2027-01-02T11:26:24+00:00",
+  "executed_at": "2027-01-02T11:26:24+00:00",
   "execution_trace": {
     "classification": "public",
-    "created_at": "2026-07-30T00:00:00+00:00",
-    "digest": "sha256:d306f74a0104859672ce62c3a30071e38225b7636e49b95b35bcc7f59d21582a",
+    "created_at": "2027-01-02T11:26:24+00:00",
+    "digest": "sha256:a8d4a2257e84a114146e3c53737bb2f4961f2ba9944e2211cc3b0819dd2d2e93",
     "id": "replay-degraded-execution-trace",
     "kind": "trace",
     "media_type": "application/json",
@@ -17,18 +17,25 @@
   },
   "id": "drl-replay-degraded-001",
   "live_at_capture": false,
-  "manifest_digest": "sha256:dcba94f8f12ef5f60984b6f70eaa2e0448e306c8ac241bb45a4dce83cff27e87",
+  "manifest_digest": "sha256:5a7d0a2459b5a254971908c5a4a1fb4fe53d6e219fb3d1f29eb7c5841fe7e103",
   "models": [
     {
-      "disclosure": "deterministic local fixture; not an open-weight Atticus Core/Edge release",
-      "identity": "fixture-planner",
-      "role": "planner"
+      "cost_usd": 0,
+      "disclosure": "open model used as published; not trained for Atticus",
+      "hardware": "one cloud machine: 4 CPU cores, 15 GB memory, no graphics card",
+      "identity": "qwen3.5-9b",
+      "license": "Apache-2.0",
+      "name": "Qwen3.5 9B",
+      "revision": "gguf-sha256:03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "role": "planner",
+      "runtime": "llama.cpp b1-f5e6915",
+      "settings": "Q4_K_M, temperature 0, seed 1, thinking off, at most 2048 tokens"
     }
   ],
   "related_artifacts": [
     {
       "classification": "public",
-      "created_at": "2026-07-30T00:00:00+00:00",
+      "created_at": "2027-01-02T11:26:24+00:00",
       "digest": "sha256:f5349fb17e0fde3b9bdb96fe1ff186b3f207cff0b7c368ed61d37242dbe0dcb8",
       "id": "replay-degraded-evaluation",
       "kind": "report",
@@ -40,8 +47,8 @@
     },
     {
       "classification": "public",
-      "created_at": "2026-07-30T00:00:00+00:00",
-      "digest": "sha256:207ea03e514724cd652423d484b3b2bb3f9fd9aa0fc661b62e603f24d6d0dfd7",
+      "created_at": "2027-01-02T11:26:24+00:00",
+      "digest": "sha256:0dc375fa74f47e87d403ed60d136dd4338ac4aabf8021fda4803f57c9a7ea31f",
       "id": "replay-degraded-linked-workflow",
       "kind": "other",
       "media_type": "application/json",
@@ -52,8 +59,8 @@
     },
     {
       "classification": "public",
-      "created_at": "2026-07-30T00:00:00+00:00",
-      "digest": "sha256:124248c14bb76be733a204ebdb773f30e8108e35f3bb590561d95d76e6df4b78",
+      "created_at": "2027-01-02T11:26:24+00:00",
+      "digest": "sha256:2b4cb3651b402eaa5d8b31917da2253956930afb196ad08026d8717589e8c466",
       "id": "replay-degraded-task-summary",
       "kind": "report",
       "media_type": "application/json",
@@ -67,7 +74,7 @@
   "signature": {
     "algorithm": "hmac-sha256",
     "key_id": "drl-fixture-replay-v1",
-    "signature": "sha256:5110f7b1ab971d5f27806ed59ea70e5ad687f4bd69da29a96e3de159712020a1"
+    "signature": "sha256:245f914a5ed0971a2a67f48a229541093db04809d27f33725c715c1a23df2497"
   },
   "title": "DRL integrated workflow degraded replay"
 }

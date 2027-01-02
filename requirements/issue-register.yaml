@@ -176,6 +176,8 @@ issues:
       - tests/test_bakeoff_scaffold.py
       - models/bakeoff/RESULTS.md
       - tests/test_bakeoff_results.py
+      - docs/adr/ADR-0015-qwen-is-atticus-core.md
+      - tests/test_core_model.py
     director_decisions: [DIR-004]
   - id: DRL-013
     milestone: M2

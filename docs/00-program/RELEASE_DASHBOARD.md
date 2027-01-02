@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-095
 title: "Release Dashboard and Weekly Program Review"
-version: 1.5.0
+version: 1.6.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-02
@@ -29,7 +29,7 @@ dashboard weekly and before any public claim.
 | Field | Current value |
 |---|---|
 | Active milestone | M4 Public Research Foundation |
-| Active issue | DRL-012 base-model bake-off: measured, waiting on the choice |
+| Active issue | DRL-012 base-model bake-off: done. Qwen3.5 9B is Core, and Edge is empty |
 | Last green remote foundation CI | PR #138 |
 | Open P1 Director decisions | DIR-002 cloud scope |
 | Evidence-ready prototypes | Atticus integrated path, specialist fixtures, replay viewer/export, reports, teaching lab |
@@ -39,7 +39,7 @@ dashboard weekly and before any public claim.
 | Cloud/model spend | `$0` recorded; no live project or model training authorized |
 | Public-claim boundary | Do not call the system V1, production, or an open-weight model release |
 | Top release blocker | None on visibility; RES-024 cleared it |
-| Next unblocking issue | DRL-012, which settles DIR-004 (which upstream models become Atticus Core and Edge) |
+| Next unblocking issue | A small model that passes the bake-off, so Edge can be filled |
 
 ## Release-readiness scorecard
 

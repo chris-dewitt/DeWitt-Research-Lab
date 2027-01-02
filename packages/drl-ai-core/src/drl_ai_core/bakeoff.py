@@ -133,9 +133,46 @@ def load_bakeoff_register(path: Path | None = None) -> dict[str, Any]:
     raw = yaml.safe_load(register_path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ValueError("bake-off register must be a mapping")
-    if raw.get("selection_status") == "selected":
-        raise ValueError("scaffold register must not declare a selected winner")
+    _check_selection(raw)
     return raw
+
+
+def _check_selection(register: dict[str, Any]) -> None:
+    """Refuse a winner that nobody signed off on.
+
+    A choice needs the resolution that made it, and has to name a candidate that is
+    in the register, in that role, with an exact file and an open license.
+    """
+    status = register.get("selection_status")
+    selection = register.get("selection")
+    if status == "not_selected":
+        if selection:
+            raise ValueError("register names a selected winner but says none was selected")
+        return
+    if status != "director_selected" or not isinstance(selection, dict):
+        raise ValueError("register must not declare a selected winner without a decision")
+    if not str(selection.get("decided_by", "")).startswith("RES-"):
+        raise ValueError("a selected winner needs the resolution that decided it")
+    for role in ("core", "edge"):
+        if role not in selection:
+            raise ValueError(f"selection must say what fills {role}, even if nothing does")
+        if selection[role] is None:
+            continue
+        row = selected_candidate(register, role)
+        if row is None:
+            raise ValueError(f"selected {role} is not a {role} candidate in the register")
+        digest = str(row.get("revision_label", "")).removeprefix("gguf-sha256:")
+        if len(digest) != 64 or row.get("open_weight") is not True:
+            raise ValueError(f"selected {role} needs an exact open-weight file")
+
+
+def selected_candidate(register: dict[str, Any], role: str) -> dict[str, Any] | None:
+    """Return the candidate chosen for a role, or None if the role is empty."""
+    chosen = (register.get("selection") or {}).get(role)
+    for row in register.get("candidates", []):
+        if chosen is not None and row["id"] == chosen and row["role"] == role:
+            return dict(row)
+    return None
 
 
 def _candidate(row: dict[str, Any]) -> BakeoffCandidate:
@@ -192,7 +229,7 @@ def run_bakeoff_scaffold(path: Path | None = None) -> dict[str, Any]:
         if not candidate.open_weight:
             raise ValueError(f"closed-weight candidate forbidden in scaffold: {candidate.id}")
         # The scaffold report ranks the candidates for DIR-004 (which upstream
-        # models become Atticus Core and Edge; still open) against fixture
+        # models become Atticus Core and Edge) against fixture
         # metrics -- scaffold estimates, not measurements. A role outside
         # core/edge is not in that contest: a "reference" entry exists so a real
         # run resolves its license and weight hash from the register, and it
@@ -247,7 +284,7 @@ def run_bakeoff_scaffold(path: Path | None = None) -> dict[str, Any]:
         "limitations": list(register.get("notes") or [])
         + [
             "Fixture metrics are synthetic and must not be cited as measured bake-off results.",
-            "No base model is selected; DIR-004 remains open.",
+            "This report never selects a model. The choice is in the register's selection.",
         ],
     }
     payload["configuration_digest"] = f"sha256:{canonical_digest(payload)}"

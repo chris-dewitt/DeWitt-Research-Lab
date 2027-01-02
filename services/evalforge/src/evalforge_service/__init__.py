@@ -6,6 +6,7 @@ from .observed import ObservedEvent, ObservedRun
 from .permission_suite import run_permission_trajectory_suite
 from .replay import (
     capture_reference_replays,
+    run_reference_task,
     sign_manifest_body,
     verify_manifest_signature,
     verify_replay_bundle,
@@ -24,6 +25,7 @@ __all__ = [
     "capture_reference_replays",
     "grade_case",
     "run_permission_trajectory_suite",
+    "run_reference_task",
     "sign_manifest_body",
     "verify_manifest_signature",
     "verify_replay_bundle",

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRD-005
 title: "Integrated Reference Demonstration Specification"
-version: 2.3.0
+version: 2.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-23
+last_updated: 2027-01-02
 ---
 
 
@@ -29,7 +29,7 @@ The production demo pins an `as_of_date`; “latest” is resolved and displayed
 | M3 specialist composition (public Atlas adapter, bounded Fed corpus + citations, scenario catalog) | `prototype` | `build_m3_specialists()` in control-plane runtime |
 | Signed replay / independent verification package | `prototype` | `services/evalforge/fixtures/signed_replays/` (fixture HMAC; not production keys) |
 | Opt-in official FRED/Treasury/Fed store | `prototype` | `scripts/refresh_public_feeds.py` + `ATTICUS_LIVE_DATA=1`; ADR-0010 in review |
-| Live staging/production open-weight demo | `specified` | Blocked on DIR-002/DIR-004 and M4 deploy work |
+| Live staging/production open-weight demo | `specified` | Blocked on DIR-002 (cloud projects and region) and M4 deploy work |
 
 ## Workflow contract
 
@@ -65,11 +65,11 @@ The production demo pins an `as_of_date`; “latest” is resolved and displayed
 
 ## Demo acceptance
 
-- Local prototype executes without network via `make demo` / `atticus-demo --public`.
+- Local prototype runs on one computer via `make demo` / `atticus-demo --public`. Atticus Core plans if it is running there, and the scripted planner steps in if not.
 - All values in the fixture path trace to evidence or calculation artifacts.
 - Evaluation report is generated from the same trace shown to the operator.
 - Linked workflow digests are present for Atlas, FedLens, BalanceLab, report, and evaluation.
 - Replay can be independently verified from manifest and fixture HMAC hashes (production keys later).
-- Staging/production open-weight live demo remains a later gate (M4 / DIR-002 / DIR-004).
+- Staging/production open-weight live demo remains a later gate (M4 / DIR-002).
 - Mobile user can follow summary and expand details (console/Wix — later).
 - Screen-reader user receives equivalent status and evidence (later).

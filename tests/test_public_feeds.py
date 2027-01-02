@@ -151,7 +151,7 @@ def test_live_runtime_reads_the_store_and_reports_changes(
     )
     monkeypatch.setenv("ATTICUS_LIVE_DATA", "1")
     monkeypatch.setenv("DRL_FEED_ROOT", str(tmp_path))
-    monkeypatch.delenv("ATTICUS_MODEL", raising=False)
+    monkeypatch.setenv("ATTICUS_MODEL", "scripted")
     assert live_data_enabled() is True
     result = build_local_runtime().run(
         TaskRequest(
@@ -178,7 +178,7 @@ def test_live_runtime_reads_the_store_and_reports_changes(
 
 def test_default_runtime_stays_on_fixtures(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ATTICUS_LIVE_DATA", raising=False)
-    monkeypatch.delenv("ATTICUS_MODEL", raising=False)
+    monkeypatch.setenv("ATTICUS_MODEL", "scripted")
     result = build_local_runtime().run(
         TaskRequest(
             "fixture-still",

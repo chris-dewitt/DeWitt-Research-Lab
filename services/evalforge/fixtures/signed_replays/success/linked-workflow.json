@@ -30,11 +30,11 @@
       "present": true
     },
     "report": {
-      "digest": "sha256:703662bddbf5754b98a1b116bd3a537fce2914db13e1751477de8f21a60968f7",
+      "digest": "sha256:92c4960160f33c256473503e5620459cfeeab1a8c34a2f7bafa82e9f559d1e83",
       "present": true
     }
   },
   "maturity": "prototype",
   "task_id": "replay-success-001",
-  "workflow_digest": "sha256:4b9e6dd754512e212e9822a89a14600bec44e763915411abfac2784c46b317f2"
+  "workflow_digest": "sha256:d764fdaf27477dfb9c560ad664cd51a2f3534a481cc2e3153b8615fb3e97a42e"
 }

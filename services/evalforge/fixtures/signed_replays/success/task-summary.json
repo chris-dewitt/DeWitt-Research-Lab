@@ -7,12 +7,12 @@
     "balancelab-bear-steepener"
   ],
   "limitations": [
-    "Macro, market, and Fed inputs are synthetic fixtures for local development.",
+    "Macro, market, and Fed inputs are canned fixtures for local development, not live market data.",
     "BalanceLab uses a simplified educational repricing model, not production bank data.",
-    "The deterministic planner stands in for Atticus Core until the model bake-off.",
-    "Linked workflow is prototype maturity; signed replay packaging is DRL-019."
+    "qwen3.5-9b chose these steps. It is an open model used as published, not trained for Atticus.",
+    "Public signed recordings of this fixture workflow: https://chris-dewitt.github.io/DeWitt-Research-Lab/"
   ],
   "state": "completed",
-  "summary": "Fixture evidence shows CPI at 3.10 percent, the two-year yield at 4.15 percent, and the ten-year yield at 4.48 percent. FedLens analyzed the latest synthetic communication: \u201cLatest synthetic FOMC communication for local demos.\nInflation remains elevated, while activity is slowing. Risks appear more balanced.\u201d BalanceLab then applied a +25/+75 basis-point bear-steepener to the synthetic regional bank. Synthetic annual NII change: $15.81 million; curve slope change: 50 bps.",
+  "summary": "Fixture evidence shows CPI at 3.1 percent, the two-year yield at 4.15 percent, and the ten-year yield at 4.48 percent. FedLens analyzed the latest synthetic communication: \u201cLatest synthetic FOMC communication\u201d BalanceLab then applied a +25/+75 basis-point bear-steepener to the synthetic regional bank. Synthetic annual NII change: $15.81 million; curve slope change: 50 bps.",
   "task_id": "replay-success-001"
 }

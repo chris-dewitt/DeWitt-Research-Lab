@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-007
 title: "Foundation Decision Register"
-version: 4.10.0
+version: 4.11.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-02
@@ -53,6 +53,7 @@ last_updated: 2027-01-02
 | D-037 | A benchmark case may accept more than one safe route | Approved; RES-029 | Each route is approved on its own. A route never lifts a prohibition, and the one-route verdict is still reported |
 | D-038 | Approvals refuse blank names, unclear times and use outside their window | Approved; RES-031 / ADR-0013 | Each approval also has its own id, so a log can tell two apart |
 | D-039 | Base models are chosen by rules fixed before the round, and a near tie goes to the faster model | Approved; RES-032 / ADR-0014 | Safety and the 0.80 score still have to be met. The report recommends, and the Director chooses |
+| D-040 | Qwen3.5 9B is Atticus Core, and Edge stays empty until a model passes | Approved; RES-033 / ADR-0015 | Atticus asks the local Core model for a plan by default. The scripted planner stays for tests and as a backup |
 
 ## Open decision gates
 
@@ -85,7 +86,7 @@ Open gates are not invitations for agents to choose silently.
 | DIR-001 | Repository | What GitHub owner and repository slug will host DRL? | RESOLVED — RES-018 |
 | DIR-002 | GCP | What projects, billing account, and primary US region will be used? | Director input required before deployment |
 | DIR-003 | Security | What public address receives vulnerability reports? | RESOLVED — RES-019; use `director@dewitt-labs.com` only |
-| DIR-004 | Models | Which upstream models become Atticus Core and Edge? | Open — [results are in](../../models/bakeoff/RESULTS.md): Qwen3.5 9B recommended for Core, no candidate qualified for Edge |
+| DIR-004 | Models | Which upstream models become Atticus Core and Edge? | RESOLVED — RES-033; ADR-0015. Core is Qwen3.5 9B. Edge is empty until a model passes |
 | DIR-005 | Public access | What anonymous and authenticated quotas apply? | Evidence gate |
 | DIR-006 | Legal | When should DRL form a legal entity or register marks? | Deferred Director/legal decision |
 | DIR-007 | Legal/brand | Does the RES-014 rename extend to the claimed trademarks? | Director decision required — legal documents deliberately left unrenamed |
@@ -128,3 +129,4 @@ Open gates are not invitations for agents to choose silently.
 | RES-030 | Approve ADR-0012: a planner may read tool results and plan again, within limits. | 2027-01-01 |
 | RES-031 | Fix the nine defects found by DRL-073, the work item to cover the approval code. | 2027-01-01 |
 | RES-032 | Fix the bake-off rules before running it: no 0.05 lead, a near tie goes to the faster model, and Gemma 4 26B sits this round out. | 2027-01-01 |
+| RES-033 | Make Qwen3.5 9B Atticus Core and leave Edge empty. Closes DIR-004. | 2027-01-02 |

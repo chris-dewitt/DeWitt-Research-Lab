@@ -11,7 +11,7 @@ This walks the same path the planner takes, one stage at a time, and reports the
 first stage that fails along with the number that explains it.
 
     python scripts/probe_model.py                       # defaults + env vars
-    python scripts/probe_model.py --model gemma4:26b
+    python scripts/probe_model.py --model qwen3.5-9b
     python scripts/probe_model.py --no-thinking         # ask it not to reason first
 
 Exit status is 0 only when the endpoint returned a plan the control plane would
@@ -34,6 +34,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from atticus_control_plane.model_planner import build_planning_messages  # noqa: E402
 from atticus_control_plane.runtime import (  # noqa: E402
+    CORE_MODEL,
     DEFAULT_MODEL_BASE_URL,
     DEFAULT_MODEL_TIMEOUT_SECONDS,
     build_local_runtime,
@@ -65,7 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--model",
-        default=os.environ.get("ATTICUS_MODEL", "").strip() or "gemma4:26b",
+        default=os.environ.get("ATTICUS_MODEL", "").strip() or CORE_MODEL,
         help="Model tag as the runtime knows it (default: $ATTICUS_MODEL)",
     )
     parser.add_argument(

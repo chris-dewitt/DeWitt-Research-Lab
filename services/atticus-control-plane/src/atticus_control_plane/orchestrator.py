@@ -22,6 +22,7 @@ from drl_protocol import (
 from evalforge_service import EvalForge
 
 from .approvals import ApprovalService
+from .model_planner import planner_limitation
 from .planner import FixturePlanner, Planner
 from .policy import PolicyEngine
 from .registry import ToolRegistry
@@ -533,7 +534,7 @@ class AtticusOrchestrator:
             )
         )
 
-        limitations = self._limitations_for(evidence)
+        limitations = self._limitations_for(evidence, planner_limitation(self.planner))
         limitations.extend(failures)
         emit("finished", state.value)
         return TaskResult(
@@ -548,7 +549,7 @@ class AtticusOrchestrator:
         )
 
     @staticmethod
-    def _limitations_for(evidence: list[EvidenceItem]) -> list[str]:
+    def _limitations_for(evidence: list[EvidenceItem], planner_line: str) -> list[str]:
         if uses_live_feeds(evidence):
             return [
                 (
@@ -558,10 +559,7 @@ class AtticusOrchestrator:
                     "unless you set ATTICUS_LIVE_DATA=1."
                 ),
                 ("BalanceLab still uses a simplified educational bank, not a live institution."),
-                (
-                    "Which models become Atticus Core and Edge is still an open "
-                    "Director decision. This run is not a selection."
-                ),
+                planner_line,
                 (
                     "This live run is not published. Public signed fixture "
                     f"recordings: {PUBLIC_REPLAY_SITE_URL}"
@@ -576,10 +574,7 @@ class AtticusOrchestrator:
                 "BalanceLab uses a simplified educational repricing model, "
                 "not production bank data."
             ),
-            (
-                "Which models become Atticus Core and Edge is still an open "
-                "Director decision. This run is not a selection."
-            ),
+            planner_line,
             (
                 "Public signed recordings of this fixture workflow: "
                 f"{PUBLIC_REPLAY_SITE_URL}"

@@ -13,10 +13,7 @@ REGISTER = ROOT / "models" / "bakeoff" / "candidates.yaml"
 
 
 def test_local_edge_models_are_registered_as_served() -> None:
-    """Qwen3-1.7B and SmolLM3-3B are workstation-served, not a Core/Edge winner.
-
-    DIR-004 (which models become Atticus Core and Edge) stays open.
-    """
+    """Qwen3-1.7B and SmolLM3-3B are workstation-served, and neither one is Edge."""
     register = load_bakeoff_register(REGISTER)
     by_id = {row["id"]: row for row in register["candidates"]}
     for candidate_id, expected_model in (
@@ -29,7 +26,7 @@ def test_local_edge_models_are_registered_as_served() -> None:
         serving = row["serving"]
         assert serving["runtime"] == "ollama"
         assert serving["model"] == expected_model
-    assert register["selection_status"] == "not_selected"
+    assert register["selection"]["edge"] is None
 
 
 def test_bakeoff_register_covers_core_and_edge() -> None:
@@ -44,7 +41,7 @@ def test_bakeoff_register_covers_core_and_edge() -> None:
     assert {row["role"] for row in register["candidates"] if "reference" in row["id"]} == {
         "reference"
     }
-    assert register["selection_status"] == "not_selected"
+    assert register["selection_status"] == "director_selected"
     assert register["director_gate"] == "DIR-004"
     for row in register["candidates"]:
         assert row["open_weight"] is True
@@ -111,7 +108,7 @@ def test_bakeoff_scaffold_report_has_required_fields() -> None:
         assert "limitations" in row
         assert 0.0 <= row["metrics"]["aggregate_proxy"] <= 1.0
     assert any(
-        "DIR-004" in item or "not selected" in item.lower() for item in report["limitations"]
+        "never selects a model" in item for item in report["limitations"]
     )
     assert report["configuration_digest"].startswith("sha256:")
 

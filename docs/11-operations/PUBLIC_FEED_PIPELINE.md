@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-009
 title: "Official Public Feed Pipeline"
-version: 1.0.0
+version: 1.0.1
 status: DRAFT
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-24
+last_updated: 2027-01-02
 ---
 
 
@@ -15,7 +15,7 @@ only after you refresh official public sources onto this machine and set
 `ATTICUS_LIVE_DATA=1`. Atticus does not scrape the web during a task.
 
 **ADR-0010** (the written decision for this path) is in review. Using the path
-does not close it. It does not select Atticus Core or Edge (**DIR-004**).
+does not close it.
 
 Yahoo Finance is **not** a source. Its terms do not permit unofficial bulk
 retrieval or redistribution. Use FRED or Treasury for yields.
@@ -39,8 +39,6 @@ Federal Reserve Bank of St. Louis.
 $env:FRED_API_KEY="your-key"
 uv run python scripts/refresh_public_feeds.py --print-changes
 $env:ATTICUS_LIVE_DATA="1"
-$env:ATTICUS_MODEL="hf.co/Qwen/Qwen3-1.7B-GGUF:Q8_0"
-$env:ATTICUS_MODEL_NO_THINKING="1"
 uv run --package atticus-control-plane atticus-demo --public
 ```
 

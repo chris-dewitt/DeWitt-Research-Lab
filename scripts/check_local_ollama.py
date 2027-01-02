@@ -287,8 +287,8 @@ def render_text(report: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "These are workstation/edge tags. They do not select Atticus Core or "
-            "Edge (DIR-004: which models fill those roles; still open).",
+            "These are small models for trying things out. Atticus Core is Qwen3.5 9B "
+            "and Edge is empty (ADR-0015).",
         ]
     )
     return "\n".join(lines)

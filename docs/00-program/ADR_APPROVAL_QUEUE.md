@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-094
 title: "ADR and Director Approval Queue"
-version: 1.8.0
+version: 1.9.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 # ADR and Director Approval Queue
@@ -26,8 +26,8 @@ approval. Source of living decisions: `docs/00-program/DECISION_REGISTER.md`. AD
 | P1 | ADR-0006 | OpenTofu-first IaC CLI | IN REVIEW | Mission 05 toolchain lock | Disposable init/plan/apply/destroy spike |
 | P1 | ADR-0007 | Valkey as default cache/coordination | IN REVIEW | Compose + platform defaults | Compatibility tests for sessions/rate limits |
 | P2 | ADR-0010 / DIR-010 | Official public feeds versus Yahoo | IN REVIEW | Live Atlas/FedLens ingest | Accept official-only opt-in store; fixtures stay default |
-| P2 | DIR-004 / G-001 | Atticus Core upstream model | Evidence gate | Core SFT | Bake-off per `docs/03-model/BASE_MODEL_BAKEOFF.md` |
-| P2 | G-002 | Edge upstream / teacher | Evidence gate | Edge training | Edge bake-off + distillation study |
+| — | ADR-0015 / DIR-004 / G-001 | Atticus Core upstream model | RESOLVED — RES-033 | Core SFT | Closed: Qwen3.5 9B is Core |
+| P2 | G-002 | Edge upstream / teacher | Evidence gate | Edge training | No small model passed in January 2027; test more, or train one |
 | P2 | DIR-005 / G-005 | Anonymous/auth quotas and pricing | Evidence gate | Public beta | Load/abuse/cost experiment |
 | P3 | DIR-006 | Legal entity / marks | Deferred | Contracts/revenue | Professional advice before material revenue |
 | P3 | G-003 | DCO vs CLA | Open | External contribution scale | Legal/strategy review |

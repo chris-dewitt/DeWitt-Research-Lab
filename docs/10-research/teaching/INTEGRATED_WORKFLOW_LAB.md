@@ -1,10 +1,10 @@
 ---
 document_id: DRL-TEACH-001
 title: "Integrated Workflow Teaching Lab"
-version: 1.0.0
+version: 1.0.1
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-01
+last_updated: 2027-01-02
 ---
 
 
@@ -122,7 +122,7 @@ Explain in one sentence why fixture HMAC signing is not a production release sig
 | 2.3 | `atlas`, `fedlens`, `balancelab`, `report`, `evaluation` |
 | 3.1 | `15.81` |
 | 4.2 | Demo HMAC key / `live_at_capture=false` / not production identity |
-| 5.2 | e.g. DIR-002, DIR-004, or DIR-001 |
+| 5.2 | e.g. DIR-002 |
 
 ## Related documents
 

@@ -12,7 +12,7 @@ last_updated: 2026-07-27
 
     **Role in DeWitt Research Workshop:** Policy-governed orchestration that plans, routes, invokes specialists, manages approvals, and synthesizes results.
 
-    Runnable local prototype with deterministic planning, risk policy, exact-call approvals, state transitions, specialist routing, evidence-preserving synthesis, EvalForge submission, CLI, HTTP adapter, tests, and container build. It is not yet a trained model runtime or production public service.
+    Runnable local prototype planned by Qwen3.5 9B with a scripted backup, risk policy, exact-call approvals, state transitions, specialist routing, evidence-preserving synthesis, EvalForge submission, CLI, HTTP adapter, tests, and container build. It is not yet a trained model runtime or production public service.
 
     This directory is an independently testable part of the DRL monorepo. It inherits the laboratory constitution in [`LABORATORY_BIBLE.md`](../../LABORATORY_BIBLE.md), the agent contract in [`AGENTS.md`](../../AGENTS.md), and canonical protocol/security/data contracts under [`schemas/`](../../schemas). Project specifications below govern this component; a conflict with an approved laboratory-wide document requires an ADR rather than an improvised compromise.
 

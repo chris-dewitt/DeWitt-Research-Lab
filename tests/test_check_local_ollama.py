@@ -83,7 +83,7 @@ def test_partial_catalogue_is_status_missing() -> None:
     text = module.render_text(report)
     assert "MISS Qwen3 1.7B" in text
     assert "$env:OLLAMA_HOST" in text
-    assert "DIR-004" in text
+    assert "Edge is empty" in text
 
 
 def test_both_families_present_is_ok(capsys: Any) -> None:

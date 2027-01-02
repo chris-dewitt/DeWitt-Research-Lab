@@ -1,10 +1,10 @@
 ---
 document_id: DRL-AGT-903
 title: "Agent Bootstrap Prompts"
-version: 3.0.0
+version: 3.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 # Agent Bootstrap Prompts
@@ -23,13 +23,12 @@ Before modifying anything, read in this order:
 4. docs/00-program/DECISION_REGISTER.md
 5. agents/SEQUENTIAL_EXECUTION_PLAN.md
 6. agents/[MISSION_FILE].md
-7. WORKLOG.md and the prior agent handoff
+7. the latest merged pull requests
 8. all prerequisite specifications named by the mission
 
 Then:
 - run the foundation validation commands;
 - inspect the actual repository and inherited Git state;
-- reserve the mission in WORKLOG.md;
 - create branch agent/[nn]-[short-scope];
 - decompose the mission into issues/work packages with requirement IDs and evidence;
 - implement only the owned scope;
@@ -48,7 +47,7 @@ Ask Codex to inspect and execute repository commands rather than restating plans
 
 ### Claude Code
 
-Use plan mode for mission decomposition and normal mode for implementation. Require file-based task state in `WORKLOG.md`; do not rely on conversation memory. Ask for a final audit against every acceptance criterion and protected-path rule.
+Use plan mode for mission decomposition and normal mode for implementation. Ask for a final audit against every acceptance criterion and protected-path rule.
 
 ### Cursor
 
@@ -65,7 +64,7 @@ Grant the minimum filesystem and command permissions required. Require confirmat
 ## Recovery prompt after an interrupted session
 
 ```text
-Resume DRL mission [NN] from repository state, not chat memory. Read WORKLOG.md, the latest handoff, branch history, open issues, and current diff. Run validation. Summarize completed work packages, inherited failures, uncommitted state, temporary resources, and the next smallest verifiable work package. Do not repeat completed work or silently discard changes.
+Resume DRL mission [NN] from repository state, not chat memory. Read the latest pull requests, branch history, open issues, and current diff. Run validation. Summarize completed work packages, inherited failures, uncommitted state, temporary resources, and the next smallest verifiable work package. Do not repeat completed work or silently discard changes.
 ```
 
 ## Review-agent prompt

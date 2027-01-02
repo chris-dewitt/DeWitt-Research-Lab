@@ -263,8 +263,8 @@ def write_release_manifest(corpus: Corpus) -> list[Path]:
             {
                 "id": "agent-assisted-synthetic",
                 "description": (
-                    "Synthetic cases and fixtures, drafted with the help of AI agents, "
-                    "partly written and reviewed by one person. No donated trace was "
+                    "Synthetic cases and fixtures, drafted with AI agents, then "
+                    "edited and reviewed by one person. No donated trace was "
                     "used, and no real record appears."
                 ),
                 "records": len(corpus.cases),

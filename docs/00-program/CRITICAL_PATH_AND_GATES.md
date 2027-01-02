@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-092
 title: "Critical Path, Entry Gates, and Exit Gates"
-version: 1.0.0
+version: 1.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-27
+last_updated: 2027-01-01
 ---
 
 # Critical Path, Entry Gates, and Exit Gates
@@ -38,7 +38,7 @@ Parallel-ready after contracts stabilize:
 
 | Mission | Entry gate | Exit gate | Next unlocks |
 |---:|---|---|---|
-| 00 | Foundation validators pass; Director Memo read | Issue/milestone program, ADR queue, sprint plan, handoff | 01 |
+| 00 | Foundation validators pass; decision register read | Issue/milestone program, ADR queue, sprint plan, handoff | 01 |
 | 01 | Mission 00 merged or integration-ready | One-command verify; docs/schema validators CI-gated | 02 |
 | 02 | Mission 01 exit | Typed envelopes, state machine, negative contract tests | 03, 04 |
 | 03 | Mission 02 exit | Deny-by-default policy + approval binding + abuse fixtures | 07, 05 |
@@ -55,7 +55,7 @@ Parallel-ready after contracts stabilize:
 
 ## Hard stop conditions
 
-Stop and escalate via `DIRECTORS_MEMO.md` when:
+Stop and escalate via `docs/00-program/DECISION_REGISTER.md` when:
 
 - an active Director decision is assumed without resolution;
 - a mission would bypass 02/03/04 before Atticus/specialist expansion;

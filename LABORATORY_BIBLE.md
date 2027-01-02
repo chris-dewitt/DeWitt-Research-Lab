@@ -1,10 +1,10 @@
 ---
 document_id: DRL-BIB-001
 title: "DeWitt Research Workshop Bible"
-version: 4.3.0
+version: 4.5.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-04
+last_updated: 2027-01-01
 ---
 
 
@@ -34,15 +34,16 @@ Existing code is not automatically correct merely because it exists. An agent en
 **Internal identifier prefix:** DRL
 **Type:** Independent open research and open technology initiative  
 **Founder and director:** Christopher Noxon DeWitt  
-**Public identity:** Christopher Noxon DeWitt, academic portfolio
+**Public identity:** Christopher Noxon DeWitt
 **Location:** Charlotte, North Carolina  
 **Mission:** *Intelligence for Good. Intelligence for All.*
 
 The workshop name describes this repository and independent body of projects.
-It is not the public identity of `www.dewitt-labs.com`.
+It is not the public identity of `www.dewitt-labs.com`. The canonical website is
+Chris DeWitt's personal website.
 
 Projects, reports, recorded runs, source code, methods, negative results, and
-limitations are portfolio evidence. They never fabricate history, staff,
+limitations are evidence. They never fabricate history, staff,
 affiliation, university endorsement, accreditation, or scale.
 
 ### 2.1 Workshop voice
@@ -460,7 +461,7 @@ Public APIs may expose REST, streaming HTTP, CLIs, Python/TypeScript SDKs, and M
 DRL uses a Google-first deployment strategy for V1.
 
 - **Wix at `www.dewitt-labs.com`:** Christopher Noxon DeWitt's canonical
-  personal academic portfolio and editorial front door.
+  personal website and editorial front door.
 - **Firebase/App Hosting and Google-hosted frontends:** open-source Atticus and specialist applications, documentation, trace viewers, and advanced research workspaces under DRL subdomains.
 - **Cloud Run:** CPU-based APIs, control plane, specialist services, and bounded workers.
 - **Cloud Run GPU:** scale-to-zero public open-weight inference where cold-start tradeoffs are acceptable.
@@ -515,7 +516,7 @@ Required controls include:
 ## 17. Website and public presentation
 
 The canonical public address is **`https://www.dewitt-labs.com`**. It is
-Christopher Noxon DeWitt's personal academic portfolio, hosted on Wix. It is not
+Chris DeWitt's personal website, hosted on Wix. It is not
 the public face of a laboratory, institute, workshop, startup, or team.
 
 ### 17.1 Required top-level areas
@@ -527,13 +528,11 @@ the public face of a laboratory, institute, workshop, startup, or team.
 
 ### 17.2 Experience sequence
 
-Its primary actions are **View my research** and **Explore my projects**.
-Atticus, `TR-2026-001`, recorded runs, and bake-off results appear as selected
-evidence below that personal introduction.
+The homepage leads with the writing. Atticus, `TR-2026-001`, recorded runs, and
+bake-off results appear as selected work.
 
 ### 17.3 Signature experiences
 
-- a clear academic profile and current-study narrative;
 - selected research with `TR-2026-001` as a full reading experience;
 - selected projects with the Director's role, maturity, and next question;
 - an optional recorded-run viewer with success and degraded cases;
@@ -590,6 +589,8 @@ Contributors may enter through software, models, data, evaluation, accessibility
 
 Managed hosting, consulting, training, custom deployments, support, and commissioned research may fund the laboratory. DRL will not retroactively remove granted open rights or make the self-hosted core artificially useless merely to force service purchases.
 
+
+
 DRL is an open research program, not merely source-available marketing.
 
 The contributor experience must provide:
@@ -626,18 +627,18 @@ The project should use a Developer Certificate of Origin initially for low-frict
 
 ## 20. Agentic development doctrine
 
-Multiple coding agents will be used sequentially. They communicate through repository state, issues, ADRs, worklogs, handoff files, test results, and pull requests.
+Multiple coding agents will be used sequentially. They communicate through repository state, issues, ADRs, test results, and pull requests.
 
 Every agent must:
 
 1. read `AGENTS.md`, the Bible, active ADRs, project spec, and current handoff;
 2. inspect the repository rather than assuming the specification is already implemented;
-3. restate scope and dependencies in the worklog;
+3. restate scope and dependencies in the pull request;
 4. work on a feature branch;
 5. create or update tests with implementation;
 6. run and record required checks;
 7. open a pull request with evidence;
-8. update documentation and the handoff ledger;
+8. update documentation;
 9. identify unresolved risks and the next dependency-unblocking task;
 10. never merge its own major change or approve its own ADR.
 

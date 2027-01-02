@@ -27,7 +27,7 @@ Deliver:
 - branch protection plan;
 - workspace commands and toolchain locks;
 - manifest and reproducible archive;
-- sequential handoff ledger.
+- pull-request handoffs.
 
 Exit gate: a fresh agent can identify current scope, approved decisions, owned files, commands, and next task without external conversation.
 

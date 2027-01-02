@@ -2,9 +2,7 @@
 """Fail-closed checks for making the authoritative repository public.
 
 The ordinary mode audits the exact tracked source tree and is safe to run on
-every pull request. ``--release`` adds reachable Git-author metadata because a
-history rewrite changes commit identities and therefore remains a deliberate
-release-time decision.
+every pull request. ``--release`` also reports on commit metadata.
 
 The validator reports rule names and file paths, never suspected secret values.
 """
@@ -12,12 +10,14 @@ The validator reports rule names and file paths, never suspected secret values.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
 import subprocess  # nosec B404
 import sys
 import tomllib
+from collections import deque
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,7 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_TRACKED_BYTES = 5 * 1024 * 1024
 CANONICAL_REPOSITORY = "https://github.com/chris-dewitt/DeWitt-Research-Lab"
 PUBLIC_CONTACT = "director@dewitt-labs.com"
-HISTORICAL_SECURITY_CONTACT = "security" + "@dewitt-labs.com"
 
 REQUIRED_PUBLIC_FILES = {
     "README.md",
@@ -41,6 +40,7 @@ REQUIRED_PUBLIC_FILES = {
 }
 
 FORBIDDEN_TRACKED_PREFIXES = (
+    "agents/handoffs/",
     ".venv/",
     "node_modules/",
     "site/",
@@ -48,7 +48,7 @@ FORBIDDEN_TRACKED_PREFIXES = (
     "data/private/",
     "checkpoints/",
 )
-FORBIDDEN_TRACKED_NAMES = {".env", "PACKAGE_MANIFEST.json"}
+FORBIDDEN_TRACKED_NAMES = {".env", "PACKAGE_MANIFEST.json", "DIRECTORS_MEMO.md", "WORKLOG.md"}
 FORBIDDEN_SUFFIXES = {
     ".7z",
     ".bak",
@@ -69,10 +69,33 @@ FORBIDDEN_SUFFIXES = {
     ".zip",
 }
 
+SERVICE_EMAIL_SUFFIXES = ("@users.noreply.github.com", "@anthropic.com", "@cursor.com")
 EMAIL_RE = re.compile(r"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}", re.IGNORECASE)
-EMPLOYER_RE = re.compile(
-    r"\bexample\s+employer\b",
-    re.IGNORECASE,
+# Terms that stay out of the public tree, stored as digests so this file does not
+# publish them. Short phrases can be guessed from a digest: this is a guard
+# against mistakes, not a secret store.
+PRIVATE_TERM_MAX_WORDS = 3
+PRIVATE_TERM_DIGESTS = frozenset(
+    {
+        "232763ed5b91ff5225e34448",
+        "2cbb9e58bf3bcbdfe805a2ae",
+        "3d4a90bae0801d2adf98ce4f",
+        "435e96624589d00b6b62644c",
+        "441ec5a3509f2be3bec9a969",
+        "4a8dba8cb8475d0491e76d6a",
+        "814de02ad425a01edec9f210",
+        "8363d63663e3aba54cf5ad2f",
+        "872447962deafe893d293da2",
+        "92d46204d8e9aeb3b37873c7",
+        "9a2b8434841c8b1d4334b6fa",
+        "a0b89699b2e6fd46c19bb33a",
+        "b1e5227bc24633fceeeb09f5",
+        "b724f4cdbbbb155be13e8924",
+        "cf1819ba1540fe9c46a4900e",
+        "f224c1153e340d81344035b6",
+        "fb9d78cb1e099ccf5c7b06dc",
+        "fffacee1653cf049fafbc6d3",
+    }
 )
 WINDOWS_HOME_RE = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+", re.IGNORECASE)
 UNIX_HOME_RE = re.compile(r"/(?:home|Users)/[^/\s]+")
@@ -91,7 +114,6 @@ SECRET_PATTERNS = {
 # cannot make another file pass.
 TEXT_RULE_EXCEPTIONS: dict[str, frozenset[str]] = {
     "tests/test_wix_auditor.py": frozenset({"public-contact"}),
-    "DIRECTORS_MEMO.md": frozenset({"historical-contact"}),
 }
 
 
@@ -132,11 +154,28 @@ def _rule_excepted(path: str, rule: str) -> bool:
     return rule in TEXT_RULE_EXCEPTIONS.get(path, frozenset())
 
 
+def term_digest(term: str) -> str:
+    """Return the stored form of one lowercase, single-spaced term."""
+    return hashlib.sha256(term.encode("utf-8")).hexdigest()[:24]
+
+
+def contains_private_term(text: str, digests: frozenset[str] = PRIVATE_TERM_DIGESTS) -> bool:
+    """Report whether any run of one to three words matches a stored digest."""
+    window: deque[str] = deque(maxlen=PRIVATE_TERM_MAX_WORDS)
+    for match in re.finditer(r"[a-z0-9]+", text.lower()):
+        window.append(match.group())
+        words = list(window)
+        for start in range(len(words)):
+            if term_digest(" ".join(words[start:])) in digests:
+                return True
+    return False
+
+
 def scan_text(path: str, text: str) -> list[Finding]:
     """Scan one UTF-8 tracked file without returning matched values."""
     findings: list[Finding] = []
-    if EMPLOYER_RE.search(text):
-        findings.append(Finding(path, "employer-identifier", "prohibited employer name present"))
+    if contains_private_term(text):
+        findings.append(Finding(path, "private-term", "wording does not belong in a public tree"))
 
     if not _rule_excepted(path, "local-path") and (
         WINDOWS_HOME_RE.search(text) or UNIX_HOME_RE.search(text)
@@ -155,12 +194,6 @@ def scan_text(path: str, text: str) -> list[Finding]:
         if normalized == PUBLIC_CONTACT:
             continue
         if normalized.endswith("@users.noreply.github.com"):
-            continue
-        if (
-            path == "DIRECTORS_MEMO.md"
-            and _rule_excepted(path, "historical-contact")
-            and normalized == HISTORICAL_SECURITY_CONTACT
-        ):
             continue
         findings.append(
             Finding(path, "public-contact", "email address is not the approved public contact")
@@ -268,18 +301,11 @@ def source_findings(root: Path = ROOT) -> tuple[list[Finding], int]:
 
 
 def history_findings_for_emails(emails: Iterable[str]) -> list[Finding]:
-    """Evaluate author emails without returning or rendering their values."""
-    private_count = sum(email.endswith(".edu") for email in emails)
-    findings: list[Finding] = []
-    if private_count:
-        findings.append(
-            Finding(
-                "git-history",
-                "author-email",
-                f"{private_count} reachable commits expose an unapproved address",
-            )
-        )
-    return findings
+    """Count author addresses that are not service addresses, without showing them."""
+    other = sum(not email.endswith(SERVICE_EMAIL_SUFFIXES) for email in emails)
+    if not other:
+        return []
+    return [Finding("git-history", "author-email", f"{other} commits do not use a service address")]
 
 
 def history_findings(root: Path = ROOT) -> tuple[list[Finding], int]:
@@ -295,7 +321,7 @@ def main() -> int:
     parser.add_argument(
         "--release",
         action="store_true",
-        help="also audit reachable Git author metadata for the public-visibility gate",
+        help="also report on commit metadata",
     )
     args = parser.parse_args()
 
@@ -308,10 +334,8 @@ def main() -> int:
     print(f"Tracked files inspected: {file_count}")
     if args.release:
         print(f"Reachable commits inspected: {history_count}")
-    # A recorded decision keeps older addresses rather than rewriting
-    # reachable history. The audit still reports it so the exposure stays visible
-    # and countable, but it no longer blocks the release gate. A *new* unapproved
-    # address would still show up here.
+    # Commit metadata cannot be fixed by editing the tree, so it is reported
+    # here and does not decide the result.
     for finding in history:
         print(f"NOTE: {finding.render()}")
     if findings:

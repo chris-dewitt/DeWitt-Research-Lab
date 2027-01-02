@@ -1,17 +1,17 @@
 ---
 document_id: DRL-ROOT-SECURITY
 title: "Security Policy"
-version: 3.1.0
+version: 3.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 # Security Policy
 
 ## Reporting a vulnerability
 
-Do not open a public issue for exploitable vulnerabilities, private-data exposure, credential leaks, or bypasses of policy/approval boundaries. Email `director@dewitt-labs.com`, the single public contact address approved in `DIRECTORS_MEMO.md` RES-019. Do not send credentials, raw private data, or unredacted secrets with the initial report.
+Do not open a public issue for exploitable vulnerabilities, private-data exposure, credential leaks, or bypasses of policy/approval boundaries. Email `director@dewitt-labs.com`, the single public contact address approved in `docs/00-program/DECISION_REGISTER.md` RES-019. Do not send credentials, raw private data, or unredacted secrets with the initial report.
 
 Include affected version/commit, environment, reproduction, impact, prerequisites, logs with secrets removed, and a safe proof of concept. Do not access data that is not yours, persist beyond the minimum demonstration, degrade service, or publicly disclose before coordination.
 

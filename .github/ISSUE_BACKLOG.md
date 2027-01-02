@@ -13,7 +13,7 @@ are still accurate. Prefer the full body files over this summary table.
 |---|---|---|---|---|
 | DRL-001 | M1 | program, governance | Initialize repository and protected branches | remote recorded; `main` and `integration/v1` rules captured |
 | DRL-002 | M1 | ci, security | Enable Actions and repository security features | required CI, dependency updates, secret/code scanning settings |
-| DRL-003 | M1 | docs, governance | Activate Director's Memo review | PR template and weekly review cadence confirmed |
+| DRL-003 | M1 | docs, governance | Activate decision review | PR template and weekly review cadence confirmed |
 | DRL-004 | M1 | developer-experience | Prove clean-clone bootstrap and demo | timed transcript from supported Windows and Linux environments |
 | DRL-005 | M1 | protocol, test | Expand protocol and state-machine contract tests | success, denial, invalid input, cancellation, and terminal-state coverage |
 | DRL-006 | M1 | research, failure-museum | Publish first real failure record | failure, detection, correction, regression test, issue/commit links |
@@ -31,7 +31,7 @@ are still accurate. Prefer the full body files over this summary table.
 | DRL-018 | M3 | integration, atticus | Run evidence-to-scenario integrated workflow | one trace linking Atlas, FedLens, BalanceLab, report, and evaluation |
 | DRL-019 | M3 | evalforge, release | Publish signed success and degraded replays | reproducible replay manifests and evaluation reports |
 | DRL-020 | M3 | documentation, teaching | Publish integrated workflow teaching guide | clean notebook/guide with exercises and no private data |
-| DRL-021 | M4 | wix, design | Build Christopher Noxon DeWitt's academic portfolio in Wix | four-page map, personal/education-first copy, selected work, mobile captures, truthful state |
+| DRL-021 | M4 | wix, design | Build the personal website in Wix | pages, mobile captures, truthful state |
 | DRL-022 | M4 | domain, security | Connect and verify `dewitt-labs.com` | DNS, apex redirect, TLS, CORS/CSP/cookie and rollback report |
 | DRL-023 | M4 | gcp, infra | Create budget-capped GCP development topology | Director-approved project, budget, identities, deletion and cost plan |
 | DRL-024 | M4 | gcp, atticus | Deploy authenticated Atticus prototype to Cloud Run | health, auth, scale-to-zero, max instances, logs, rollback, cost |

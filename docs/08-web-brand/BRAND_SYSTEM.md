@@ -1,10 +1,10 @@
 ---
 document_id: DRL-WEB-002
 title: "DeWitt Research Workshop Brand System"
-version: 3.0.0
+version: 3.1.0
 status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 
@@ -22,9 +22,8 @@ flattering the reader or the author, and it treats a general audience as capable
 of following real evidence when the evidence is laid out honestly.
 
 Christopher Noxon DeWitt writes it. He is a student in the Master of Applied
-Data Science program at the University of North Carolina at Chapel Hill, he
-engineers complex systems at work and studies them part time, and he builds the
-things the writing is about. That last part is what `inside-the-lab.html` is
+Data Science program at the University of North Carolina at Chapel Hill, and
+he builds the things the writing is about. That last part is what `inside-the-lab.html` is
 for. The credentials themselves belong on `about-me.html`, never in the
 masthead.
 
@@ -52,19 +51,10 @@ mission statement, and no copy should explain or apologise for the mismatch.
 
 **Intelligence for Good. Intelligence for All.**
 
-This remains a repository/project mission. It is not the personal portfolio's
+This remains a repository/project mission. It is not the website's
 headline or required homepage copy.
 
-## Author statement
-
-> I engineer complex systems at work and study them part time through UNC-Chapel
-> Hill's Master of Applied Data Science program.
-
-This statement may be edited for rhythm, but not converted into a laboratory
-mission, corporate value proposition, or claim that the Director already holds
-the next degree he hopes to pursue.
-
-## Audience and invitation posture
+## Readers
 
 Primary: a general reader who keeps meeting claims about artificial
 intelligence and wants to know what is established, what is contested, and what
@@ -75,14 +65,11 @@ The site is read-mostly and does not recruit collaborators. It asks nothing of
 the reader except attention, and the interactive pieces — the odds sliders, the
 hardware selector, the tokeniser — give something back for it.
 
-Work context may be described as engineering complex systems and quantitative
-financial analysis.
-
 ## Voice
 
 - thoughtful, serious, direct;
 - plainly one person: prefer "I" and "the workshop" over "we" and "our team";
-- inviting to serious inquiry, mentorship, and technical inspection;
+- inviting to serious inquiry and technical inspection;
 - technically literate without jargon performance;
 - openly enthusiastic about good work;
 - skeptical of hype;

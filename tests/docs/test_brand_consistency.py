@@ -42,9 +42,7 @@ SEARCH_SUFFIXES = {".md", ".py", ".json", ".yaml", ".yml"}
 SKIP_DIRS = {".git", "node_modules", ".venv", "__pycache__", ".ruff_cache", ".mypy_cache"}
 
 # Historical records must quote retired text verbatim to stay meaningful.
-# DIRECTORS_MEMO.md instructs agents to "preserve closed entries; do not erase
-# institutional memory", so a decision row naming the superseded line is correct.
-HISTORY_EXEMPT = {"DIRECTORS_MEMO.md", "CHANGELOG.md", "WORKLOG.md"}
+HISTORY_EXEMPT = {"CHANGELOG.md"}
 
 
 def canonical_mission_line() -> str:
@@ -88,8 +86,6 @@ def test_no_retired_mission_line_survives_anywhere() -> None:
         if path == Path(__file__):
             continue
         if path.relative_to(ROOT).as_posix() in HISTORY_EXEMPT:
-            continue
-        if path.match("agents/handoffs/*"):
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         for retired in RETIRED_MISSION_LINES:

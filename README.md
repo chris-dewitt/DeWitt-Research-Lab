@@ -1,7 +1,7 @@
 ---
 document_id: DRL-ROOT-001
 title: "DeWitt Research Lab Monorepo"
-version: 5.4.0
+version: 5.6.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -24,7 +24,7 @@ program at the University of North Carolina at Chapel Hill. This repository
 contains independent work outside UNC coursework; it does not represent my
 employer or the university.
 
-**Academic portfolio:** [www.dewitt-labs.com](https://www.dewitt-labs.com)
+**Website:** [www.dewitt-labs.com](https://www.dewitt-labs.com)
 
 **Recorded runs:** [chris-dewitt.github.io/DeWitt-Research-Lab](https://chris-dewitt.github.io/DeWitt-Research-Lab/) (signed fixture replays on GitHub Pages; not a live Atticus service)
 
@@ -49,14 +49,14 @@ Laboratory IDs always carry a prefix, and the prefixes mean different things:
 | `DRL-NNN` | A work item / GitHub issue | `DRL-004` — prove a clean-clone bootstrap and demo |
 | `DRL-XXX-NNN` | A requirement | `DRL-OPS-007` — local model runbook |
 | `DIR-NNN` | A Director decision still in the ledger | `DIR-012` — whether the plan contract should let a model abstain (open) |
+| `RES-NNN` | An approved answer to a DIR | `RES-024` — publish this repository instead of a mirror |
 | `ADR` + `RES-NNN` | An approved architecture decision and the resolution that approved it | `ADR-0011` / `RES-026` — approval gates on declared effect as well as risk tier |
 
 `DRL-004` and `DIR-004` are not the same thing.
 
 ## Who did what
 
-Drafted with the help of AI agents, partly written and reviewed by one
-coffee-addicted nerd.
+Drafted, developed and researched using AI agents. Written and reviewed by Chris.
 
 - **Chris** picks the questions, makes the calls and reviews what comes back. The
   decisions are written down in the
@@ -148,7 +148,7 @@ RSS — not Yahoo Finance), see
 - V1 release status.
 
 The [`current-state baseline`](docs/00-program/CURRENT_STATE_BASELINE.md) and
-[`Director's Memo`](DIRECTORS_MEMO.md) record the detailed implementation truth
+[`decision register`](docs/00-program/DECISION_REGISTER.md) record the detailed implementation truth
 and active blockers.
 
 ## System map
@@ -185,7 +185,7 @@ docs/       architecture, security, research, operations, and reports
 schemas/    canonical JSON Schemas and examples
 configs/    permissions, routing, retention, telemetry, and release policy
 infra/      undeployed GCP/Azure infrastructure starters and runbooks
-agents/     prompts and handoffs for sequential coding-agent work
+agents/     prompts for sequential coding-agent work
 tests/      unit, integration, security-negative, and document controls
 ```
 

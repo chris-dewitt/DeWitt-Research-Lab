@@ -1,7 +1,7 @@
 ---
 document_id: DRL-PRG-094
 title: "ADR and Director Approval Queue"
-version: 1.6.0
+version: 1.8.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
@@ -10,7 +10,7 @@ last_updated: 2027-01-01
 # ADR and Director Approval Queue
 
 Agents may prepare proposals and evidence. They may not treat silence as
-approval. Source of living decisions: `DIRECTORS_MEMO.md`. ADR process:
+approval. Source of living decisions: `docs/00-program/DECISION_REGISTER.md`. ADR process:
 `docs/11-operations/ADR_PROCESS.md`.
 
 ## Priority queue
@@ -40,12 +40,12 @@ approval. Source of living decisions: `DIRECTORS_MEMO.md`. ADR process:
 
 ADR-0001 monorepo · ADR-0002 Google Cloud primary · ADR-0003 Atticus model family
 program · ADR-0004 permission engine · ADR-0005 mixed licensing · ADR-0008 Wix
-canonical public site · RES-001–RES-010 in `DIRECTORS_MEMO.md`.
+canonical public site · RES-001–RES-010 in `docs/00-program/DECISION_REGISTER.md`.
 
 ADR-0009 and RES-018 through RES-021 were approved on 2026-08-05. DIR-001,
 DIR-003, and DIR-008 were resolved by RES-018, RES-019, and RES-020
-respectively. Preserve their full history in `DIRECTORS_MEMO.md`; they are no
-longer approval-queue items.
+respectively. Preserve their full
+history in `docs/00-program/DECISION_REGISTER.md`; they are no longer approval-queue items.
 
 ## Agent rules for this queue
 

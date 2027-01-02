@@ -1,4 +1,4 @@
-"""Guard the personal academic portfolio contract for dewitt-labs.com."""
+"""Guard the personal website contract for dewitt-labs.com."""
 
 from pathlib import Path
 
@@ -8,7 +8,6 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 
 PUBLIC_DOCS = [
-    "docs/01-product/PORTFOLIO_V1_PRD.md",
     "docs/08-web-brand/BRAND_SYSTEM.md",
     "docs/08-web-brand/WEBSITE_PRODUCT_AND_DESIGN_SPEC.md",
     "docs/08-web-brand/HOMEPAGE_SPEC.md",
@@ -33,7 +32,6 @@ def prose(rel: str) -> str:
 #: its map and homepage spec are not in this list: the live homepage leads with
 #: the writing and keeps credentials on /about-me.html, one click away.
 PERSON_DOCS = [
-    "docs/01-product/PORTFOLIO_V1_PRD.md",
     "docs/08-web-brand/BRAND_SYSTEM.md",
     "docs/08-web-brand/WEBSITE_PRODUCT_AND_DESIGN_SPEC.md",
 ]
@@ -59,7 +57,7 @@ def test_every_number_on_the_homepage_carries_a_source(rel: str) -> None:
     """The site's defining editorial habit, kept as a contract.
 
     This replaces a test that asserted two literal button labels, "View my
-    research" and "Explore my projects", from a four-page academic portfolio
+    research" and "Explore my projects", from a four-page website
     that no longer exists. The live site is a publication whose credibility
     rests on traceable figures, so that is what the specification must require.
     """

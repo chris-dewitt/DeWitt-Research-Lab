@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-002
 title: "V1 Program Charter"
-version: 2.0.0
+version: 2.1.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 
@@ -19,6 +19,7 @@ Deliver one coordinated, public, open-source V1 of DeWitt Research Workshop in w
 - Establish Christopher Noxon DeWitt publicly as an Applied AI Researcher with a serious, reproducible body of work.
 - Provide useful open-source libraries, datasets, benchmark assets, and applications rather than portfolio-only demonstrations.
 - Demonstrate research quality through evaluations, citations, deterministic calculations, and failure publication.
+- Attract collaborators, tinkerers, students, academics, learners, and teachers.
 - Preserve future monetization through official managed services, research/training services, custom integrations, private adapters, support, and brand trust.
 
 ## V1 scope

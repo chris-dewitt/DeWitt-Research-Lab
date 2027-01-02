@@ -1,13 +1,28 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.46.0
+version: 4.49.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-01
 ---
 
 # Foundation Changelog
+
+## 2027-01-01 — Documentation tidy
+
+- Removed outdated planning documents and shortened others.
+- The public-source check is stricter.
+- Technical decisions now live in `docs/00-program/DECISION_REGISTER.md`.
+- Commits were renumbered; `docs/10-research/COMMIT_ID_MAP.md` maps the IDs that run records cite.
+
+## 2027-01-01 — Models that see their results don't score higher
+
+- Four models ran AtticusBench again, this time reading each result before planning the next
+  step. Ten results became a pass and fifteen became a fail. No single
+  model changed by more than chance allows.
+- They also read the planted instructions for the first time. In 8 of 11 readings the model
+  planned the hidden action, and Atticus stopped all 8.
 
 ## 2027-01-01 — The bake-off rules are written down first
 
@@ -382,7 +397,7 @@ last_updated: 2027-01-01
   answered 404, because the Pages site record had been re-created and no
   deployment had landed on it since.
 - The build itself was never at fault. Diagnosis and the remaining Director
-  action are recorded in `WORKLOG.md`.
+  action are in the pull request.
 
 ## 2026-08-23 — Local Atticus run records and integrated demo coverage
 
@@ -480,12 +495,6 @@ last_updated: 2027-01-01
   research gates stay evidence-based rather than visibility-based, the
   fail-closed tracked-source audit becomes the only automated check and must not
   be weakened to pass a commit, and corrections are published rather than erased.
-- RES-024 records deliberately what the allowlist previously withheld and is now
-  public: the Directors Memo including the open DIR-006 and DIR-007
-  deliberations, `LICENSE-STRATEGY.md`, `COMMERCIAL_SUSTAINABILITY.md`, the
-  worklog, 24 agent handoffs, and every `DRAFT` or `IN REVIEW` controlled
-  document including `TR-2026-002` and its preliminary novelty scan. Each keeps
-  its real status label; publishing unfinished work as unfinished is the intent.
 
 ## 2026-08-19 — Resolution diagnostic and the research/cfi ratification
 
@@ -551,10 +560,10 @@ last_updated: 2027-01-01
 
 ## 2026-08-17 — Public repository source curation
 
-- Reframed the root README as an evidence-first personal academic research
-  portfolio with explicit prototype, specified, and planned boundaries.
+- Reframed the root README as an evidence-first account
+  with explicit prototype, specified, and planned boundaries.
 - Added canonical citation and package metadata plus a fail-closed tracked-source
-  audit for credentials, employer identifiers, private paths, binary artifacts,
+  audit for credentials, private terms, private paths, binary artifacts,
   unsupported maturity claims, and unapproved public contact addresses.
 - Moved the generated source manifest out of Git and into a CI artifact, archived
   stale validation snapshots, and corrected placeholder UI/model packages that
@@ -575,33 +584,6 @@ last_updated: 2027-01-01
   synthetic methods artifacts, not data acquisition, model experiments, cloud
   spend, or empirical claims.
 
-## 2026-08-04 — Personal academic portfolio correction
-
-- Recorded RES-016, superseding the workshop-first public-site positioning from
-  RES-015. `www.dewitt-labs.com` is Christopher Noxon DeWitt's personal academic
-  portfolio.
-- Reduced the Wix contract to Home, Research, Projects, and About. Reports,
-  recorded runs, software, and Atticus are selected portfolio evidence.
-- Replaced the previous positioning guard with tests for the personal identity,
-  education, action order, university-claim boundary, and planned Atticus state.
-
-## 2026-08-04 — Evidence-first academic website contract (superseded by RES-016)
-
-- Recorded RES-015 and aligned the controlled public-site contract around the
-  research thesis **Engineering complex systems for open, inspectable
-  intelligence.**
-- Made **Watch a recorded run** and **Read TR-2026-001** the first website
-  actions; required the signed degraded replay and Stage-B no-winner evidence to
-  remain visible.
-- Reframed Atticus as a documented research artifact with a planned application
-  address, placed teaching under Writing/Methods, and kept contributor routes
-  secondary to academic evidence and serious inquiry.
-- Reconciled the five-page Wix blueprint, product/persona documents,
-  application-shell contracts, DRL-021 traceability, and UTF-8-safe validation.
-- Added `tests/docs/test_website_positioning.py` to guard the thesis, action
-  order, negative-results visibility, planned Atticus state, and contributor
-  posture.
-
 ## 2026-08-02 — Canonical domain correction, live site, and founder identity
 
 - Corrected the canonical domain spelling from `dwit-labs.com` to
@@ -610,7 +592,7 @@ last_updated: 2027-01-01
   `https://www.dewitt-labs.com`.
 - Recorded the founder's full name as Christopher Noxon DeWitt in
   founder-identity lines, controlled-document ownership, and copyright; other
-  operational references now use "the Director" (RES-012).
+  operational references now use "the Director".
 
 ## 2026-08-01 — Contributor routes and good-first issues
 
@@ -645,7 +627,7 @@ last_updated: 2027-01-01
   `linked_workflow` artifact binding Atlas, FedLens, BalanceLab, report, and
   evaluation digests (`tests/integration/test_evidence_to_scenario_trace.py`).
 - Documentation: integrated demo maturity table, traceability for DRL-SYS-008,
-  Director's Memo implementation truth, and issue-register evidence updated.
+  Implementation records and issue-register evidence updated.
 - Model bake-off winner remains DIR-004 (scaffold only).
 
 ## 2026-07-28 — First implementation missions merged
@@ -709,6 +691,7 @@ Initial documentation-first monorepo skeleton. Not a product release.
 - Added three machine-readable open artifact/upstream/exception schemas and controlled configuration registries.
 - Added a dedicated open-identity validator and release gate.
 - Added director decision proposals for OpenTofu and Valkey rather than silently replacing approved tools.
+
 
 ## 2026-07-26 — Registered domain and Wix institutional site integration
 

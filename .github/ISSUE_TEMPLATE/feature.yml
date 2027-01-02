@@ -38,7 +38,7 @@ body:
     id: authority
     attributes:
       label: Authoritative documents
-      description: Bible section, project spec, ADRs, Director's Memo IDs.
+      description: Bible section, project spec, ADRs, decision IDs.
     validations:
       required: true
   - type: textarea

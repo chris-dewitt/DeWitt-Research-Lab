@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ACC-003
 title: "Public Repository Readiness Checklist"
-version: 1.1.0
+version: 1.2.0
 status: IN REVIEW
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2027-01-01
 ---
 
 # Public Repository Readiness Checklist
@@ -22,14 +22,14 @@ tracked tree contains:
 
 - missing public repository policy or citation files;
 - credentials or high-confidence secret shapes;
-- employer identifiers, unapproved public emails, or local user-home paths;
+- private terms, unapproved public emails, or local user-home paths;
 - private/generated paths, symlinks, large files, or gated binary artifacts;
 - incomplete package license, author, README, or repository metadata;
 - unsupported README maturity claims; or
 - placeholder web packages presented as release candidates.
 
-`uv run python scripts/validate_public_repository.py --release` adds the
-reachable Git-author-metadata gate.
+`uv run python scripts/validate_public_repository.py --release` adds a
+commit-metadata check.
 
 ## Readiness ledger
 
@@ -49,14 +49,14 @@ reachable Git-author-metadata gate.
 
 ## Release-day procedure
 
-2. Confirm the DRL-034 PR and its required CI checks are merged and green.
-3. Run `make public-release-check` from a clean checkout of `main`.
-4. Remove only remote branches proven merged and not referenced by an open PR.
-5. Confirm repository About metadata, license detection, topics, and contact.
-6. Change visibility under RES-024. This is a Director account action; no agent performs it.
-7. Verify an anonymous clone, root links, reproduction commands, and absence of
+1. Confirm the DRL-034 PR and its required CI checks are merged and green.
+2. Run `make public-release-check` from a clean checkout of `main`.
+3. Remove only remote branches proven merged and not referenced by an open PR.
+4. Confirm repository About metadata, license detection, topics, and contact.
+5. Change visibility under RES-024. This is a Director account action; no agent performs it.
+6. Verify an anonymous clone, root links, reproduction commands, and absence of
    private data from the public view.
-8. Record the public URL, exact revision, checks, and rollback plan in a handoff.
+7. Record the public URL, exact revision, checks, and rollback plan in a handoff.
 
 If any gate fails, restore private visibility if necessary and treat the failed
 check as release-blocking evidence rather than weakening the rule.

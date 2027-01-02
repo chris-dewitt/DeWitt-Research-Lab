@@ -1,10 +1,10 @@
 ---
 document_id: DRL-AGT-904
 title: "Agent Mission Index"
-version: 3.1.0
+version: 3.2.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-16
+last_updated: 2027-01-01
 ---
 
 # Agent Mission Index
@@ -26,9 +26,7 @@ produce better work than one broad one, and because constraints written down in
 advance can be checked afterwards against what was actually done.
 
 The "director decisions" referenced throughout are his own. They are recorded in
-`DECISION_REGISTER.md` and `DIRECTORS_MEMO.md` so that a decision and its
-reasoning outlive the conversation that produced it — including the ones that
-were later reversed, which are kept rather than deleted.
+`docs/00-program/DECISION_REGISTER.md`.
 
 ## Mission order
 
@@ -60,7 +58,7 @@ Read `SEQUENTIAL_EXECUTION_PLAN.md` before selecting a mission. Numeric order is
 3. laboratory-wide controlled specifications
 4. component specifications
 5. machine-readable schemas/configuration
-6. mission files and current worklog
+6. mission files
 7. implementation and tests
 8. issues, PRs, conversation, and tool memory
 

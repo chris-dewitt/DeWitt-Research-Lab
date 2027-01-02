@@ -1,10 +1,10 @@
 ---
 document_id: DRL-ADR-0009
 title: "Use a Separate Public Repository for Sanitized Deployment Artifacts"
-version: 2.0.0
+version: 2.1.0
 status: SUPERSEDED
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-22
+last_updated: 2027-01-01
 ---
 
 # ADR-0009: Use a separate public repository for sanitized deployment artifacts
@@ -38,7 +38,7 @@ deployment because the Director's current plan does not provide Pages for a
 private personal repository. Making the authoritative repository public early
 would violate the approved disclosure schedule.
 
-The academic portfolio still needs visible, linkable evidence. A generated
+The website still needs visible, linkable evidence. A generated
 replay viewer is specifically designed to remain useful without a backend,
 model, cloud account, or private data.
 

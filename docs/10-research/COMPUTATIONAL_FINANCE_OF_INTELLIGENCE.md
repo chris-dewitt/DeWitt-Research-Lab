@@ -1,10 +1,10 @@
 ---
 document_id: DRL-RES-005
 title: "Computational Finance of Intelligence: Research Program and Agent Execution Plan"
-version: 1.1.0
+version: 1.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-05
+last_updated: 2027-01-01
 ---
 
 # Computational Finance of Intelligence
@@ -16,7 +16,7 @@ Noxon DeWitt's Computational Finance of Intelligence program. It records the
 Director's RES-017 decision and is owned by Mission 15. It does not create a
 new laboratory, institute, team, degree affiliation, deployed product, or
 publication claim. Public presentation remains part of Christopher's personal
-academic portfolio under RES-016.
+website under RES-016.
 
 The program asks whether mathematical-finance machinery can provide useful,
 testable models of intelligence under uncertainty:
@@ -531,13 +531,13 @@ dynamics or registered-replication route.
 **Read order:**
 
 1. `LABORATORY_BIBLE.md` sections 3, 9, 10, 17, 18, 20, and 23;
-2. `DIRECTORS_MEMO.md` RES-016, RES-017, and RES-020;
+2. `docs/00-program/DECISION_REGISTER.md` RES-016, RES-017, and RES-020;
 3. this document;
 4. `RESEARCH_ETHICS_AND_INTEGRITY.md`;
 5. `OPEN_RESEARCH_PUBLICATION_AND_REPLICATION.md`;
 6. `docs/references/TECHNICAL_REFERENCE_REGISTER.md`;
 7. `agents/15_RESEARCH_COMMUNITY.md`;
-8. latest accepted handoff and `WORKLOG.md`.
+8. latest merged pull requests.
 
 **Owned output:** an independent G1 review record, a narrowed Paper II claim
 packet, and separate Paper I/Paper III nearest-neighbor scoping notes, plus

@@ -1,10 +1,10 @@
 ---
 document_id: DRL-AGT-003
 title: "Agent Mission 03: Security, Privacy, Policy, and Identity"
-version: 3.0.0
+version: 3.1.0
 status: APPROVED EXECUTION MISSION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-07-26
+last_updated: 2027-01-01
 ---
 
 
@@ -14,7 +14,7 @@ last_updated: 2026-07-26
 
     Implement deterministic authorization and policy evaluation, risk tiers, approval binding, privacy/telemetry controls, threat-model test harnesses, identity abstractions, secret handling standards, and abuse/cost guardrails.
 
-    This mission is executed on a dedicated feature branch and ends in a reviewable pull request. It is not permission to reinterpret the laboratory. The agent must read the root `LABORATORY_BIBLE.md`, `AGENTS.md`, decision register, current `WORKLOG.md`, and all prerequisites below before changing files.
+    This mission is executed on a dedicated feature branch and ends in a reviewable pull request. It is not permission to reinterpret the laboratory. The agent must read the root `LABORATORY_BIBLE.md`, `AGENTS.md`, decision register, the latest merged pull requests, and all prerequisites below before changing files.
 
     ## Entry prerequisites
 
@@ -22,7 +22,7 @@ last_updated: 2026-07-26
 - Threat model and data classification approved.
 - Identity provider choice is either approved or kept behind an adapter.
 
-    If a prerequisite is absent, stale, contradictory, or unapproved, stop and create a blocker in the handoff ledger. Do not fill an architectural gap with an undocumented personal preference.
+    If a prerequisite is absent, stale, contradictory, or unapproved, stop and report a blocker in the pull request. Do not fill an architectural gap with an undocumented personal preference.
 
     ## Owned paths
 
@@ -37,7 +37,7 @@ last_updated: 2026-07-26
 - docs/06-security/**
 - tests/security/**
 
-    Ownership means primary modification responsibility for this mission. Small necessary changes outside these paths require explicit notation in the worklog; changes to another project's public contract require its owner mission or an ADR.
+    Ownership means primary modification responsibility for this mission. Small necessary changes outside these paths require explicit notation in the pull request; changes to another project's public contract require its owner mission or an ADR.
 
     ## Forbidden or protected paths
 
@@ -60,7 +60,7 @@ last_updated: 2026-07-26
 ### WP-03-07: Build security fixtures for injection, replay, cross-session access, egress, and secret redaction.
 ### WP-03-08: Produce threat-model-to-control-to-test matrix and incident hooks.
 
-    Each work package must produce implementation or controlled-document changes, tests or validation evidence, and a worklog entry. Create focused commits after each coherent package.
+    Each work package must produce implementation or controlled-document changes, tests or and validation evidence. Create focused commits after each coherent package.
 
     ## ADR and director approval triggers
 
@@ -116,5 +116,5 @@ last_updated: 2026-07-26
     - required tests and evidence pass;
     - no critical TODO, placeholder, fake metric, unreviewed license, or silent security weakening remains;
     - feature branch is pushed and a focused PR is opened;
-    - `WORKLOG.md` and the sequential handoff ledger are updated;
+    - the pull request describes the handoff;
     - the next mission has a precise, executable starting point.

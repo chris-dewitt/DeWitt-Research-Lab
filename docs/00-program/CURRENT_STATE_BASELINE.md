@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-091
 title: "Current-State Baseline"
-version: 2.1.0
+version: 2.3.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2026-08-17
+last_updated: 2027-01-01
 ---
 
 # Current-State Baseline
@@ -20,9 +20,9 @@ work. It is a repository truth statement, not a V1 or production-release claim.
 | Public identity | Christopher Noxon DeWitt's independent academic research portfolio |
 | Institutional boundary | Independent work outside UNC coursework; no employer or university representation |
 | Public contact | `director@dewitt-labs.com` |
-| Website | [`www.dewitt-labs.com`](https://www.dewitt-labs.com), live personal portfolio |
+| Website | [`www.dewitt-labs.com`](https://www.dewitt-labs.com), live personal website |
 | Source visibility | **Public since 2026-08-23** under RES-024, superseding the RES-018 date clause |
-| Binding sources | `LABORATORY_BIBLE.md`, `AGENTS.md`, `DIRECTORS_MEMO.md`, approved specifications and ADRs |
+| Binding sources | `LABORATORY_BIBLE.md`, `AGENTS.md`, `docs/00-program/DECISION_REGISTER.md`, approved specifications and ADRs |
 
 ## Implementation maturity
 
@@ -67,5 +67,4 @@ make security
 make public-check
 ```
 
-`make public-release-check` additionally inspects reachable Git-author
-metadata.
+`make public-release-check` also checks commit metadata.

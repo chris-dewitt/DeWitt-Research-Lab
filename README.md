@@ -56,8 +56,7 @@ Laboratory IDs always carry a prefix, and the prefixes mean different things:
 
 ## Who did what
 
-Drafted with the help of AI agents, partly written and reviewed by one
-coffee-addicted nerd.
+Drafted, developed and researched using AI agents. Written and reviewed by Chris.
 
 - **Chris** picks the questions, makes the calls and reviews what comes back. The
   decisions are written down in the

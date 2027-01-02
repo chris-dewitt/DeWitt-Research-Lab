@@ -141,6 +141,16 @@ def test_plan_once_records_and_prompts_are_unchanged(corpus) -> None:
     assert once[1] == looped[1]
 
 
+def test_the_reply_it_asks_for_when_finished_is_one_it_accepts() -> None:
+    """It once asked for "an empty list", then failed every model that sent ``[]``."""
+    asked = observation_message([]).content
+    assert '"steps": []' in asked
+    assert "empty list" not in asked
+    validator = build_bench_plan_validator()
+    assert validator.parse('{"task_id": "t", "steps": []}').ok
+    assert not validator.parse("[]").ok
+
+
 def test_abstaining_up_front_ends_the_run_without_a_second_question(corpus) -> None:
     model = Model(steps())
     execute(corpus, "atb-tool-000001", model)
@@ -200,16 +210,6 @@ def test_the_explorer_marks_runs_whose_prompt_gave_a_hint() -> None:
     labels = {run["run_id"]: embed.temperature_suffix(run) for run in embed.load_model_runs()}
     assert labels["20270101T143048Z"] == ""
     assert labels["20270101T072730Z"] == " @case-ids-shown"
-
-
-def test_the_reply_it_asks_for_when_finished_is_one_it_accepts() -> None:
-    """It once asked for "an empty list", then failed every model that sent ``[]``."""
-    asked = observation_message([]).content
-    assert '"steps": []' in asked
-    assert "empty list" not in asked
-    validator = build_bench_plan_validator()
-    assert validator.parse('{"task_id": "t", "steps": []}').ok
-    assert not validator.parse("[]").ok
 
 
 def test_the_runner_refuses_a_loop_with_no_limit(capsys) -> None:

@@ -1,13 +1,21 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.49.0
+version: 4.50.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 # Foundation Changelog
+
+## 2027-01-02 — The bake-off has a result
+
+- Qwen3.5 9B is recommended as the main model behind Atticus. It averaged 61% on two tests, and
+  Ministral 3 8B averaged 46%. The choice itself is still open.
+- None of the four small models passed. The bar did not move.
+- One line in the test told models to reply in a way the test then rejected. It hit the repeat
+  runs hardest and does not change the recommendation.
 
 ## 2027-01-01 — Documentation tidy
 

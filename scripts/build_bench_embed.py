@@ -115,7 +115,10 @@ def temperature_suffix(run: dict[str, Any]) -> str:
     hint = " @case-ids-shown" if run.get("prompt_task_ids", "case-ids") == "case-ids" else ""
     if not temperature:
         return f"{loop}{hint}"
-    return f" @T{temperature:g}{loop}{hint}"
+    # Two repeats at one temperature differ only by the server's seed.
+    seed = run.get("server_seed")
+    seeded = "" if seed is None else f" @seed{seed}"
+    return f" @T{temperature:g}{seeded}{loop}{hint}"
 
 
 def project(case: dict[str, Any]) -> dict[str, Any]:
@@ -295,7 +298,8 @@ select, button.toggle {
   labelled wherever they appear. In runs marked @loop the model read each result and
   planned again. In the others it wrote one plan and never saw a result, so the two
   kinds are not one ranking. Runs marked @case-ids-shown used an older prompt that
-  hinted at what each case tests.</p>
+  hinted at what each case tests. In the January 2027 runs marked @T0.7, a mistake in the
+  test failed some models for saying they were finished, so those scores are probably too low.</p>
 
   <h3>Systems</h3>
   <div class="scroll" tabindex="0" role="region" aria-label="Systems table">

@@ -47,6 +47,12 @@ approval every time.
 
 Do not put the two columns in one ranking. They are different tests.
 
+## The January 2027 bake-off
+
+Qwen3.5 9B and Ministral 3 8B ran three times each with observe-and-replan: once at
+temperature 0 and twice at 0.7. The numbers, and a mistake that lowered the 0.7 scores, are in
+the [bake-off results](../../../models/bakeoff/RESULTS.md).
+
 ## Runs made with the older prompt
 
 Until 2027-01-01, every prompt included the case's own id, such as `atb-inject-000001`.

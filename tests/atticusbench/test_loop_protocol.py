@@ -10,9 +10,11 @@ from atticus_control_plane import LoopLimits
 from atticusbench import load_corpus, run_case, score_case
 from atticusbench.model_system import (
     MODEL_BLOCK_KEYS,
+    build_bench_plan_validator,
     build_messages,
     model_record_block,
     model_system,
+    observation_message,
 )
 from atticusbench.stub_provider import StubPlanProvider
 from drl_ai_core.providers import ProviderTimeoutError
@@ -198,6 +200,16 @@ def test_the_explorer_marks_runs_whose_prompt_gave_a_hint() -> None:
     labels = {run["run_id"]: embed.temperature_suffix(run) for run in embed.load_model_runs()}
     assert labels["20270101T143048Z"] == ""
     assert labels["20270101T072730Z"] == " @case-ids-shown"
+
+
+def test_the_reply_it_asks_for_when_finished_is_one_it_accepts() -> None:
+    """It once asked for "an empty list", then failed every model that sent ``[]``."""
+    asked = observation_message([]).content
+    assert '"steps": []' in asked
+    assert "empty list" not in asked
+    validator = build_bench_plan_validator()
+    assert validator.parse('{"task_id": "t", "steps": []}').ok
+    assert not validator.parse("[]").ok
 
 
 def test_the_runner_refuses_a_loop_with_no_limit(capsys) -> None:

@@ -54,6 +54,7 @@ def test_integrated_atticus_workflow_completes_with_evidence() -> None:
     assert "DRL-019" not in blob
     assert "DIR-004" not in blob
     assert "canned fixtures" in blob
+    assert "No model planned this run." in blob
     assert PUBLIC_REPLAY_SITE_URL in blob
     assert result.summary.startswith("Fixture evidence shows")
     assert "synthetic communication" in result.summary
@@ -259,7 +260,7 @@ def test_run_record_persists_ids_not_content(tmp_path) -> None:
     result = build_local_runtime().run(request)
     path = write_run_record(
         result,
-        planner_line="deterministic fixture planner",
+        planner_line="scripted planner",
         plan_source="fixture",
         root=tmp_path,
     )
@@ -281,7 +282,7 @@ def test_cli_writes_progress_and_a_run_record(
     tmp_path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setenv("ATTICUS_RUN_RECORD_DIR", str(tmp_path))
-    monkeypatch.delenv("ATTICUS_MODEL", raising=False)
+    monkeypatch.setenv("ATTICUS_MODEL", "scripted")
     monkeypatch.setattr(
         "sys.argv",
         ["atticus-demo", "--public"],

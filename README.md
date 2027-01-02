@@ -37,10 +37,11 @@ product. It contains a runnable local prototype, technical reports, research
 plans, evaluation fixtures, and the specifications used to keep implementation
 claims honest.
 
-The current prototype uses deterministic fixtures and a rule-based planner. It
-does **not** include trained Atticus weights, public inference, a production
-cloud deployment, or completed empirical papers. Those are planned or
-evidence-gated work, and they are labeled that way throughout the repository.
+The current prototype uses deterministic fixtures. Qwen3.5 9B, an open model, plans
+the work, and a script steps in when it isn't running. It does **not** include
+trained Atticus weights, public inference, a production cloud deployment, or
+completed empirical papers. Those are planned or evidence-gated work, and they are
+labeled that way throughout the repository.
 
 Laboratory IDs always carry a prefix, and the prefixes mean different things:
 
@@ -84,8 +85,8 @@ Drafted, developed and researched using AI agents. Written and reviewed by Chris
 | [Local model runbook](docs/11-operations/ATTICUSBENCH_LOCAL_MODEL_RUNBOOK.md) | Measuring a local model on the benchmark in one command | `operating procedure` |
 | [Integrated workflow teaching lab](docs/10-research/teaching/INTEGRATED_WORKFLOW_LAB.md) | Guided reproduction using synthetic inputs | `prototype` |
 | [Computational Finance of Intelligence](docs/10-research/COMPUTATIONAL_FINANCE_OF_INTELLIGENCE.md) | Research program connecting stochastic belief dynamics, optimal stopping, finance, cognition, and AI | `research plan; no empirical result claimed` |
-| [Model bake-off](models/bakeoff/README.md) | Six open models tried out. [Qwen3.5 9B is recommended](models/bakeoff/RESULTS.md) for the main role, and no small model passed | `measured; choice still open` |
-| [Signed replay fixtures](services/evalforge/fixtures/signed_replays/README.md) | Success and degraded recorded runs with fixture-integrity checks | `prototype fixture` |
+| [Model bake-off](models/bakeoff/README.md) | Six open models tried out. [Qwen3.5 9B won](models/bakeoff/RESULTS.md) and [now plans for Atticus](docs/adr/ADR-0015-qwen-is-atticus-core.md). No small model passed | `measured; main model chosen` |
+| [Signed replay fixtures](services/evalforge/fixtures/signed_replays/README.md) | One run that worked and one where a part failed, both planned by Qwen3.5 9B | `prototype fixture` |
 | [GitHub Pages replay viewer](https://chris-dewitt.github.io/DeWitt-Research-Lab/) | Hosted player for those two recordings | `prototype; live` |
 
 ## Run the local prototype
@@ -116,10 +117,10 @@ The demonstration runs an actual local orchestration path:
 4. EvalForge evaluates the completed trajectory and its permission behavior.
 
 The reported values are fixture evidence for software behavior, not claims
-about financial markets or real institutions. The planner is rule-based by
-default. To point it at a local Ollama model (Qwen3 1.7B or SmolLM3-3B),
-follow [`docs/11-operations/LOCAL_MODEL_RUNBOOK.md`](docs/11-operations/LOCAL_MODEL_RUNBOOK.md).
-That does not select Atticus Core or Edge. A local run prints `progress:`
+about financial markets or real institutions. Atticus asks Qwen3.5 9B on your
+computer to plan the run. Without it, a script plans instead and the output says
+so. [`docs/11-operations/LOCAL_MODEL_RUNBOOK.md`](docs/11-operations/LOCAL_MODEL_RUNBOOK.md)
+shows how to start the model. A local run prints `progress:`
 lines on stderr and writes an ids-only record under `runs/atticus/`.
 To analyze changing official public series (FRED, Treasury yields, Fed press
 RSS — not Yahoo Finance), see

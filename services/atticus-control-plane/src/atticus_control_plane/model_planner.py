@@ -37,7 +37,7 @@ from .planner import (
 )
 from .structured_plans import build_tool_plan_validator
 
-__all__ = ["ModelPlanner", "build_planning_messages"]
+__all__ = ["ModelPlanner", "build_planning_messages", "planner_limitation"]
 
 _SYSTEM = """\
 You are Atticus, the operator of a research workshop. Given an objective, return \
@@ -59,6 +59,30 @@ Rules:
   balancelab.run_scenario: {"name": "bear-steepener"} when the objective is a steepener/bank run
   laboratory.guide: {"topic": "<short topic>"} or empty\
 """
+
+SCRIPTED_LIMITATION = "A scripted planner chose these steps. No model planned this run."
+
+
+def planner_limitation(planner: object) -> str:
+    """Say who really planned a run, as one line for its list of limits.
+
+    Read from what happened, not from configuration: a model that was set up but
+    gave no usable plan did not plan anything.
+    """
+    if isinstance(planner, FixturePlanner):
+        return SCRIPTED_LIMITATION
+    if not isinstance(planner, ModelPlanner):
+        return f"{type(planner).__name__} chose these steps."
+    source = planner.last_plan_source
+    if not source.startswith("model"):
+        return SCRIPTED_LIMITATION
+    name = planner.gateway.provider().identity.revision
+    added = " and Atticus added the steps it left out" if source != "model" else ""
+    return (
+        f"{name} chose these steps{added}. It is an open model used as published, "
+        "not trained for Atticus."
+    )
+
 
 # Tools that read the request date. Missing as_of is a 1.7B omission, not a
 # new capability: the date is already on the TaskRequest.

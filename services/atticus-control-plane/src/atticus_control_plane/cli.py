@@ -38,13 +38,13 @@ def build_parser() -> argparse.ArgumentParser:
 def describe_planner(runtime: object) -> str:
     """Report which planner actually ran.
 
-    The model planner falls back to fixtures on any failure, so a silent
+    The model planner falls back to the script on any failure, so a silent
     fallback would otherwise look exactly like success. Naming the planner and
     the model makes the difference observable in the output itself.
     """
     planner = getattr(runtime, "planner", None)
     if not isinstance(planner, ModelPlanner):
-        return "deterministic fixture planner (set ATTICUS_MODEL to use a model)"
+        return "scripted planner (ATTICUS_MODEL=scripted)"
     identity = planner.gateway.provider().identity
     configured = f"{identity.revision} ({identity.runtime})"
     source = planner.last_plan_source
@@ -52,7 +52,7 @@ def describe_planner(runtime: object) -> str:
         return f"model planner via {configured}"
     if source == "model+integrated-coverage":
         return f"model planner via {configured} plus catalog coverage"
-    return f"{configured} configured, but plan came from {source}"
+    return f"scripted planner, because {configured} gave no usable plan ({source})"
 
 
 def describe_plan_source(runtime: object) -> str:

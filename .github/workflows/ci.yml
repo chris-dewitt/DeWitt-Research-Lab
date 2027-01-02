@@ -57,6 +57,8 @@ jobs:
         run: uv run pytest
       - name: Integrated Atticus smoke test
         run: uv run --package atticus-control-plane atticus-demo --public
+        env:
+          ATTICUS_MODEL: scripted
       - name: Generate tracked-source manifest
         run: uv run python scripts/generate_manifest.py --output site/source-manifest.json
       - name: Upload tracked-source manifest

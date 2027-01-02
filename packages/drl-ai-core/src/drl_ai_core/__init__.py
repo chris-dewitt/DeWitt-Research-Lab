@@ -1,6 +1,11 @@
 """Shared deterministic utilities for DRL AI components."""
 
-from .bakeoff import BakeoffCandidate, load_bakeoff_register, run_bakeoff_scaffold
+from .bakeoff import (
+    BakeoffCandidate,
+    load_bakeoff_register,
+    run_bakeoff_scaffold,
+    selected_candidate,
+)
 from .bakeoff_harness import (
     BakeoffError,
     BakeoffReport,
@@ -88,6 +93,7 @@ __all__ = [
     "redact_text",
     "run_bakeoff",
     "run_bakeoff_scaffold",
+    "selected_candidate",
     "run_candidate",
     "strip_reasoning",
     "summarise_blockers",

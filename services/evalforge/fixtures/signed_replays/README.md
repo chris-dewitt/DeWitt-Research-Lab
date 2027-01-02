@@ -8,8 +8,11 @@ https://chris-dewitt.github.io/DeWitt-Research-Lab/
 Signatures use a published demo HMAC key (`drl-fixture-replay-v1`),
 not a production signing identity.
 
-Captured at fixed timestamp `2026-07-30T00:00:00+00:00` for reproducibility.
-`live_at_capture` is always `false`.
+Qwen3.5 9B planned both runs. In the degraded one FedLens was taken down on purpose. Each
+manifest names the exact model file, its settings, the machine and the commit.
+`live_at_capture` is always `false`, because the evidence comes from fixtures.
+
+Make them again with `scripts/record_reference_replays.py`.
 
 Verify with:
 

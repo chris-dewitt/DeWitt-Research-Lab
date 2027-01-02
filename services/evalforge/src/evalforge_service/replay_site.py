@@ -88,6 +88,24 @@ class ReplayBundle:
         return str(self.linked_workflow.get("maturity", "unknown"))
 
     @property
+    def planner(self) -> dict[str, Any]:
+        """What planned the run, as the signed manifest records it."""
+        for entry in self.manifest.get("models", ()):
+            if isinstance(entry, dict) and entry.get("role") == "planner":
+                return entry
+        return {}
+
+    @property
+    def model_planned(self) -> bool:
+        return bool(self.planner.get("identity", "fixture-planner") != "fixture-planner")
+
+    @property
+    def planner_name(self) -> str:
+        if not self.model_planned:
+            return "scripted"
+        return str(self.planner.get("name") or self.planner["identity"])
+
+    @property
     def limitations(self) -> tuple[str, ...]:
         return tuple(str(x) for x in self.summary.get("limitations", ()))
 
@@ -421,6 +439,31 @@ def _linked_table(bundle: ReplayBundle) -> str:
     )
 
 
+def _planned_by(bundle: ReplayBundle) -> str:
+    if not bundle.model_planned:
+        return "the planner is scripted"
+    return f"{_esc(bundle.planner_name)}, an open model used as published, planned the run"
+
+
+def _planner_rows(bundle: ReplayBundle) -> str:
+    """Provenance rows for a model planner; nothing for the scripted one."""
+    if not bundle.model_planned:
+        return ""
+    labels = (
+        ("revision", "model file"),
+        ("license", "model license"),
+        ("runtime", "model runtime"),
+        ("settings", "model settings"),
+        ("hardware", "hardware"),
+    )
+    return "".join(
+        f'<tr><th scope="row">{label}</th><td class="digest">'
+        f"{_esc(bundle.planner[key])}</td></tr>"
+        for key, label in labels
+        if bundle.planner.get(key)
+    )
+
+
 def render_bundle_page(bundle: ReplayBundle) -> str:
     """Render one replay bundle to a standalone HTML page."""
     state_class = "tag-bad" if bundle.degraded else "tag-ok"
@@ -446,6 +489,7 @@ def render_bundle_page(bundle: ReplayBundle) -> str:
         f"<div><dt>Trace events</dt><dd>{len(bundle.trace)}</dd></div>",
         f"<div><dt>Specialist calls</dt><dd>{tool_calls}</dd></div>",
         f"<div><dt>Evidence items</dt><dd>{len(bundle.evidence_ids)}</dd></div>",
+        f"<div><dt>Planner</dt><dd>{_esc(bundle.planner_name)}</dd></div>",
         f"<div><dt>Task</dt><dd>{_esc(bundle.task_id)}</dd></div>",
         "</dl></aside></section>",
         "<ul class='meta' aria-label='Run labels'>",
@@ -454,8 +498,8 @@ def render_bundle_page(bundle: ReplayBundle) -> str:
         "<li>fixture evidence</li><li>static replay</li><li>verified at build</li>",
         "</ul>",
         '<div class="note"><strong>Read this as software evidence, not as live '
-        "market analysis.</strong> The inputs are deterministic fixtures, the planner "
-        "is rule-based, and the signing key is a disclosed demo key. No production "
+        f"market analysis.</strong> The inputs are deterministic fixtures, {_planned_by(bundle)}, "
+        "and the signing key is a disclosed demo key. No production "
         "bank data, public inference service, or trained Atticus weights are represented.</div>",
     ]
 
@@ -518,6 +562,7 @@ def render_bundle_page(bundle: ReplayBundle) -> str:
         f"{_esc(manifest.get('executed_at', '—'))}</code></td></tr>"
         f'<tr><th scope="row">configuration</th><td class="digest">'
         f"{_esc(_short(manifest.get('configuration_digest', '—'), 32))}</td></tr>"
+        f"{_planner_rows(bundle)}"
         '<tr><th scope="row">signature</th><td>verified at build time</td></tr>'
         "</tbody></table></div>",
         '<div class="note">The manifest signature and every artifact digest were '
@@ -561,6 +606,10 @@ def render_index(bundles: list[ReplayBundle]) -> str:
 
     degraded_count = sum(1 for bundle in bundles if bundle.degraded)
     total_events = sum(len(bundle.trace) for bundle in bundles)
+    names = sorted({bundle.planner_name for bundle in bundles})
+    planned = " and ".join(
+        "a scripted planner" if name == "scripted" else f"plans by {_esc(name)}" for name in names
+    )
     body = [
         '<section class="hero" aria-labelledby="archive-title"><div>',
         '<p class="eyebrow">Public evidence archive / Prototype series 01</p>',
@@ -583,10 +632,9 @@ def render_index(bundles: list[ReplayBundle]) -> str:
         "</dl></aside></section>",
         '<div class="note">Everything here is <strong>prototype</strong> maturity. '
         "These two recordings are signed <strong>fixture</strong> runs: canned "
-        "inputs, a rule-based planner, and a demo signing key so the files cannot "
+        f"inputs, {planned}, and a demo signing key so the files cannot "
         "be silently swapped. That is integrity checking, not a production "
-        "signature, and the numbers are not live market data. Local Qwen or FRED "
-        "runs stay on the operator's machine; they are not published here. "
+        "signature, and the numbers are not live market data. "
         '<a href="https://www.dewitt-labs.com/inside-the-lab.html#research-lab">'
         "Read the research context</a>.</div>",
         '<section id="runs" aria-labelledby="runs-title"><h2 id="runs-title">Run index</h2>',

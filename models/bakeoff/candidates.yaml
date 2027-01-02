@@ -1,16 +1,21 @@
 # Atticus Core and Edge bake-off candidates (DRL-012, DIR-004).
-# This is NOT a selection. ADR-0014 holds the rules, and the Director makes the choice.
+# ADR-0014 holds the rules. The Director made the choice under `selection` (ADR-0015).
 
 suite_id: atticus.bakeoff.scaffold
 suite_version: "1.0.0"
 as_of: "2027-01-01"
-selection_status: not_selected
+selection_status: director_selected
 director_gate: DIR-004
+selection:
+  core: core-qwen35-9b-class
+  edge: null  # no small model passed, so the role stays empty
+  decided_by: RES-033
+  decided_on: "2027-01-02"
 notes:
   - revision_label is the SHA-256 of the exact file tested, except for core-gemma4-26b.
   - Fixture metrics at the end of this file are made-up numbers for automated tests.
   - Closed-weight models are excluded from the V1 production path.
-  - A serving block says how to reach a model. It is not a selection.
+  - A serving block says how to reach a model. Only `selection` picks one.
 
 candidates:
   - id: core-qwen35-9b-class
@@ -190,7 +195,7 @@ candidates:
 
   # --- Reference measurements, not DIR-004 candidates ---------------------
   #
-  # DIR-004 (which upstream models become Atticus Core and Edge; still open)
+  # DIR-004 (which upstream models become Atticus Core and Edge)
   # is decided among the core- and edge-role entries above. The four below
   # carry role "reference": they are models that have actually been measured
   # on the AtticusBench public split, recorded so a run resolves its license

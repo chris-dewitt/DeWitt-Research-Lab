@@ -1,10 +1,10 @@
 ---
 document_id: DRL-OPS-012
 title: "AtticusBench Local Model Runbook"
-version: 1.9.0
+version: 1.9.1
 status: APPROVED OPERATING PROCEDURE
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 
@@ -318,8 +318,8 @@ not have moved comes out different.
   this repository would be measured on its own training data.
 - **33 cases** against a V1 exit gate of 1,000. Family slices are three to six
   cases. No slice supports a capability claim, and neither does the total.
-- **A run is not a selection.** `DIR-004` (which upstream models become Atticus
-  Core and Edge) is decided by the bake-off's evidence gate, not here.
+- **A run is not a selection.** The Director chooses the models behind Atticus after a
+  bake-off (ADR-0014), not here.
 
 ## Sharing a run
 

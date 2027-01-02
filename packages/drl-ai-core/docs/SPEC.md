@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PKG-002
 title: "DRL AI Core Package"
-version: 3.3.1
+version: 3.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 # DRL AI Core Package
@@ -57,8 +57,8 @@ The package is not permission to centralize unrelated project logic, add hidden 
   system/policy instructions during repair; `$schema`/`$id` on instances cannot
   redefine the fixed control-plane schema; repair budgets are hard caps.
 - `bakeoff`: deterministic Core/Edge candidate-register loader and scaffold
-  report (licenses/hardware/cost/latency/quality/limitations) that never
-  declares a selected base model (DIR-004 remains open).
+  report (licenses/hardware/cost/latency/quality/limitations). The loader refuses
+  a selected model unless a resolution is named and the exact file is pinned.
 - `execution`: deadlines, cancellation, retry budgets, circuit breakers, and idempotency declarations.
 - `telemetry`: content-minimized logs/traces/metrics and correlation propagation.
 - `provenance`: source/artifact/claim binding helpers.

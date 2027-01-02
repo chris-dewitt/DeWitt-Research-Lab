@@ -1,10 +1,10 @@
 ---
 document_id: DRL-PRG-091
 title: "Current-State Baseline"
-version: 2.3.0
+version: 2.4.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 ---
 
 # Current-State Baseline
@@ -28,14 +28,14 @@ work. It is a repository truth statement, not a V1 or production-release claim.
 
 | Surface | Maturity | Evidence boundary |
 |---|---|---|
-| Atticus control plane | `prototype` | Deterministic planner, policy, approvals, orchestration, CLI, HTTP adapter, and public fixture demo |
+| Atticus control plane | `prototype` | Qwen3.5 9B plans by default with a scripted backup; policy, approvals, orchestration, CLI, HTTP adapter, and public fixture demo |
 | Atlas, FedLens, BalanceLab, EvalForge | `prototype` | Runnable adapters and deterministic fixture paths composed into Atticus |
 | Local runner safety primitives | `prototype` | Traversal and symlink rejection plus approval-bound writes |
 | DRL protocol package | `prototype` | Typed models, JSON Schemas, examples, and contract tests |
 | Replay viewer and public artifact exporter | `prototype` | Signed success/degraded fixtures, static build, allowlisted release envelope |
 | Technical reports and teaching lab | `prototype evidence` | Reproducible documents and linked test or replay evidence |
 | lab-web and atticus-console | `specified` | Package commands declare implementation pending; no implemented UI |
-| Atticus Core and Edge weights | `specified` | No upstream selection, training run, or released weight artifact |
+| Atticus Core and Edge weights | `specified` | Core's base model is chosen (Qwen3.5 9B) and Edge's is not; no training run or released weight artifact |
 | Cloud deployment | `specified` | Infrastructure starters only; no live DRL project or approved spend |
 
 ## Repository operations

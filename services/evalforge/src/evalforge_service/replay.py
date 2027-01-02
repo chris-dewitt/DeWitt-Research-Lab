@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from drl_ai_core import canonical_digest
-from drl_protocol import RiskTier, RunState, TaskRequest, ToolCall, ToolDefinition
+from drl_protocol import RunState, TaskRequest
 
 Outcome = Literal["success", "degraded"]
 
@@ -21,6 +21,15 @@ FIXTURE_KEY_ID = "drl-fixture-replay-v1"
 _FIXTURE_HMAC_KEY = b"drl-fixture-replay-hmac-v1-demo-only"
 DEFAULT_FIXTURE_ROOT = Path(__file__).resolve().parents[2] / "fixtures" / "signed_replays"
 FIXED_CAPTURE_TIME = "2026-07-30T00:00:00+00:00"
+REPLAY_OBJECTIVE = (
+    "Using inflation and Federal Reserve evidence, run a bear-steepener bank scenario"
+)
+REPLAY_AS_OF = "2026-07-24"
+SCRIPTED_PLANNER_RECORD: dict[str, Any] = {
+    "role": "planner",
+    "identity": "fixture-planner",
+    "disclosure": "scripted planner; no model planned this run",
+}
 
 
 def _json_dump(path: Path, payload: object) -> str:
@@ -120,8 +129,12 @@ def write_replay_bundle(
     outcome: Outcome,
     code_revision: str = "drl-019-fixture",
     created_at: str = FIXED_CAPTURE_TIME,
+    planner_record: dict[str, Any] | None = None,
 ) -> Path:
-    """Write artifact files and a signed replay manifest for one captured run."""
+    """Write artifact files and a signed replay manifest for one captured run.
+
+    ``planner_record`` says what planned the run. The default is the scripted planner.
+    """
 
     bundle_dir = root / outcome
     bundle_dir.mkdir(parents=True, exist_ok=True)
@@ -183,10 +196,12 @@ def write_replay_bundle(
         title=f"{outcome} execution trace",
         created_at=created_at,
     )
+    planner = dict(planner_record or SCRIPTED_PLANNER_RECORD)
     configuration = {
         "outcome": outcome,
+        "planner": planner,
         "public_session": True,
-        "as_of": "2026-07-24",
+        "as_of": REPLAY_AS_OF,
         "live_at_capture": False,
         "maturity": "prototype",
     }
@@ -198,15 +213,7 @@ def write_replay_bundle(
         "execution_trace": execution_trace,
         "related_artifacts": related,
         "code_revision": code_revision,
-        "models": [
-            {
-                "role": "planner",
-                "identity": "fixture-planner",
-                "disclosure": (
-                    "deterministic local fixture; not an open-weight Atticus Core/Edge release"
-                ),
-            }
-        ],
+        "models": [planner],
         "configuration_digest": f"sha256:{canonical_digest(configuration)}",
         "executed_at": created_at,
         "live_at_capture": False,
@@ -260,20 +267,11 @@ def verify_replay_bundle(bundle_dir: Path) -> list[str]:
     return findings
 
 
-def _run_success() -> Any:
-    from atticus_control_plane import build_local_runtime
+def run_reference_task(outcome: Outcome, planner: Any | None = None) -> Any:
+    """Run the recorded task once. ``degraded`` takes FedLens down partway through.
 
-    return build_local_runtime().run(
-        TaskRequest(
-            "replay-success-001",
-            "Using inflation and Federal Reserve evidence, run a bear-steepener bank scenario",
-            public_session=True,
-            as_of="2026-07-24",
-        )
-    )
-
-
-def _run_degraded() -> Any:
+    ``planner`` is anything that can plan. Leave it out for the scripted planner.
+    """
     from atticus_control_plane.approvals import ApprovalService
     from atticus_control_plane.orchestrator import AtticusOrchestrator
     from atticus_control_plane.policy import PolicyEngine
@@ -284,103 +282,45 @@ def _run_degraded() -> Any:
     from evalforge_service import EvalForge
 
     atlas, fedlens, balancelab = build_m3_specialists()
+    if outcome == "degraded":
+
+        def _outage(**_: Any) -> Any:
+            raise ValueError("forced outage for this recording")
+
+        # The planner does not know. It plans as usual and the tool then fails.
+        fedlens.latest = _outage  # type: ignore[method-assign]
     registry = ToolRegistry()
     register_foundation_tools(registry, atlas=atlas, fedlens=fedlens, balancelab=balancelab)
-
-    def _force_fail(_: dict[str, Any]) -> Any:
-        raise ValueError("forced specialist outage for degraded replay capture")
-
-    registry.register(
-        ToolDefinition(
-            "demo.force_fail",
-            "Deterministic failure injector for degraded replay fixtures",
-            RiskTier.READ_COMPUTE,
-            True,
-        ),
-        _force_fail,
-    )
-
-    class DegradedPlanner:
-        def plan(self, request: TaskRequest) -> list[ToolCall]:
-            as_of = request.as_of or "2026-07-24"
-            return [
-                ToolCall(
-                    f"{request.task_id}-atlas",
-                    "atlas.research_snapshot",
-                    {"as_of": as_of},
-                    RiskTier.READ_COMPUTE,
-                ),
-                ToolCall(
-                    f"{request.task_id}-fail",
-                    "demo.force_fail",
-                    {},
-                    RiskTier.READ_COMPUTE,
-                ),
-                ToolCall(
-                    f"{request.task_id}-fedlens",
-                    "fedlens.compare_latest",
-                    {"as_of": as_of},
-                    RiskTier.READ_COMPUTE,
-                ),
-                ToolCall(
-                    f"{request.task_id}-balancelab",
-                    "balancelab.run_scenario",
-                    {"name": "bear-steepener"},
-                    RiskTier.READ_COMPUTE,
-                ),
-            ]
-
     orchestrator = AtticusOrchestrator(
         registry=registry,
         policy=PolicyEngine(),
         approvals=ApprovalService(),
         evaluator=EvalForge(),
-        planner=DegradedPlanner(),
+        planner=planner,
     )
     return orchestrator.run(
         TaskRequest(
-            "replay-degraded-001",
-            "Using inflation and Federal Reserve evidence, run a bear-steepener bank scenario",
+            f"replay-{outcome}-001",
+            REPLAY_OBJECTIVE,
             public_session=True,
-            as_of="2026-07-24",
+            as_of=REPLAY_AS_OF,
         )
     )
 
 
-def capture_reference_replays(output_root: Path | None = None) -> dict[str, Path]:
-    """Capture success and degraded signed replay bundles under ``output_root``."""
+def capture_reference_replays(output_root: Path) -> dict[str, Path]:
+    """Record both runs with the scripted planner under ``output_root``.
 
-    root = output_root or DEFAULT_FIXTURE_ROOT
-    root.mkdir(parents=True, exist_ok=True)
-    written = {
-        "success": write_replay_bundle(root, _run_success(), outcome="success"),
-        "degraded": write_replay_bundle(root, _run_degraded(), outcome="degraded"),
+    The published recordings are made with Atticus Core instead, by
+    ``scripts/record_reference_replays.py``. There is no default folder, so a stray
+    call cannot replace them.
+    """
+    output_root.mkdir(parents=True, exist_ok=True)
+    outcomes: tuple[Outcome, ...] = ("success", "degraded")
+    return {
+        outcome: write_replay_bundle(output_root, run_reference_task(outcome), outcome=outcome)
+        for outcome in outcomes
     }
-    readme = root / "README.md"
-    readme.write_text(
-        "\n".join(
-            [
-                "# Signed reference replays (DRL-019)",
-                "",
-                "Maturity: **prototype** fixture packages for local/CI verification.",
-                "Signatures use a published demo HMAC key (`drl-fixture-replay-v1`),",
-                "not a production signing identity.",
-                "",
-                f"Captured at fixed timestamp `{FIXED_CAPTURE_TIME}` for reproducibility.",
-                "`live_at_capture` is always `false`.",
-                "",
-                "Verify with:",
-                "",
-                "```bash",
-                "uv run pytest tests/evalforge/test_signed_replays.py -q",
-                "```",
-                "",
-            ]
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    return written
 
 
 def utc_timestamp() -> str:

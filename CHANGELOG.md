@@ -1,13 +1,22 @@
 ---
 document_id: DRL-ROOT-CHANGELOG
 title: "Foundation Changelog"
-version: 4.50.0
+version: 4.51.0
 status: APPROVED FOUNDATION
 owner: Christopher Noxon DeWitt
 last_updated: 2027-01-02
 ---
 
 # Foundation Changelog
+
+## 2027-01-02 — A real model plans for Atticus
+
+- Qwen3.5 9B is now Atticus Core, the main model. No small model passed, so Edge stays empty.
+- Atticus asks it for a plan by default. If it isn't running, a script plans instead and the
+  output says so. `ATTICUS_MODEL=scripted` skips the model.
+- Both public recordings were made again with Qwen doing the planning. In the second, FedLens
+  goes down partway and the run carries on without it.
+- The public server still uses the script, so visitors can't reach a model.
 
 ## 2027-01-02 — The bake-off has a result
 
